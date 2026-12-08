@@ -5,30 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>軟體工程期末考古</title>
 <style>
-:root{--bg:#fff;--fg:#1f2328;--mute:#656d76;--line:#d8dee4;--soft:#f6f8fa;--acc:#0969da;--prompt:#fff8e6;--prompt-line:#e5c76b}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#8d96a0;--line:#30363d;--soft:#161b22;--acc:#4493f8;--prompt:#2a2414;--prompt-line:#7a6526}}
+:root{--bg:#fff;--fg:#1f2328;--mute:#656d76;--line:#d8dee4;--soft:#f6f8fa;--acc:#0969da;--prompt:#fff8e6;--prompt-line:#e5c76b;--hot:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#8d96a0;--line:#30363d;--soft:#161b22;--acc:#4493f8;--prompt:#2a2414;--prompt-line:#7a6526;--hot:#f85149}}
 *{box-sizing:border-box}
 html{scroll-padding-top:1rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
-nav{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;padding:1rem .75rem 2rem;border-right:1px solid var(--line);background:var(--soft);font-size:14px;line-height:1.5}
-nav a{display:block;color:var(--fg);text-decoration:none;padding:.2rem .5rem;border-radius:6px}
+nav{position:fixed;top:0;left:0;bottom:0;width:260px;overflow-y:auto;padding:1rem .75rem 2rem;border-right:1px solid var(--line);background:var(--soft);font-size:14px;line-height:1.5}
+nav b{display:block;margin:1rem .5rem .25rem;font-size:13px;color:var(--mute)}
+nav a{display:flex;gap:.4rem;align-items:baseline;color:var(--fg);text-decoration:none;padding:.25rem .5rem;border-radius:6px}
 nav a:hover{background:var(--line)}
-nav a.y{font-weight:700;margin-top:.75rem}
-nav a.y:first-of-type{margin-top:0}
-nav a.s{color:var(--mute);padding-left:1.25rem}
 nav a.on{color:var(--acc)}
-nav button{width:100%;margin-bottom:1rem;padding:.4rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
-main{margin-left:250px;max-width:1000px;padding:1.5rem 2.5rem 6rem}
-.year{padding-top:.5rem;margin-bottom:3rem}
-.year+.year{border-top:3px solid var(--line);padding-top:2rem}
-h2{font-size:1.6rem;margin:0 0 .5rem}
-h3{font-size:1.2rem;margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
-.qno{color:var(--acc)}
-.pts{margin-left:auto;font-size:.85rem;color:var(--mute);font-weight:500}
+nav a span{flex:1}
+nav button{width:100%;padding:.4rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+main{margin-left:260px;max-width:1000px;padding:1.5rem 2.5rem 6rem}
+h2{font-size:1.5rem;margin:3rem 0 0;padding-top:1.5rem;border-top:3px solid var(--line)}
+h2:first-child{margin-top:0;padding-top:0;border:0}
+h3{font-size:1.2rem;margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 h4{font-size:1.02rem;margin:1.75rem 0 .5rem}
 p{margin:.5rem 0}
-.meta{color:var(--mute);margin:0}
-.note{color:var(--mute);font-size:.9rem;margin:0}
+.yrs{display:inline-flex;gap:.3rem;margin-left:auto}
+.yrs i,nav i{font-style:normal;font-size:.75rem;font-weight:600;line-height:1;padding:.25rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.hot i,nav .hot i{border-color:var(--hot);background:var(--hot);color:#fff}
+nav i{font-size:.68rem;padding:.15rem .35rem}
 .prompt{background:var(--prompt);border-left:3px solid var(--prompt-line);padding:.5rem .85rem;margin:0;border-radius:0 6px 6px 0}
 .prompt+.prompt{margin-top:2px}
 .prompt.zh{font-size:.95rem}
@@ -44,129 +42,38 @@ td:first-child{font-weight:600;min-width:6em}
 figure{margin:1rem 0;text-align:center}
 figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.5}
-.rep{display:inline-block;font-size:.75rem;font-weight:700;line-height:1;padding:.3rem .5rem;border-radius:999px;background:var(--line);color:var(--fg);white-space:nowrap}
-.rep.hot{background:#cf222e;color:#fff}
-.rep.near{background:#bf8700;color:#fff}
-.also{display:inline-flex;flex-wrap:wrap;gap:.3rem;font-size:.8rem;font-weight:500}
-.also a{color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:.05rem .45rem}
-.also a:hover{background:var(--soft)}
-table.ov td{vertical-align:middle;font-weight:400}
-table.ov td:first-child{min-width:0;width:1%;white-space:nowrap}
-table.ov td:nth-child(2){font-weight:600}
-nav i{font-style:normal;font-size:.7rem;font-weight:700;color:#fff;border-radius:999px;padding:0 .35rem;margin-left:.3rem;vertical-align:1px}
-nav i.hot{background:#cf222e}
-nav i.near{background:#bf8700}
 code{font-family:Consolas,"Cascadia Mono",monospace}
 @media (max-width:860px){
- nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);max-height:none;display:flex;flex-wrap:wrap;gap:.25rem;padding:.6rem}
- nav a.s{display:none}
- nav a.y{margin:0}
- nav button{width:auto;margin:0 0 0 auto;padding:.2rem .7rem}
+ nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:.6rem}
  main{margin:0;padding:1rem 1rem 4rem}
+ .yrs{margin-left:0}
 }
-@media print{nav{display:none}main{margin:0;max-width:none}details{display:block}}
+@media print{nav{display:none}main{margin:0;max-width:none}}
 </style>
 </head>
 <body>
-<nav><button id="t" type="button">隱藏解答</button>
-<a class="y" href="#rep">重複題</a>
-<a class="y" href="#y112">民國 112 年</a>
-<a class="s" href="#y112q1">第一題　需求開發週期的泳道活動圖<i class="near">×2</i></a>
-<a class="s" href="#y112q2">第二題　七種測試、生命週期與白箱／黑箱<i class="hot">×2</i></a>
-<a class="s" href="#y112q3">第三題　Persistence Framework</a>
-<a class="y" href="#y111">民國 111 年</a>
-<a class="s" href="#y111q1">第一題　瀑布與敏捷的泳道圖及差異<i class="hot">×2</i></a>
-<a class="s" href="#y111q2">第二題　七種測試、生命週期與覆蓋率<i class="hot">×2</i></a>
-<a class="s" href="#y111q3">第三題　USB 個案的 WBS 與安排原則</a>
-<a class="y" href="#y110">民國 110 年</a>
-<a class="s" href="#y110q1">第一題　需求分析流程的泳道圖<i class="near">×2</i></a>
-<a class="s" href="#y110q2">第二題　六種測試方法比較表<i class="hot">×2</i></a>
-<a class="s" href="#y110q3">第三題　金鑰產生器的設計模式<i class="hot">×2</i></a>
-<a class="y" href="#y104">民國 104 年</a>
-<a class="s" href="#y104q1">第一題　瀑布模型與敏捷模型的泳道活動圖<i class="hot">×2</i></a>
-<a class="s" href="#y104q2">第二題　六種測試方法比較表<i class="hot">×2</i></a>
-<a class="s" href="#y104q3">第三題　產品銷售系統的設計模式與類別圖</a>
-<a class="y" href="#y100">民國 100 年</a>
-<a class="s" href="#y100q1">第一題　測試週期的活動圖與 WBS</a>
-<a class="s" href="#y100q2">第二題　邏輯設計週期的活動圖與 WBS</a>
-<a class="s" href="#y100q3">第三題　金鑰產生器的設計模式<i class="hot">×2</i></a>
+<nav>
+<button id="t" type="button">隱藏解答</button>
+<b>活動圖與 WBS</b>
+<a href="#q1" class="hot"><span>瀑布與敏捷的泳道活動圖</span><i>111</i><i>104</i></a>
+<a href="#q2"><span>需求開發週期的泳道活動圖</span><i>112</i></a>
+<a href="#q3"><span>需求分析流程的泳道活動圖</span><i>110</i></a>
+<a href="#q4"><span>測試週期的活動圖與 WBS</span><i>100</i></a>
+<a href="#q5"><span>邏輯設計週期的活動圖與 WBS</span><i>100</i></a>
+<a href="#q6"><span>USB 個案的 WBS 與安排原則</span><i>111</i></a>
+<b>測試</b>
+<a href="#q7" class="hot"><span>七種測試、生命週期與白箱／黑箱</span><i>112</i><i>111</i></a>
+<a href="#q8" class="hot"><span>六種測試方法比較表</span><i>110</i><i>104</i></a>
+<b>設計模式</b>
+<a href="#q9" class="hot"><span>金鑰產生器的設計模式（Bridge）</span><i>110</i><i>100</i></a>
+<a href="#q10"><span>Persistence Framework</span><i>112</i></a>
+<a href="#q11"><span>產品銷售系統的設計模式與類別圖</span><i>104</i></a>
 </nav>
 <main>
-<section class="year" id="rep"><h2>重複題</h2><div class="tw"><table class="ov"><tbody><tr><td><span class="rep hot">重考</span></td><td>七種測試、生命週期與白箱／黑箱</td><td><span class="also"><a href="#y112q2">112-二</a><a href="#y111q2">111-二</a></span></td></tr><tr><td><span class="rep hot">重考</span></td><td>六種測試方法比較表</td><td><span class="also"><a href="#y110q2">110-二</a><a href="#y104q2">104-二</a></span></td></tr><tr><td><span class="rep hot">重考</span></td><td>金鑰產生器的設計模式（Bridge）</td><td><span class="also"><a href="#y110q3">110-三</a><a href="#y100q3">100-三</a></span></td></tr><tr><td><span class="rep hot">重考</span></td><td>瀑布與敏捷的泳道活動圖</td><td><span class="also"><a href="#y111q1">111-一</a><a href="#y104q1">104-一</a></span></td></tr><tr><td><span class="rep near">近似</span></td><td>需求開發／需求分析的泳道活動圖</td><td><span class="also"><a href="#y112q1">112-一</a><a href="#y110q1">110-一</a></span></td></tr></tbody></table></div><h4>每年必考題型</h4><div class="tw"><table class="ov"><tbody><tr><td><span class="rep">×6</span></td><td>泳道活動圖</td><td><span class="also"><a href="#y112q1">112-一</a><a href="#y111q1">111-一</a><a href="#y110q1">110-一</a><a href="#y104q1">104-一</a><a href="#y100q1">100-一</a><a href="#y100q2">100-二</a></span></td></tr><tr><td><span class="rep">×5</span></td><td>測試方法與策略</td><td><span class="also"><a href="#y112q2">112-二</a><a href="#y111q2">111-二</a><a href="#y110q2">110-二</a><a href="#y104q2">104-二</a><a href="#y100q1">100-一</a></span></td></tr><tr><td><span class="rep">×4</span></td><td>設計模式＋類別圖</td><td><span class="also"><a href="#y112q3">112-三</a><a href="#y110q3">110-三</a><a href="#y104q3">104-三</a><a href="#y100q3">100-三</a></span></td></tr><tr><td><span class="rep">×3</span></td><td>WBS</td><td><span class="also"><a href="#y111q3">111-三</a><a href="#y100q1">100-一</a><a href="#y100q2">100-二</a></span></td></tr></tbody></table></div></section>
-<section class="year" id="y112"><h2>民國 112 年　軟體工程　期末考</h2>
-<p class="meta">考後回憶｜申論題，共三題</p>
-<section class="q" id="y112q1"><h3><span class="qno">第一題</span>需求開發週期的泳道活動圖<span class="rep near">近似 ×2</span><span class="also"><a href="#y110q1">110-一</a></span></h3>
-<p class="prompt">Design an activity diagram (swim lane) covering tasks, flows, roles for the cycle of requirements development (requirement elicitation, requirement analysis, requirement confirmation).</p>
-<p class="prompt zh">中譯：設計一張泳道活動圖，涵蓋需求開發週期（需求萃取、需求分析、需求確認）的任務、流程與角色。</p>
-<p class="prompt">（回憶補充：聽說至少要畫完整的三條泳道，系統自己想像。）</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p>以下以三條主要泳道作答：<strong>客戶／使用者（利害關係人）</strong>、<strong>系統分析師</strong>、<strong>專案團隊（PM、架構師、開發與測試代表）</strong>。範例系統假設為課堂個案「連鎖餐廳自助式餐桌點餐系統」。</p>
-<h4>一、泳道活動圖</h4>
-<figure><a href="img/d5c621bbfb.png" target="_blank"><img src="img/d5c621bbfb.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="1406" height="2999"></a></figure>
-<h4>二、各階段的任務、角色與產出</h4>
-<div class="tw"><table><thead><tr><th><strong>階段</strong></th><th><strong>主要任務</strong></th><th><strong>負責角色</strong></th><th><strong>產出</strong></th></tr></thead><tbody><tr><td>需求萃取<br>Elicitation</td><td>客戶簡報、文獻探討、利害關係人調查、使用者訪談、撰寫 user stories</td><td>分析師主導；客戶與使用者提供資訊</td><td>初步需求、user stories</td></tr><tr><td>需求分析<br>Analysis</td><td>建構分析模型、推導 use case、需求排序、撰寫 expanded use case、可行性研究</td><td>分析師主導；架構師與 PM 參與可行性</td><td>分析模型、use case diagram、expanded use cases、排序後的需求</td></tr><tr><td>需求確認<br>Confirmation</td><td>撰寫 SRS、專家／客戶／技術審查、原型驗證、簽核、定義驗收測試、變更管理</td><td>客戶簽核；分析師撰寫；團隊審查</td><td>經簽核的 SRS、驗收測試計畫、迭代計畫</td></tr></tbody></table></div>
-<h4>三、需求確認的四個準則</h4>
-<ul>
-<li><strong>完整（complete）</strong>：系統所有可能的情境都有描述，包含例外行為。</li>
-<li><strong>一致（consistent）</strong>：需求之間沒有互相矛盾。</li>
-<li><strong>明確（unambiguous）</strong>：只能定義出一個系統，不會有兩種以上的解讀。</li>
-<li><strong>正確（correct）</strong>：準確代表客戶需要、開發者打算建造的系統。</li>
-<li>需求規格是客戶與開發者之間的合約基礎，雙方都要仔細審查；高風險部分應先做原型或模擬以取得使用者回饋。</li>
-</ul>
-</div></details>
-</section>
-<section class="q" id="y112q2"><h3><span class="qno">第二題</span>七種測試、生命週期與白箱／黑箱<span class="rep hot">重考 ×2</span><span class="also"><a href="#y111q2">111-二</a></span></h3>
-<p class="prompt">回憶原文：7 testing, white-box, black-box，考古的！</p>
-<p class="prompt">完整題目（同民國 111 年第二題）：</p>
-<p class="prompt">Please list 7 types of testing, and</p>
-<p class="prompt">(A) Organize them according to software lifecycle.</p>
-<p class="prompt">(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p>
-<p class="prompt zh">中譯：請列出 7 種測試類型，(A) 依軟體生命週期加以組織；(B) 說明白箱及／或黑箱測試策略如何適當地應用在這些測試上，以及如何依測試策略決定每一種測試的覆蓋率。</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p>依課本 Ch20 的 Test Categories，七種測試為：<strong>單元測試、整合測試、確認（驗收）測試、復原測試、安全測試、壓力測試、效能測試</strong>，後四者屬於系統測試。迴歸測試貫穿各階段，列為補充。</p>
-<h4>(A) 依軟體生命週期組織</h4>
-<p>測試計畫在 V 型的左側（開發階段）就先寫好，右側再依序執行：</p>
-<div class="tw"><table><thead><tr><th><strong>左側：開發階段</strong></th><th><strong>在此階段撰寫的計畫</strong></th><th><strong>右側：對應的測試階段</strong></th></tr></thead><tbody><tr><td>System Engineering（系統工程）</td><td>依系統需求與限制撰寫 system test plan</td><td>System Testing：確認整個系統（軟體＋硬體＋環境）滿足系統需求</td></tr><tr><td>Software Requirements Analysis（需求分析）</td><td>依軟體需求、use case 撰寫 acceptance test plan</td><td>Acceptance Testing：確認軟體滿足軟體需求</td></tr><tr><td>Design（設計）</td><td>依元件相依、介面與互動行為撰寫 integration test plan</td><td>Integration Testing：確認元件之間互動正確</td></tr><tr><td>Implementation（實作）</td><td>—</td><td>Unit Testing：以各種測試方法測試類別，建議 TDD</td></tr></tbody></table></div>
-<div class="tw"><table><thead><tr><th><strong>測試類型</strong></th><th><strong>執行時機</strong></th><th><strong>執行人員</strong></th><th><strong>目的</strong></th><th><strong>完成（驗收）條件</strong></th></tr></thead><tbody><tr><td>1. 單元測試<br>Unit</td><td>實作階段</td><td>開發人員（亦可由同儕或測試人員）</td><td>驗證每個模組、類別、方法的功能、結構、介面與例外處理；用 test driver 與 stub 隔離</td><td>所有單元測試通過，達到白箱覆蓋率目標（如 100% branch）</td></tr><tr><td>2. 整合測試<br>Integration</td><td>整合階段（計畫於設計階段訂定）</td><td>開發人員／整合測試人員</td><td>驗證元件之間的介面與互動；策略有 top-down（用 stub）、bottom-up（用 driver）、關鍵模組優先、功能導向等</td><td>所有介面與呼叫關係都測過，無未解決的嚴重缺陷</td></tr><tr><td>3. 確認／驗收測試<br>Validation</td><td>驗收階段（計畫於需求分析階段訂定）</td><td>客戶、使用者；alpha 由開發者觀察、beta 由客戶在真實環境自行操作</td><td>確認軟體的行為符合客戶在需求規格中的合理期待</td><td>所有需求與 use case 通過，客戶簽核</td></tr><tr><td>4. 復原測試<br>Recovery</td><td>系統測試階段</td><td>系統測試團隊</td><td>強迫系統以各種方式失效，驗證能否正確恢復、資料是否完整</td><td>恢復時間與資料完整性符合需求</td></tr><tr><td>5. 安全測試<br>Security</td><td>系統測試階段</td><td>安全測試工程師／白帽</td><td>驗證保護機制能抵擋不當存取與攻擊</td><td>弱點掃描與滲透測試無高風險項目，存取控制符合安全需求</td></tr><tr><td>6. 壓力測試<br>Stress</td><td>系統測試階段</td><td>效能測試工程師</td><td>以異常的數量、頻率或資料量運作系統，找出極限與失效行為</td><td>在指定極限下不崩潰，或能平穩降級</td></tr><tr><td>7. 效能測試<br>Performance</td><td>系統測試階段（關鍵模組可在單元層級先量）</td><td>效能測試工程師</td><td>驗證回應時間、吞吐量等非功能需求</td><td>達到需求規格中的效能數字（如一般負載下 3 秒內回應）</td></tr><tr><td>補充：迴歸測試<br>Regression</td><td>整合、驗收與維護階段，每次修改後</td><td>測試人員（自動化工具）</td><td>確認修改後功能仍正確、沒有產生副作用</td><td>既有測試全部重跑通過</td></tr></tbody></table></div>
-<h4>(B) 白箱／黑箱策略的應用與覆蓋率</h4>
-<p><strong>黑箱</strong>依功能規格設計測試（等價劃分、邊界值、因果測試），覆蓋率以<strong>需求、功能、use case、效能因素</strong>定義；<strong>白箱</strong>依程式結構與內部邏輯設計測試（基本路徑、條件、資料流、迴圈測試），覆蓋率以 <strong>statement、branch、basis path、data define-use</strong> 定義。達到預訂的覆蓋率即可停止測試。</p>
-<div class="tw"><table><thead><tr><th><strong>測試類型</strong></th><th><strong>策略</strong></th><th><strong>如何應用</strong></th><th><strong>覆蓋率如何決定</strong></th></tr></thead><tbody><tr><td>單元</td><td>白箱為主，搭配黑箱</td><td>白箱：basis path、condition、loop、data flow testing 測方法內部邏輯；黑箱：依方法的規格（pre/post condition）用等價劃分與邊界值選資料</td><td>以 structure coverage analyzer 量測 statement／branch 覆蓋率；基本路徑數須等於 cyclomatic complexity；必要時加 def-use 覆蓋</td></tr><tr><td>整合</td><td>黑箱＋白箱</td><td>黑箱：對介面參數做等價劃分、邊界值，跑 use case 情境；白箱：依模組呼叫結構與 sequence diagram 的訊息順序設計測試</td><td>介面覆蓋（每個介面與方法呼叫至少一次）、呼叫對（caller–callee）覆蓋、每張 sequence diagram 的訊息路徑都被走過</td></tr><tr><td>確認／驗收</td><td>黑箱</td><td>Use case based testing：以需求–use case 追溯矩陣排優先序，產生主要與次要情境；以等價劃分與邊界值選測試資料</td><td>Requirements coverage 與 use case coverage：高優先 use case 100%，每個 use case 的主要與例外情境都要有案例；可用 requirements coverage analyzer 檢查</td></tr><tr><td>復原</td><td>黑箱為主，白箱輔助</td><td>黑箱：注入失效（斷電、斷網、DB 毀損、程序被終止）；白箱：檢查 exception handler、rollback、交易紀錄的程式路徑</td><td>失效情境清單中每一種都至少測一次；例外處理分支的 branch coverage</td></tr><tr><td>安全</td><td>黑箱＋白箱</td><td>黑箱：滲透測試、模擬攻擊、權限越界；白箱：static analyzer、code auditor 檢查程式碼弱點與引用套件</td><td>威脅／攻擊向量清單的覆蓋、存取控制矩陣中每個「角色 × 資源」都測過；白箱以掃描規則的覆蓋為準</td></tr><tr><td>壓力</td><td>黑箱</td><td>逐步加大負載、資料量與請求頻率，直到超過設計上限</td><td>負載剖面覆蓋：尖峰、持續高載（sustained）、瞬間爆量（burst）、資源耗盡等情境都測過</td></tr><tr><td>效能</td><td>黑箱量測，白箱找瓶頸</td><td>黑箱：負載工具量測回應時間與吞吐量；白箱：profiler 與 complexity analyzer 找出熱點</td><td>每一項效能需求、每一個關鍵交易都有量測結果（performance factors coverage）</td></tr></tbody></table></div>
-<h4>何時可以停止測試</h4>
-<ul>
-<li><strong>覆蓋率準則</strong>：達到測試計畫中訂的黑箱與白箱覆蓋率即停止。</li>
-<li><strong>Zero-failure method</strong>：計算發布前還需要多少「零失效」測試時數，Hz = Ht × ln(Nc / (0.5 + Nc)) / ln((0.5 + Nc) / (Nt + Nc))。課本例：33,000 行程式、Nc = 33 × 0.03 ≈ 1、Nt = 15、Ht = 500 − 50 = 450，Hz = 450 × ln(1/1.5) / ln(1.5/16) ≈ 77，扣掉最後已無失效的 50 小時，還需 27 小時零失效測試；期間若又出現失效就繼續測試並重算。</li>
-</ul>
-</div></details>
-</section>
-<section class="q" id="y112q3"><h3><span class="qno">第三題</span>Persistence Framework</h3>
-<p class="prompt">What is persistent framework, what patterns can be applied to this framework and what is the benefits of applying these patterns?</p>
-<p class="prompt zh">中譯：什麼是 persistence framework？這個框架可以套用哪些設計模式？套用這些模式有什麼好處？</p>
-<p class="prompt">（回憶補充關鍵字：bridge、test）</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<h4>一、什麼是 Persistence Framework</h4>
-<ul>
-<li>Persistence framework 是介於商業物件與資料庫之間的一層，<strong>把資料庫存取功能對商業物件隱藏起來</strong>；資料庫更換時，對商業物件的影響大幅降低（Ch17）。</li>
-<li>動機：若由 Controller 直接存取資料庫，會有以下問題——Controller 必須知道資料庫怎麼用、可能也要懂商業邏輯；每個 Controller 都重複寫資料庫存取程式；換資料庫就要改 Controller；資料庫在遠端時 Controller 還得實作網路協定；資料分散在多個資料庫時要逐一處理。</li>
-<li>解法是<strong>關注點分離（separation of concerns）</strong>：把資料庫相關的工作交給 <strong>DBMgr（資料庫管理者）</strong>。DBMgr 對 Controller 隱藏資料庫、是 Controller 與資料庫之間的橋樑，並負責由資料庫紀錄建構商業物件。</li>
-</ul>
-<h4>二、可套用的模式與好處</h4>
-<div class="tw"><table><thead><tr><th><strong>模式</strong></th><th><strong>解決的設計問題</strong></th><th><strong>在框架中的作法</strong></th><th><strong>好處</strong></th></tr></thead><tbody><tr><td>Bridge</td><td>DBMS 可能更換（SQL → Oracle → LDAP），或同時使用多個資料庫</td><td>DBMgr（抽象）持有 DBAccessImpl 介面（實作）；OracleAccess、SQLAccess、LDAPAccess 各自實作；由 Config 決定接哪一個</td><td>介面與實作分離、可各自獨立變化；Client 不知道用的是哪個實作；可動態更換資料庫；測試時可接上 stub 實作</td></tr><tr><td>Command</td><td>DBMgr 功能一多，每個資料庫存取類別會有上千行程式</td><td>定義 SQLCmd 介面 execute(): Object；每個操作一個具體命令（GetUser、GetBook、SaveLoan、SaveBook），存取類別把工作委派給命令</td><td>每個命令封裝一個請求、介面一致；Client 與命令解耦；容易新增命令；命令可排隊延後執行；支援 undo／redo；可再以 Composite 組合命令</td></tr><tr><td>Template Method</td><td>各命令的步驟大同小異（連線、組查詢、執行、斷線、處理結果）</td><td>SQLCmd.execute() 是樣板方法，固定呼叫 connectDB → makeQuery → executeQuery → disconnectDB → processResult；子類別只實作 makeQuery、processResult 兩個 hook</td><td>共用程式抽到父類別，易於維護；降低實作子類別的工作量；父類別可提供 hook 的預設實作</td></tr><tr><td>Factory Method</td><td>命令執行結果要建構不同的商業物件</td><td>Template method 應用在「建立物件」上：processResult() 由子類別決定建立 User、Book 等物件</td><td>物件建立延後到子類別決定，框架程式不必知道具體類別</td></tr><tr><td>Proxy（Remote）</td><td>資料庫位於遠端機器</td><td>SQLAccessProxy 實作與 SQLAccess 相同的介面，內部處理 openSocket、送出查詢、接收結果、建構物件、closeSocket（可用 TCP/IP、Java RMI、CORBA）</td><td>遠端物件在本地有代表，Client 不必處理網路通訊；也可延伸為 virtual proxy（延遲載入）、protection proxy（權限控管）、smart reference（追蹤修改過的屬性以減少 DB 操作）</td></tr><tr><td>Prototype</td><td>命令類別或要建構的物件種類很多</td><td>以複製既有原型物件的方式產生新物件</td><td>可減少命令類別數量，也可取代 Abstract Factory</td></tr></tbody></table></div>
-<h4>三、類別圖</h4>
-<figure><a href="img/a7e4e5b167.png" target="_blank"><img src="img/a7e4e5b167.png" alt="三、類別圖" loading="lazy" decoding="async" width="2413" height="1979"></a></figure>
-<h4>四、與測試的關係（回憶關鍵字）</h4>
-<ul>
-<li>因為 Bridge 把介面與實作分開，測試商業邏輯時可以接上一個回傳固定資料的 <strong>stub 資料庫實作</strong>，不必連線真正的資料庫；上線時再透過設定換成正式實作，Controller 與商業物件都不用改。</li>
-<li>這和民國 100、110 年考過的「金鑰產生器整合測試用 stub、發行版用亂數實作」是同一個概念。</li>
-</ul>
-</div></details>
-</section>
-</section>
-<section class="year" id="y111"><h2>民國 111 年　軟體工程　期末考</h2>
-<p class="meta">考後回憶（兩份回憶版本互相對照）｜共三題</p>
-<section class="q" id="y111q1"><h3><span class="qno">第一題</span>瀑布與敏捷的泳道圖及差異<span class="rep hot">重考 ×2</span><span class="also"><a href="#y104q1">104-一</a></span></h3>
-<p class="prompt">瀑布、敏捷各自畫一個泳道圖，兩者有何差異，標明出來。</p>
-<p class="prompt">（另一版本回憶：敏捷模型跟瀑布模型的圖跟兩者的差異？）</p>
-<details class="ans" open><summary>參考答案</summary><div>
+<h2>活動圖與 WBS</h2>
+<section id="q1"><h3>瀑布與敏捷的泳道活動圖<span class="yrs hot"><i>111</i><i>104</i></span></h3>
+<p class="prompt">請畫出 Waterfall Model（瀑布模型）和敏捷模型（Agile Process Models）的 (swim lane) activity diagram，並介紹兩個模型的不同之處。</p>
+<details class="ans" open><summary>參考解答</summary><div>
 <h4>一、瀑布模型（Waterfall）泳道活動圖</h4>
 <figure><a href="img/8e63a5b151.png" target="_blank"><img src="img/8e63a5b151.png" alt="一、瀑布模型（Waterfall）泳道活動圖" loading="lazy" decoding="async" width="2286" height="2831"></a></figure>
 <h4>二、敏捷模型（Agile／Scrum）泳道活動圖</h4>
@@ -181,63 +88,30 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </ol>
 <div class="tw"><table><thead><tr><th><strong>比較項目</strong></th><th><strong>瀑布模型</strong></th><th><strong>敏捷模型</strong></th></tr></thead><tbody><tr><td>開發流程</td><td>線性、循序，前一階段完成才進入下一階段</td><td>迭代、漸進，每 2–4 週一輪</td></tr><tr><td>需求變更</td><td>需求在初期凍結，變更需正式變更單，成本高</td><td>歡迎變更，每輪結束重新排序 Backlog</td></tr><tr><td>客戶參與</td><td>主要在專案開始與結束</td><td>全程參與，每輪檢視成果</td></tr><tr><td>交付</td><td>專案結尾一次交付完整產品</td><td>每輪交付可運作的功能</td></tr><tr><td>測試</td><td>實作完成後才集中測試，問題發現晚</td><td>每輪都測試，持續做迴歸測試</td></tr><tr><td>文件</td><td>文件是重點，也是階段之間的交接依據</td><td>可運作的軟體重於詳盡文件，夠用就好</td></tr><tr><td>風險</td><td>問題較晚才浮現</td><td>早期、頻繁的回饋，及早發現問題</td></tr><tr><td>團隊</td><td>依職能分工、串列作業，測試者與開發者分開</td><td>小型跨職能團隊，開發與測試一起工作</td></tr><tr><td>適用情境</td><td>需求明確穩定、規模大、對正確性與安全要求高、合約固定價格</td><td>需求不明或常變、需要快速上市的軟體專案</td></tr></tbody></table></div>
 <p>敏捷宣言的四個價值：個人與互動重於流程與工具；可用的軟體重於詳盡的文件；與客戶合作重於合約協商；回應變化重於遵循計畫。</p>
-</div></details>
-</section>
-<section class="q" id="y111q2"><h3><span class="qno">第二題</span>七種測試、生命週期與覆蓋率<span class="rep hot">重考 ×2</span><span class="also"><a href="#y112q2">112-二</a></span></h3>
-<p class="prompt">Please list 7 types of testing, and</p>
-<p class="prompt">(A) Organize them according to software lifecycle.</p>
-<p class="prompt">(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p>
-<p class="prompt zh">中譯：請列出 7 種測試類型，(A) 依軟體生命週期加以組織；(B) 說明白箱及／或黑箱測試策略如何適當地應用在這些測試上，以及如何依測試策略決定每一種測試的覆蓋率。</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p>依課本 Ch20 的 Test Categories，七種測試為：<strong>單元測試、整合測試、確認（驗收）測試、復原測試、安全測試、壓力測試、效能測試</strong>，後四者屬於系統測試。迴歸測試貫穿各階段，列為補充。</p>
-<h4>(A) 依軟體生命週期組織</h4>
-<p>測試計畫在 V 型的左側（開發階段）就先寫好，右側再依序執行：</p>
-<div class="tw"><table><thead><tr><th><strong>左側：開發階段</strong></th><th><strong>在此階段撰寫的計畫</strong></th><th><strong>右側：對應的測試階段</strong></th></tr></thead><tbody><tr><td>System Engineering（系統工程）</td><td>依系統需求與限制撰寫 system test plan</td><td>System Testing：確認整個系統（軟體＋硬體＋環境）滿足系統需求</td></tr><tr><td>Software Requirements Analysis（需求分析）</td><td>依軟體需求、use case 撰寫 acceptance test plan</td><td>Acceptance Testing：確認軟體滿足軟體需求</td></tr><tr><td>Design（設計）</td><td>依元件相依、介面與互動行為撰寫 integration test plan</td><td>Integration Testing：確認元件之間互動正確</td></tr><tr><td>Implementation（實作）</td><td>—</td><td>Unit Testing：以各種測試方法測試類別，建議 TDD</td></tr></tbody></table></div>
-<div class="tw"><table><thead><tr><th><strong>測試類型</strong></th><th><strong>執行時機</strong></th><th><strong>執行人員</strong></th><th><strong>目的</strong></th><th><strong>完成（驗收）條件</strong></th></tr></thead><tbody><tr><td>1. 單元測試<br>Unit</td><td>實作階段</td><td>開發人員（亦可由同儕或測試人員）</td><td>驗證每個模組、類別、方法的功能、結構、介面與例外處理；用 test driver 與 stub 隔離</td><td>所有單元測試通過，達到白箱覆蓋率目標（如 100% branch）</td></tr><tr><td>2. 整合測試<br>Integration</td><td>整合階段（計畫於設計階段訂定）</td><td>開發人員／整合測試人員</td><td>驗證元件之間的介面與互動；策略有 top-down（用 stub）、bottom-up（用 driver）、關鍵模組優先、功能導向等</td><td>所有介面與呼叫關係都測過，無未解決的嚴重缺陷</td></tr><tr><td>3. 確認／驗收測試<br>Validation</td><td>驗收階段（計畫於需求分析階段訂定）</td><td>客戶、使用者；alpha 由開發者觀察、beta 由客戶在真實環境自行操作</td><td>確認軟體的行為符合客戶在需求規格中的合理期待</td><td>所有需求與 use case 通過，客戶簽核</td></tr><tr><td>4. 復原測試<br>Recovery</td><td>系統測試階段</td><td>系統測試團隊</td><td>強迫系統以各種方式失效，驗證能否正確恢復、資料是否完整</td><td>恢復時間與資料完整性符合需求</td></tr><tr><td>5. 安全測試<br>Security</td><td>系統測試階段</td><td>安全測試工程師／白帽</td><td>驗證保護機制能抵擋不當存取與攻擊</td><td>弱點掃描與滲透測試無高風險項目，存取控制符合安全需求</td></tr><tr><td>6. 壓力測試<br>Stress</td><td>系統測試階段</td><td>效能測試工程師</td><td>以異常的數量、頻率或資料量運作系統，找出極限與失效行為</td><td>在指定極限下不崩潰，或能平穩降級</td></tr><tr><td>7. 效能測試<br>Performance</td><td>系統測試階段（關鍵模組可在單元層級先量）</td><td>效能測試工程師</td><td>驗證回應時間、吞吐量等非功能需求</td><td>達到需求規格中的效能數字（如一般負載下 3 秒內回應）</td></tr><tr><td>補充：迴歸測試<br>Regression</td><td>整合、驗收與維護階段，每次修改後</td><td>測試人員（自動化工具）</td><td>確認修改後功能仍正確、沒有產生副作用</td><td>既有測試全部重跑通過</td></tr></tbody></table></div>
-<h4>(B) 白箱／黑箱策略的應用與覆蓋率</h4>
-<p><strong>黑箱</strong>依功能規格設計測試（等價劃分、邊界值、因果測試），覆蓋率以<strong>需求、功能、use case、效能因素</strong>定義；<strong>白箱</strong>依程式結構與內部邏輯設計測試（基本路徑、條件、資料流、迴圈測試），覆蓋率以 <strong>statement、branch、basis path、data define-use</strong> 定義。達到預訂的覆蓋率即可停止測試。</p>
-<div class="tw"><table><thead><tr><th><strong>測試類型</strong></th><th><strong>策略</strong></th><th><strong>如何應用</strong></th><th><strong>覆蓋率如何決定</strong></th></tr></thead><tbody><tr><td>單元</td><td>白箱為主，搭配黑箱</td><td>白箱：basis path、condition、loop、data flow testing 測方法內部邏輯；黑箱：依方法的規格（pre/post condition）用等價劃分與邊界值選資料</td><td>以 structure coverage analyzer 量測 statement／branch 覆蓋率；基本路徑數須等於 cyclomatic complexity；必要時加 def-use 覆蓋</td></tr><tr><td>整合</td><td>黑箱＋白箱</td><td>黑箱：對介面參數做等價劃分、邊界值，跑 use case 情境；白箱：依模組呼叫結構與 sequence diagram 的訊息順序設計測試</td><td>介面覆蓋（每個介面與方法呼叫至少一次）、呼叫對（caller–callee）覆蓋、每張 sequence diagram 的訊息路徑都被走過</td></tr><tr><td>確認／驗收</td><td>黑箱</td><td>Use case based testing：以需求–use case 追溯矩陣排優先序，產生主要與次要情境；以等價劃分與邊界值選測試資料</td><td>Requirements coverage 與 use case coverage：高優先 use case 100%，每個 use case 的主要與例外情境都要有案例；可用 requirements coverage analyzer 檢查</td></tr><tr><td>復原</td><td>黑箱為主，白箱輔助</td><td>黑箱：注入失效（斷電、斷網、DB 毀損、程序被終止）；白箱：檢查 exception handler、rollback、交易紀錄的程式路徑</td><td>失效情境清單中每一種都至少測一次；例外處理分支的 branch coverage</td></tr><tr><td>安全</td><td>黑箱＋白箱</td><td>黑箱：滲透測試、模擬攻擊、權限越界；白箱：static analyzer、code auditor 檢查程式碼弱點與引用套件</td><td>威脅／攻擊向量清單的覆蓋、存取控制矩陣中每個「角色 × 資源」都測過；白箱以掃描規則的覆蓋為準</td></tr><tr><td>壓力</td><td>黑箱</td><td>逐步加大負載、資料量與請求頻率，直到超過設計上限</td><td>負載剖面覆蓋：尖峰、持續高載（sustained）、瞬間爆量（burst）、資源耗盡等情境都測過</td></tr><tr><td>效能</td><td>黑箱量測，白箱找瓶頸</td><td>黑箱：負載工具量測回應時間與吞吐量；白箱：profiler 與 complexity analyzer 找出熱點</td><td>每一項效能需求、每一個關鍵交易都有量測結果（performance factors coverage）</td></tr></tbody></table></div>
-<h4>何時可以停止測試</h4>
+</div></details></section>
+<section id="q2"><h3>需求開發週期的泳道活動圖<span class="yrs"><i>112</i></span></h3>
+<p class="prompt">Design an activity diagram (swim lane) covering tasks, flows, roles for the cycle of requirements development (requirement elicitation, requirement analysis, requirement confirmation).</p>
+<p class="prompt zh">中譯：設計一張泳道活動圖，涵蓋需求開發週期（需求萃取、需求分析、需求確認）的任務、流程與角色。</p>
+<p class="prompt">（回憶補充：聽說至少要畫完整的三條泳道，系統自己想像。）</p>
+<details class="ans" open><summary>參考解答</summary><div>
+<p>以下以三條主要泳道作答：<strong>客戶／使用者（利害關係人）</strong>、<strong>系統分析師</strong>、<strong>專案團隊（PM、架構師、開發與測試代表）</strong>。範例系統假設為課堂個案「連鎖餐廳自助式餐桌點餐系統」。</p>
+<h4>一、泳道活動圖</h4>
+<figure><a href="img/d5c621bbfb.png" target="_blank"><img src="img/d5c621bbfb.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="1406" height="2999"></a></figure>
+<h4>二、各階段的任務、角色與產出</h4>
+<div class="tw"><table><thead><tr><th><strong>階段</strong></th><th><strong>主要任務</strong></th><th><strong>負責角色</strong></th><th><strong>產出</strong></th></tr></thead><tbody><tr><td>需求萃取<br>Elicitation</td><td>客戶簡報、文獻探討、利害關係人調查、使用者訪談、撰寫 user stories</td><td>分析師主導；客戶與使用者提供資訊</td><td>初步需求、user stories</td></tr><tr><td>需求分析<br>Analysis</td><td>建構分析模型、推導 use case、需求排序、撰寫 expanded use case、可行性研究</td><td>分析師主導；架構師與 PM 參與可行性</td><td>分析模型、use case diagram、expanded use cases、排序後的需求</td></tr><tr><td>需求確認<br>Confirmation</td><td>撰寫 SRS、專家／客戶／技術審查、原型驗證、簽核、定義驗收測試、變更管理</td><td>客戶簽核；分析師撰寫；團隊審查</td><td>經簽核的 SRS、驗收測試計畫、迭代計畫</td></tr></tbody></table></div>
+<h4>三、需求確認的四個準則</h4>
 <ul>
-<li><strong>覆蓋率準則</strong>：達到測試計畫中訂的黑箱與白箱覆蓋率即停止。</li>
-<li><strong>Zero-failure method</strong>：計算發布前還需要多少「零失效」測試時數，Hz = Ht × ln(Nc / (0.5 + Nc)) / ln((0.5 + Nc) / (Nt + Nc))。課本例：33,000 行程式、Nc = 33 × 0.03 ≈ 1、Nt = 15、Ht = 500 − 50 = 450，Hz = 450 × ln(1/1.5) / ln(1.5/16) ≈ 77，扣掉最後已無失效的 50 小時，還需 27 小時零失效測試；期間若又出現失效就繼續測試並重算。</li>
+<li><strong>完整（complete）</strong>：系統所有可能的情境都有描述，包含例外行為。</li>
+<li><strong>一致（consistent）</strong>：需求之間沒有互相矛盾。</li>
+<li><strong>明確（unambiguous）</strong>：只能定義出一個系統，不會有兩種以上的解讀。</li>
+<li><strong>正確（correct）</strong>：準確代表客戶需要、開發者打算建造的系統。</li>
+<li>需求規格是客戶與開發者之間的合約基礎，雙方都要仔細審查；高風險部分應先做原型或模擬以取得使用者回饋。</li>
 </ul>
-</div></details>
-</section>
-<section class="q" id="y111q3"><h3><span class="qno">第三題</span>USB 個案的 WBS 與安排原則</h3>
-<p class="prompt">USB 個案：</p>
-<p class="prompt">(A) WBS — analysis, design, implementation, testing</p>
-<p class="prompt">(B) 你 (A) 的安排原則</p>
-<p class="prompt">（另一版本回憶：畫出 USB 那個個案的 WBS，並解釋為何這樣安排。）</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<h4>個案重點</h4>
-<ul>
-<li>跨國 USB 隨身碟經銷公司要建立全球鎖碼／解鎖基礎架構：隨身碟在製造時以密碼鎖住，售出時在零售商櫃檯 PC 解鎖；鎖碼與解碼之間可由演算法直接計算。</li>
-<li>鎖碼由公司統一管理；製造商須註冊並下載鎖碼，<strong>每週回報</strong>使用情形；門市須<strong>定期回報</strong>所有解鎖紀錄。</li>
-<li>每家門市 30 個櫃檯，各一台跑 Linux 的低成本 PC，<strong>零售商不願意維護</strong>；門市有一台中央伺服器，以<strong>不穩定的 Wi-Fi</strong> 連接櫃檯；門市伺服器與總部可建立安全連線。全球 300 家門市，共 9,000 台櫃檯 PC。</li>
-<li>系統可切成四個分區：<strong>總部</strong>（鎖碼管理、對帳）、<strong>製造端</strong>、<strong>門市伺服器</strong>、<strong>櫃檯 PC</strong>。WBS 第二層以下依這四個分區展開。</li>
-</ul>
-<h4>(A) WBS</h4>
-<figure><a href="img/acc593e38d.png" target="_blank"><img src="img/acc593e38d.png" alt="(A) WBS" loading="lazy" decoding="async" width="1611" height="2120"></a></figure>
-<h4>(B) 安排原則</h4>
-<ol>
-<li><strong>第一層依題目指定的生命週期階段、葉節點是可交付成果</strong>：每個葉節點都是可以指派、追蹤的 task，有前提條件、工期、資源、產出物與驗收標準（Ch23 的 work package），大小足以規劃追蹤，又不致於微管理。</li>
-<li><strong>第二層以下依系統切割展開</strong>：WBS 與架構一致（總部、製造端、門市伺服器、櫃檯 PC），每個分區可交給一個小組平行開發；分區之間的介面先在 2.4、2.5 定義好，整合測試計畫才能依元件相依關係排順序。</li>
-<li><strong>風險優先</strong>：最大的風險是鎖碼安全、Wi-Fi 不穩與「零售商不維護 PC」。這三項在分析與設計早期處理（1.4、2.3、2.4、2.6），必要時先做原型；鎖碼演算法 → 櫃檯解鎖程式 → 門市整合 → 試點是關鍵路徑，優先安排人力。</li>
-<li><strong>測試計畫提前（V 型）</strong>：驗收測試計畫在分析階段（1.6）、整合與系統測試計畫在設計階段（2.8）就寫好；實作階段以 TDD 做單元測試。個案第 6 題的五種失效情境直接轉成 4.3 的復原測試案例。</li>
-<li><strong>能買就不寫</strong>：作業系統、資料庫、VPN、裝置管理採用現成套件；自行開發只集中在差異化的鎖碼管理、解鎖與回報。9,000 台櫃檯 PC 與 300 台門市伺服器的單價差異會被數量放大，所以 1.5、2.2 要先算全球總成本。</li>
-<li><strong>分批上線</strong>：從 1 家門市試點，到 1 個國家，再到全球，避免 300 家同時切換的風險。</li>
-<li><strong>每階段結束設審查關卡</strong>：M1 需求簽核、M2 設計基準化、M3 程式完成、M4 全球上線；用 skill matrix 指派人力，例如安全專家負責 2.3 與 3.5、網路工程師負責 2.4。</li>
-</ol>
-</div></details>
-</section>
-</section>
-<section class="year" id="y110"><h2>民國 110 年　軟體工程　期末考</h2>
-<p class="meta">考後回憶｜三題皆為歷屆考古題重出｜滿分 100 分</p>
-<section class="q" id="y110q1"><h3><span class="qno">第一題</span>需求分析流程的泳道圖<span class="rep near">近似 ×2</span><span class="also"><a href="#y112q1">112-一</a></span><span class="pts">35%</span></h3>
+</div></details></section>
+<section id="q3"><h3>需求分析流程的泳道活動圖<span class="yrs"><i>110</i></span></h3>
 <p class="prompt">回憶原文：需求分析流程，畫泳道圖。</p>
 <p class="prompt">還原題意：請以泳道活動圖（swim lane activity diagram）畫出軟體需求分析（requirements elicitation）的完整流程，標示各角色、活動與產出。</p>
-<details class="ans" open><summary>參考答案</summary><div>
+<details class="ans" open><summary>參考解答</summary><div>
 <p>依課本 Ch4「Software Requirements Elicitation」，需求萃取有五個步驟：① 收集應用領域的資訊 → ② 若需要，建構分析模型 → ③ 推導需求與限制 → ④ 可行性研究 → ⑤ 審查需求規格。完整的活動還包含「指定驗收測試」與「制定迭代開發計畫」。</p>
 <h4>一、泳道活動圖</h4>
 <figure><a href="img/e302f92765.png" target="_blank"><img src="img/e302f92765.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="1861" height="3324"></a></figure>
@@ -257,159 +131,14 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 <li>步驟 5 的可行性研究要估算硬體（每桌平板、印表機、網路設備）、外包與營運維護成本。</li>
 <li>步驟 8 要讓出錢的管理階層看懂效益、讓營運單位看懂流程、讓操作人員看懂畫面，因此同一份 SRS 要搭配流程圖、use case 與畫面原型。</li>
 </ul>
-</div></details>
-</section>
-<section class="q" id="y110q2"><h3><span class="qno">第二題</span>六種測試方法比較表<span class="rep hot">重考 ×2</span><span class="also"><a href="#y104q2">104-二</a></span><span class="pts">35%</span></h3>
-<p class="prompt">回憶原文：六種測試方式的考古題（基本路徑、Equivalent Class、Boundary test、Side affect……）。</p>
-<p class="prompt">完整題目（同民國 104 年第二題）：請以表格分別列出以下幾種測試方法 basis path testing、boundary value testing、equivalence partitioning、cause-effect testing、use case based testing、web testing 中的 (A) Method (B) Model (C) Test case generate (D) Test criteria。</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p>回憶中的「Side affect」應為 cause-effect testing（因果測試）。</p>
-<p>前三種黑箱方法（等價劃分、邊界值、因果）與白箱的基本路徑測試出自 Ch20.1、20.2；use case based testing 出自 Ch20.3；web testing 出自 Ch20.5。</p>
-<div class="tw"><table><thead><tr><th><strong>測試方法</strong></th><th><strong>(A) Method</strong></th><th><strong>(B) Model</strong></th><th><strong>(C) Test case generation</strong></th><th><strong>(D) Test criteria</strong></th></tr></thead><tbody><tr><td>Basis path testing<br>基本路徑測試</td><td>白箱。依程式的控制結構，找出一組線性獨立的基本路徑，每條路徑設計一個測試案例。</td><td>Flow graph（控制流程圖）＋ cyclomatic complexity V(G)。</td><td>① 畫 flow graph<br>② 算 V(G) = 邊數 − 節點數 + 2 = 封閉區域數 + 1 = 二元判斷數 + 1<br>③ 找出基本路徑（每個迴圈走 0 次或 1 次）<br>④ 確認路徑數 = V(G)<br>⑤ 為每條路徑找出會走到它的輸入值</td><td>每條基本路徑至少執行一次（路徑數 = V(G)），因此也達到 statement 與 branch coverage。</td></tr><tr><td>Boundary value testing<br>邊界值測試</td><td>黑箱，補足等價劃分：錯誤常發生在分割的「邊緣」，因此在邊界上取值。</td><td>輸入／輸出值域的分割及其邊界；資料結構的容量上限。</td><td>範圍 (a, b)：取 a、b、a 的上下、b 的上下；<br>若是數個值：取 min、max 及其上下；<br>輸出條件同樣套用；<br>陣列上限（如 100 筆）測到滿；<br>特殊值：0、1、極大值、null list、空陣列、滿陣列。</td><td>每個輸入與輸出條件的每個邊界及其相鄰值都被測過。</td></tr><tr><td>Equivalence partitioning<br>等價劃分</td><td>黑箱。用等價關係（自反、對稱、遞移）把輸入值域切成互不相交的子集合，同一子集合的值會找出相同的錯誤，因此每類取一個值即可，減少測試案例數。</td><td>等價類別表（有效類別／無效類別），也可用於輸出值域。</td><td>範圍 → 1 個有效、2 個無效類別<br>指定值 → 1 個有效、2 個無效<br>集合成員 → 1 個有效、1 個無效<br>布林 → 1 個有效、1 個無效<br>每個類別挑一個代表值。</td><td>每個有效與無效等價類別至少有一個測試案例。</td></tr><tr><td>Cause-effect testing<br>因果測試</td><td>黑箱。分析功能的「因」（輸入條件）與「果」（動作／輸出），把兩者關係寫成決策表。</td><td>Cause-effect graph／decision table（條件樁、動作樁、規則）。</td><td>① 列出因與果並編號<br>② 建立決策表（或決策樹）描述哪些輸入組合導致哪些動作<br>③ 每條規則轉成一個測試案例並選資料</td><td>每條規則至少執行一次；並檢查完整性（case count 總和 = 2ⁿ）與一致性（相同條件組合不可對應不同動作）。</td></tr><tr><td>Use case based testing<br>以使用案例為基礎的測試</td><td>黑箱。從 expanded use case 產生情境（scenario），再展開成測試案例。</td><td>需求–use case 追溯矩陣（排優先序）、expanded use case、測試案例矩陣（V／I／N/A）。</td><td>① 用追溯矩陣排出 use case 優先序<br>② 從 expanded use case 產生主要與次要情境<br>③ 以測試案例矩陣找出測試案例<br>④ 產生測試資料值<br>⑤ 撰寫測試腳本（如 JUnit）</td><td>高優先 use case 全部測過；每個 use case 的主要情境與所有次要／例外情境（輸入無效、系統停機、使用者中途離開等）都有測試案例。</td></tr><tr><td>Web testing<br>網頁應用程式測試</td><td>靜態分析（白箱）＋動態驗證。測試案例 = 一串要造訪的 URL 加上要輸入的變數值。</td><td>Web application meta-model：Web Page、Client／Server Page、Form、Frame、link to、submit to、redirect 等關係所形成的網站圖。</td><td>靜態：找出 unreachable pages、ghost pages、frame 指派錯誤、最短路徑過長；<br>動態：移除靜態頁、加入 entry／exit node，依網站圖產生 URL 序列與表單輸入值，執行後保存輸出頁面比對。</td><td>Page coverage、link coverage、define-use coverage、all-uses coverage、all-paths coverage（由弱到強）。</td></tr></tbody></table></div>
-<h4>各方法的範例</h4>
-<ul>
-<li><strong>Basis path</strong>：課本 purge(L) 程式的 V(G) = 4，四條基本路徑對應的輸入為 L = ( )、(Ap)、(Ap, Aq) 且 Ap = Aq、(Ap, Aq) 且 Ap ≠ Aq。</li>
-<li><strong>Boundary value</strong>：範圍 [3, 8] → 測 {2, 3, 4, 7, 8, 9}；資料 {32, 56, 19, 77, 21, 11} 的最小值 11、最大值 77 → 測 {10, 11, 12, 76, 77, 78}。</li>
-<li><strong>Equivalence partitioning</strong>：輸入範圍 0–100 → 負整數（無效）、0–100（有效）、大於 100（無效）；預期輸入為 &quot;SunOS&quot; → {&quot;SunOS&quot;}（有效）與其他所有字串（無效）。</li>
-<li><strong>Cause-effect</strong>：人員去留判斷程式，因為「加薪 10%、升職、個人辦公室」三個條件，果為「留下／離職」。決策表有 4 條規則，case count 為 4 + 1 + 1 + 2 = 8 = 2³，表示完整。</li>
-<li><strong>Use case based</strong>：Register for Event 的 TC1 成功報名、TC2 使用者不存在、TC3 資料無效、TC4 使用者中途離開、TC5 系統無法使用、TC6 報名已截止、TC7 重複報名。</li>
-<li><strong>Web testing</strong>：以 HttpUnit 依 URL 序列送出請求與表單值，比對回傳頁面。</li>
-</ul>
-</div></details>
-</section>
-<section class="q" id="y110q3"><h3><span class="qno">第三題</span>金鑰產生器的設計模式<span class="rep hot">重考 ×2</span><span class="also"><a href="#y100q3">100-三</a></span><span class="pts">30%</span></h3>
-<p class="prompt">回憶原文：測試的時候用固定的回傳值，真正上線用隨機值加密的考古題。</p>
-<p class="prompt">完整題目（同民國 100 年第三題）：</p>
-<p class="prompt">You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p>
-<p class="prompt">However, for the release version of the system, you want to substitute the stub implementation with the random implementation, so that the generated keys are not predictable to an outsider.</p>
-<p class="prompt">What kind of design pattern should you use for this design goal? Please use sample class diagram to illustrate your design to cover all cases in the statements.</p>
-<p class="prompt zh">中譯：你負責一個「加密網路流量」系統的整合測試。系統內有一個以亂數產生金鑰的子系統。整合測試時，你用金鑰產生器的 stub 實作，讓它產生可預測的結果；但在發行版本中，要把 stub 換成真正的亂數實作，使外部人士無法預測金鑰。請問應使用哪一種設計模式？請以範例類別圖說明你的設計，並涵蓋題目敘述中的所有情況。</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p><strong>結論：使用 Bridge Pattern（橋接模式），並由 Factory（依設定檔）決定接上哪一個實作。</strong> 學長姐整理的答案多寫 Strategy 或 Factory Method；兩者結構相近，可作為替代答案，但以題意與課本（Ch17）來看，Bridge 最貼切。</p>
-<h4>一、為什麼是 Bridge</h4>
-<ul>
-<li>題目的核心是「<strong>同一個介面、兩個實作，在測試版與發行版之間替換，而使用端（加密子系統）不需修改</strong>」。Bridge 把「抽象（對外的 KeyGenerator）」與「實作（KeyGeneratorImpl）」分開，兩邊可以獨立變化，使用端也不知道自己用的是哪一個實作。</li>
-<li>與 Ch17 Persistence Framework 的 DBMgr 完全同構：DBMgr 透過 Config.getInstance().getDB() 決定接上 Oracle、SQL 或 LDAP 實作；本題只是把「資料庫存取實作」換成「金鑰產生實作」。</li>
-<li>從測試角度看：test stub 必須提供與真實元件<strong>相同的 API</strong>，並回傳與型別相容的值；而且元件介面必須先被基準化（baselined），介面一改，stub 也要跟著改。Bridge 的 Implementor 介面正好就是這個被基準化的介面，stub 與真實實作都去實作它。</li>
-<li>替換發生在「建置／部署設定」層級（整合測試環境 vs. 正式環境），不是執行中由使用者挑選演算法，這正是 Bridge 的使用情境。</li>
-</ul>
-<h4>二、與其他候選模式的比較</h4>
-<div class="tw"><table><thead><tr><th><strong>模式</strong></th><th><strong>能否達成</strong></th><th><strong>說明</strong></th></tr></thead><tbody><tr><td>Bridge（建議）</td><td>最適合</td><td>分離介面與實作，兩者獨立演進；實作在設定時決定、使用端完全不知情。</td></tr><tr><td>Strategy</td><td>可以</td><td>結構相似（Context 持有介面參考、可替換）。但 Strategy 著重「執行時依情境切換演算法」（例如 Ch16 的版面配置演算法），本題的替換是版本層級。答 Strategy 並說明清楚也合理。</td></tr><tr><td>Factory Method／Abstract Factory</td><td>搭配使用</td><td>負責「建立哪一個實作」，本身不解決介面與實作分離的問題，適合作為 Bridge 的輔助角色。</td></tr></tbody></table></div>
-<h4>三、類別圖</h4>
-<figure><a href="img/6bbe0da64f.png" target="_blank"><img src="img/6bbe0da64f.png" alt="三、類別圖" loading="lazy" decoding="async" width="1766" height="1493"></a></figure>
-<div class="tw"><table><thead><tr><th><strong>類別</strong></th><th><strong>Bridge 角色</strong></th><th><strong>主要成員</strong></th><th><strong>關係</strong></th></tr></thead><tbody><tr><td>EncryptionSystem</td><td>Client</td><td>encrypt(data): byte[]</td><td>使用 KeyGenerator，不知道底層實作</td></tr><tr><td>KeyGenerator</td><td>Abstraction</td><td>- impl: KeyGeneratorImpl<br>+ generateKey(): Key</td><td>聚合 KeyGeneratorImpl（即「橋」）</td></tr><tr><td>KeyGeneratorImpl</td><td>Implementor（介面）</td><td>+ generate(len): byte[]</td><td>被基準化的介面，stub 與真實實作共用</td></tr><tr><td>StubKeyGenerator</td><td>ConcreteImplementor</td><td>+ generate()：回傳固定、可預測的位元組</td><td>實作 KeyGeneratorImpl；只在整合測試使用</td></tr><tr><td>RandomKeyGenerator</td><td>ConcreteImplementor</td><td>+ generate()：使用 SecureRandom</td><td>實作 KeyGeneratorImpl；發行版使用</td></tr><tr><td>KeyGeneratorFactory</td><td>輔助（Factory）</td><td>+ create(mode): KeyGeneratorImpl</td><td>依設定建立實作，預設為 RELEASE</td></tr></tbody></table></div>
-<h4>四、涵蓋題目中的所有情況</h4>
-<div class="tw"><table><thead><tr><th><strong>情況</strong></th><th><strong>接上的實作</strong></th><th><strong>結果</strong></th></tr></thead><tbody><tr><td>整合測試</td><td>StubKeyGenerator</td><td>金鑰可預測，加密輸出可以和預期值比對，output comparator 能自動判定對錯。</td></tr><tr><td>發行版本</td><td>RandomKeyGenerator</td><td>金鑰由 SecureRandom 產生，外部人士無法預測。</td></tr><tr><td>單獨測試加密模組</td><td>StubKeyGenerator＋test driver</td><td>把金鑰子系統隔離，失敗時可確定是加密模組本身的問題。</td></tr><tr><td>日後更換金鑰來源（例如硬體 HSM）</td><td>新增 HsmKeyGenerator</td><td>只要實作同一介面，EncryptionSystem 與 KeyGenerator 都不必修改。</td></tr></tbody></table></div>
-<h4>五、範例程式（Java）</h4>
-<pre><code>interface KeyGeneratorImpl {             // Implementor
-    byte[] generate(int length);
-}
-
-class StubKeyGenerator implements KeyGeneratorImpl {   // 整合測試用
-    public byte[] generate(int length) {
-        byte[] key = new byte[length];
-        java.util.Arrays.fill(key, (byte) 0x2A);       // 固定、可預測
-        return key;
-    }
-}
-
-class RandomKeyGenerator implements KeyGeneratorImpl { // 發行版用
-    private final java.security.SecureRandom rng = new java.security.SecureRandom();
-    public byte[] generate(int length) {
-        byte[] key = new byte[length];
-        rng.nextBytes(key);                             // 不可預測
-        return key;
-    }
-}
-
-class KeyGenerator {                                    // Abstraction
-    private final KeyGeneratorImpl impl;
-    KeyGenerator(KeyGeneratorImpl impl) { this.impl = impl; }
-    byte[] generateKey() { return impl.generate(16); }
-}
-
-class KeyGeneratorFactory {
-    static KeyGeneratorImpl create() {
-        // 預設一律 RELEASE；只有測試環境明確設定 TEST 才接上 stub
-        return &quot;TEST&quot;.equals(System.getenv(&quot;KEYGEN_MODE&quot;))
-                ? new StubKeyGenerator() : new RandomKeyGenerator();
-    }
-}
-
-class EncryptionSystem {                                // Client
-    private final KeyGenerator keyGen = new KeyGenerator(KeyGeneratorFactory.create());
-    byte[] encrypt(byte[] data) { byte[] key = keyGen.generateKey(); /* ... */ return data; }
-}</code></pre>
-<p>補充：發行版的建置設定應鎖定 RELEASE，並在系統測試加一個檢查「連續產生的金鑰不相同」，避免 stub 被誤包進正式版本。</p>
-</div></details>
-</section>
-</section>
-<section class="year" id="y104"><h2>民國 104 年　軟體工程　期末考</h2>
-<p class="meta">考後回憶｜開書考｜共三題，滿分 100 分</p>
-<p class="note">※ 打開你的課本　※ 關掉你的手機　※ 關掉你的電腦　※ 關掉你的朋友</p>
-<p class="note">※ Do not cheat, you will be failed the entire course if you do so.</p>
-<p class="note">※ Have nice winter vacation, and happy new lunar year.</p>
-<section class="q" id="y104q1"><h3><span class="qno">第一題</span>瀑布模型與敏捷模型的泳道活動圖<span class="rep hot">重考 ×2</span><span class="also"><a href="#y111q1">111-一</a></span><span class="pts">35%</span></h3>
-<p class="prompt">請畫出 Waterfall Model（瀑布模型）和敏捷模型（Agile Process Models）的 (swim lane) activity diagram，並介紹兩個模型的不同之處。</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<h4>一、瀑布模型（Waterfall）泳道活動圖</h4>
-<figure><a href="img/8e63a5b151.png" target="_blank"><img src="img/8e63a5b151.png" alt="一、瀑布模型（Waterfall）泳道活動圖" loading="lazy" decoding="async" width="2286" height="2831"></a></figure>
-<h4>二、敏捷模型（Agile／Scrum）泳道活動圖</h4>
-<figure><a href="img/c629e462fb.png" target="_blank"><img src="img/c629e462fb.png" alt="二、敏捷模型（Agile／Scrum）泳道活動圖" loading="lazy" decoding="async" width="2014" height="2548"></a></figure>
-<p>課本（Kung）的 Agile Unified Methodology 也是同樣的結構：<strong>規劃階段</strong>（需求萃取 → 由需求推導 use case → 把 use case 與子系統分配到各迭代 → 架構設計）只做一次；<strong>迭代階段</strong>每一輪都做「接受需求變更 → domain modeling → actor-system interaction modeling → behavior modeling 與責任分配 → 推導設計類別圖 → TDD、整合與部署」，並以客戶回饋進入下一輪。</p>
-<h4>三、兩張圖的差異（標示處）</h4>
-<ol>
-<li><strong>流程形狀</strong>：瀑布是由上而下的單向階段，只有「簽核」與「有缺陷」時才退回；敏捷有兩層迴圈——外層是一個個 Sprint，內層是 Sprint 內每天的開發循環。</li>
-<li><strong>客戶泳道</strong>：瀑布的客戶只出現在頭（需求）與尾（驗收）；敏捷的 PO 與利害關係人每個 Sprint 都參與。</li>
-<li><strong>測試位置</strong>：瀑布的測試集中在實作完成之後；敏捷的測試在每個 Sprint 內與開發同時進行（TDD）。</li>
-<li><strong>交付點</strong>：瀑布只有最後一次交付；敏捷每個 Sprint 結束都有可運作的增量。</li>
-</ol>
-<div class="tw"><table><thead><tr><th><strong>比較項目</strong></th><th><strong>瀑布模型</strong></th><th><strong>敏捷模型</strong></th></tr></thead><tbody><tr><td>開發流程</td><td>線性、循序，前一階段完成才進入下一階段</td><td>迭代、漸進，每 2–4 週一輪</td></tr><tr><td>需求變更</td><td>需求在初期凍結，變更需正式變更單，成本高</td><td>歡迎變更，每輪結束重新排序 Backlog</td></tr><tr><td>客戶參與</td><td>主要在專案開始與結束</td><td>全程參與，每輪檢視成果</td></tr><tr><td>交付</td><td>專案結尾一次交付完整產品</td><td>每輪交付可運作的功能</td></tr><tr><td>測試</td><td>實作完成後才集中測試，問題發現晚</td><td>每輪都測試，持續做迴歸測試</td></tr><tr><td>文件</td><td>文件是重點，也是階段之間的交接依據</td><td>可運作的軟體重於詳盡文件，夠用就好</td></tr><tr><td>風險</td><td>問題較晚才浮現</td><td>早期、頻繁的回饋，及早發現問題</td></tr><tr><td>團隊</td><td>依職能分工、串列作業，測試者與開發者分開</td><td>小型跨職能團隊，開發與測試一起工作</td></tr><tr><td>適用情境</td><td>需求明確穩定、規模大、對正確性與安全要求高、合約固定價格</td><td>需求不明或常變、需要快速上市的軟體專案</td></tr></tbody></table></div>
-<p>敏捷宣言的四個價值：個人與互動重於流程與工具；可用的軟體重於詳盡的文件；與客戶合作重於合約協商；回應變化重於遵循計畫。</p>
-</div></details>
-</section>
-<section class="q" id="y104q2"><h3><span class="qno">第二題</span>六種測試方法比較表<span class="rep hot">重考 ×2</span><span class="also"><a href="#y110q2">110-二</a></span><span class="pts">35%</span></h3>
-<p class="prompt">請以表格分別列出以下幾種測試方法 basis path testing、boundary value testing、equivalence partitioning、cause-effect testing、use case based testing、web testing 中的 (A) Method (B) Model (C) Test case generate (D) Test criteria。</p>
-<p class="prompt">（課本第 20 章章末習題）</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p>前三種黑箱方法（等價劃分、邊界值、因果）與白箱的基本路徑測試出自 Ch20.1、20.2；use case based testing 出自 Ch20.3；web testing 出自 Ch20.5。</p>
-<div class="tw"><table><thead><tr><th><strong>測試方法</strong></th><th><strong>(A) Method</strong></th><th><strong>(B) Model</strong></th><th><strong>(C) Test case generation</strong></th><th><strong>(D) Test criteria</strong></th></tr></thead><tbody><tr><td>Basis path testing<br>基本路徑測試</td><td>白箱。依程式的控制結構，找出一組線性獨立的基本路徑，每條路徑設計一個測試案例。</td><td>Flow graph（控制流程圖）＋ cyclomatic complexity V(G)。</td><td>① 畫 flow graph<br>② 算 V(G) = 邊數 − 節點數 + 2 = 封閉區域數 + 1 = 二元判斷數 + 1<br>③ 找出基本路徑（每個迴圈走 0 次或 1 次）<br>④ 確認路徑數 = V(G)<br>⑤ 為每條路徑找出會走到它的輸入值</td><td>每條基本路徑至少執行一次（路徑數 = V(G)），因此也達到 statement 與 branch coverage。</td></tr><tr><td>Boundary value testing<br>邊界值測試</td><td>黑箱，補足等價劃分：錯誤常發生在分割的「邊緣」，因此在邊界上取值。</td><td>輸入／輸出值域的分割及其邊界；資料結構的容量上限。</td><td>範圍 (a, b)：取 a、b、a 的上下、b 的上下；<br>若是數個值：取 min、max 及其上下；<br>輸出條件同樣套用；<br>陣列上限（如 100 筆）測到滿；<br>特殊值：0、1、極大值、null list、空陣列、滿陣列。</td><td>每個輸入與輸出條件的每個邊界及其相鄰值都被測過。</td></tr><tr><td>Equivalence partitioning<br>等價劃分</td><td>黑箱。用等價關係（自反、對稱、遞移）把輸入值域切成互不相交的子集合，同一子集合的值會找出相同的錯誤，因此每類取一個值即可，減少測試案例數。</td><td>等價類別表（有效類別／無效類別），也可用於輸出值域。</td><td>範圍 → 1 個有效、2 個無效類別<br>指定值 → 1 個有效、2 個無效<br>集合成員 → 1 個有效、1 個無效<br>布林 → 1 個有效、1 個無效<br>每個類別挑一個代表值。</td><td>每個有效與無效等價類別至少有一個測試案例。</td></tr><tr><td>Cause-effect testing<br>因果測試</td><td>黑箱。分析功能的「因」（輸入條件）與「果」（動作／輸出），把兩者關係寫成決策表。</td><td>Cause-effect graph／decision table（條件樁、動作樁、規則）。</td><td>① 列出因與果並編號<br>② 建立決策表（或決策樹）描述哪些輸入組合導致哪些動作<br>③ 每條規則轉成一個測試案例並選資料</td><td>每條規則至少執行一次；並檢查完整性（case count 總和 = 2ⁿ）與一致性（相同條件組合不可對應不同動作）。</td></tr><tr><td>Use case based testing<br>以使用案例為基礎的測試</td><td>黑箱。從 expanded use case 產生情境（scenario），再展開成測試案例。</td><td>需求–use case 追溯矩陣（排優先序）、expanded use case、測試案例矩陣（V／I／N/A）。</td><td>① 用追溯矩陣排出 use case 優先序<br>② 從 expanded use case 產生主要與次要情境<br>③ 以測試案例矩陣找出測試案例<br>④ 產生測試資料值<br>⑤ 撰寫測試腳本（如 JUnit）</td><td>高優先 use case 全部測過；每個 use case 的主要情境與所有次要／例外情境（輸入無效、系統停機、使用者中途離開等）都有測試案例。</td></tr><tr><td>Web testing<br>網頁應用程式測試</td><td>靜態分析（白箱）＋動態驗證。測試案例 = 一串要造訪的 URL 加上要輸入的變數值。</td><td>Web application meta-model：Web Page、Client／Server Page、Form、Frame、link to、submit to、redirect 等關係所形成的網站圖。</td><td>靜態：找出 unreachable pages、ghost pages、frame 指派錯誤、最短路徑過長；<br>動態：移除靜態頁、加入 entry／exit node，依網站圖產生 URL 序列與表單輸入值，執行後保存輸出頁面比對。</td><td>Page coverage、link coverage、define-use coverage、all-uses coverage、all-paths coverage（由弱到強）。</td></tr></tbody></table></div>
-<h4>各方法的範例</h4>
-<ul>
-<li><strong>Basis path</strong>：課本 purge(L) 程式的 V(G) = 4，四條基本路徑對應的輸入為 L = ( )、(Ap)、(Ap, Aq) 且 Ap = Aq、(Ap, Aq) 且 Ap ≠ Aq。</li>
-<li><strong>Boundary value</strong>：範圍 [3, 8] → 測 {2, 3, 4, 7, 8, 9}；資料 {32, 56, 19, 77, 21, 11} 的最小值 11、最大值 77 → 測 {10, 11, 12, 76, 77, 78}。</li>
-<li><strong>Equivalence partitioning</strong>：輸入範圍 0–100 → 負整數（無效）、0–100（有效）、大於 100（無效）；預期輸入為 &quot;SunOS&quot; → {&quot;SunOS&quot;}（有效）與其他所有字串（無效）。</li>
-<li><strong>Cause-effect</strong>：人員去留判斷程式，因為「加薪 10%、升職、個人辦公室」三個條件，果為「留下／離職」。決策表有 4 條規則，case count 為 4 + 1 + 1 + 2 = 8 = 2³，表示完整。</li>
-<li><strong>Use case based</strong>：Register for Event 的 TC1 成功報名、TC2 使用者不存在、TC3 資料無效、TC4 使用者中途離開、TC5 系統無法使用、TC6 報名已截止、TC7 重複報名。</li>
-<li><strong>Web testing</strong>：以 HttpUnit 依 URL 序列送出請求與表單值，比對回傳頁面。</li>
-</ul>
-</div></details>
-</section>
-<section class="q" id="y104q3"><h3><span class="qno">第三題</span>產品銷售系統的設計模式與類別圖<span class="pts">30%</span></h3>
-<p class="prompt">某一個系統是做產品銷售的，會有 catalog、product、unit ……（題目敘述有點忘了），請寫出這個系統會用到哪些 design pattern，並簡單說明理由，最後畫出這個系統需要的 class diagram。</p>
-<p class="prompt">※ 可以參考課本第 10 章（Applying Responsibility Assignment Patterns）、第 16 章（Applying Patterns）。</p>
-<details class="ans" open><summary>參考答案</summary><div>
-<p>題目回憶不完整，以下先說明假設：<strong>Catalog</strong> 是商品目錄，可以再分子目錄；<strong>Product</strong> 是產品（例如某款洗髮精）；<strong>Unit</strong> 是實際販售的單位（例如單瓶、一盒六瓶），各自有價格與庫存。</p>
-<h4>一、會用到的設計模式與理由</h4>
-<div class="tw"><table><thead><tr><th><strong>模式</strong></th><th><strong>出處</strong></th><th><strong>用在哪裡</strong></th><th><strong>理由</strong></th></tr></thead><tbody><tr><td>Composite</td><td>Ch16</td><td>Catalog 可包含子 Catalog 與 Product</td><td>目錄是遞迴的「部分－整體」結構。Client 以同一個 CatalogComponent 介面處理目錄與產品，不必區分，新增目錄層級也不需改程式。</td></tr><tr><td>Iterator</td><td>Ch16</td><td>走訪整棵目錄樹（列出全部商品、搜尋）</td><td>不暴露目錄的內部結構，也可提供不同的走訪方式（深度優先、只列上架商品）。</td></tr><tr><td>Strategy</td><td>Ch16</td><td>價格計算：一般價、會員價、數量折扣、促銷</td><td>定價規則常變且要能互換，封裝成可抽換的策略，不必修改 Unit。</td></tr><tr><td>Observer</td><td>Ch16</td><td>Unit 的價格或庫存變動時，通知購物車與「貨到通知我」的訂閱者</td><td>讓被觀察者與觀察者低耦合，新增通知對象不影響 Unit。</td></tr><tr><td>Controller</td><td>Ch10（GRASP）</td><td>SalesController 接收 UI 的系統事件（加入購物車、結帳）</td><td>讓 UI 不直接處理商業邏輯，集中處理一個 use case 的流程。</td></tr><tr><td>Expert</td><td>Ch10（GRASP）</td><td>Unit 計算自己的價格；OrderLine 計算小計；Order 計算總額</td><td>把責任交給擁有所需資訊的類別。</td></tr><tr><td>Creator</td><td>Ch10（GRASP）</td><td>Product 建立 Unit；Order 建立 OrderLine</td><td>A 包含或聚合 B 時，由 A 負責建立 B。</td></tr><tr><td>Low Coupling／High Cohesion</td><td>Ch10（GRASP）</td><td>整體責任分配的檢驗原則</td><td>每個類別只做一件事，彼此依賴越少越好。</td></tr></tbody></table></div>
-<h4>二、類別圖</h4>
-<figure><a href="img/bfc9b66496.png" target="_blank"><img src="img/bfc9b66496.png" alt="二、類別圖" loading="lazy" decoding="async" width="1657" height="2141"></a></figure>
-<div class="tw"><table><thead><tr><th><strong>類別</strong></th><th><strong>屬性</strong></th><th><strong>操作</strong></th><th><strong>關係</strong></th></tr></thead><tbody><tr><td>CatalogComponent（抽象）</td><td>name</td><td>getName()、add()、remove()、createIterator()</td><td>Composite 的 Component</td></tr><tr><td>Catalog</td><td>children: List&lt;CatalogComponent&gt;</td><td>add()、remove()、getChildren()</td><td>繼承 CatalogComponent；聚合 0..* 個 CatalogComponent</td></tr><tr><td>Product</td><td>productId、description</td><td>addUnit()、getUnits()</td><td>繼承 CatalogComponent（leaf）；組合 1..* 個 Unit</td></tr><tr><td>Unit</td><td>sku、unitName、basePrice、stock</td><td>getPrice(qty)、attach(o)、setStock()</td><td>使用 PricingStrategy；通知 StockObserver</td></tr><tr><td>PricingStrategy（介面）</td><td>—</td><td>calcPrice(unit, qty)</td><td>實作：RegularPricing、MemberPricing、VolumeDiscount</td></tr><tr><td>StockObserver（介面）</td><td>—</td><td>update(unit)</td><td>實作：Cart、RestockSubscriber</td></tr><tr><td>Order</td><td>orderId、date、customer</td><td>addLine()、total()</td><td>組合 1..* 個 OrderLine</td></tr><tr><td>OrderLine</td><td>qty</td><td>subtotal()</td><td>參照一個 Unit</td></tr><tr><td>SalesController</td><td>—</td><td>addToCart()、checkout()</td><td>使用 Catalog、Order</td></tr></tbody></table></div>
-</div></details>
-</section>
-</section>
-<section class="year" id="y100"><h2>民國 100 年　軟體工程　期末考</h2>
-<p class="meta">原始考卷（Final Exam, Fall 2011）｜開書考｜180 分鐘｜共三題，滿分 100 分</p>
-<p class="note">Final Exam for Software Engineering of Fall 2011</p>
-<p class="note">Open book, close friend, open notes. Total score is 100 points. Please write your answer in separate sheet(s) and label your answer appropriately to avoid any confusion during grading. This is a 180 minutes exam.</p>
-<p class="note">Have a wonderful winter vacation and Happy Lunar New Year. Please do not cheat. You will fail the entire class if you do so.</p>
-<section class="q" id="y100q1"><h3><span class="qno">第一題</span>測試週期的活動圖與 WBS<span class="pts">35%</span></h3>
+</div></details></section>
+<section id="q4"><h3>測試週期的活動圖與 WBS<span class="yrs"><i>100</i></span></h3>
 <p class="prompt">Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of testing.</p>
 <p class="prompt">Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p>
 <p class="prompt">Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p>
 <p class="prompt">The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p>
 <p class="prompt zh">中譯：請提供詳細的活動圖，涵蓋整個測試週期的流程、角色與活動。接著用工作分解結構（WBS）描述每個與測試相關的活動應包含哪些任務（流程中可能有與測試無直接關係的活動，若需要可在此表達，作為前提條件）。最後，針對每個任務描述其前提條件、主要工作以及如何驗證品質。你的答案應能讓你嚴格遵循，成為一位稱職的測試專案經理。</p>
-<details class="ans" open><summary>參考答案</summary><div>
+<details class="ans" open><summary>參考解答</summary><div>
 <h4>一、角色</h4>
 <div class="tw"><table><thead><tr><th><strong>角色</strong></th><th><strong>在測試週期中的責任</strong></th></tr></thead><tbody><tr><td>客戶／使用者</td><td>提供需求、參與驗收測試（alpha／beta）、簽核</td></tr><tr><td>專案經理／測試經理</td><td>撰寫測試計畫、估算工作量與時程、分派人力（skill matrix）、追蹤進度與風險、決定是否發布</td></tr><tr><td>系統分析師</td><td>提供 SRS 與 use case，協助撰寫驗收測試計畫</td></tr><tr><td>系統設計師</td><td>提供架構與設計文件，協助撰寫整合測試計畫</td></tr><tr><td>開發人員</td><td>TDD 撰寫單元測試、修正缺陷、提供 test driver／stub</td></tr><tr><td>測試工程師</td><td>設計測試案例、準備測試資料與環境、執行整合／系統測試、回報缺陷</td></tr><tr><td>組態管理員</td><td>管理測試基準版本（baseline）、變更控制</td></tr></tbody></table></div>
 <h4>二、活動圖（泳道）</h4>
@@ -427,15 +156,14 @@ class EncryptionSystem {                                // Client
 <li><strong>Test Summary Report</strong>：列出所有需調查的失效，讓開發人員排優先序並規劃修改；修改可能再引發新的測試。</li>
 <li>Test Plan 與 Test Case Specification 要及早撰寫，並納入組態管理，隨系統模型變動而更新。</li>
 </ul>
-</div></details>
-</section>
-<section class="q" id="y100q2"><h3><span class="qno">第二題</span>邏輯設計週期的活動圖與 WBS<span class="pts">35%</span></h3>
+</div></details></section>
+<section id="q5"><h3>邏輯設計週期的活動圖與 WBS<span class="yrs"><i>100</i></span></h3>
 <p class="prompt">Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of logical design (i.e., coverage of chapter 6 and 7).</p>
 <p class="prompt">Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p>
 <p class="prompt">Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p>
 <p class="prompt">The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p>
 <p class="prompt zh">中譯：請提供詳細的活動圖，涵蓋整個邏輯設計週期（即第 6、7 章範圍）的流程、角色與活動。接著用 WBS 描述每個活動應包含的任務（可表達非直接相關的活動作為前提條件），最後描述每個任務的前提條件、主要工作與品質驗證方式。</p>
-<details class="ans" open><summary>參考答案</summary><div>
+<details class="ans" open><summary>參考解答</summary><div>
 <p>當年教科書（Bruegge）的第 6、7 章是「System Design：分解系統」與「System Design：處理設計目標」；本課程 Ch6「Architectural Design」的流程（決定設計目標 → 判斷系統類型 → 套用架構風格或自行設計 → 定義子系統功能、介面與互動 → 審查）涵蓋同樣的內容，以下合併作答。</p>
 <h4>一、角色</h4>
 <div class="tw"><table><thead><tr><th><strong>角色</strong></th><th><strong>責任</strong></th></tr></thead><tbody><tr><td>專案經理</td><td>安排設計活動與審查、管理未解決議題（open issues）、控管時程</td></tr><tr><td>架構師（Architect）</td><td>主導子系統分解、架構風格選擇，確保整體一致</td></tr><tr><td>子系統聯絡人（Architecture liaison）</td><td>代表各子系統團隊，協調子系統之間的介面</td></tr><tr><td>開發人員</td><td>參與設計、對新技術做原型評估</td></tr><tr><td>文件編輯（Document editor）</td><td>整合並維護系統設計文件（SDD）</td></tr><tr><td>審查者（Reviewer）</td><td>未參與設計的開發人員或其他專案的同儕，獨立審查設計</td></tr><tr><td>客戶</td><td>只在設計目標的取捨（例如成本與效能衝突）需要決策時參與</td></tr></tbody></table></div>
@@ -445,14 +173,77 @@ class EncryptionSystem {                                // Client
 <figure><a href="img/1a068b2057.png" target="_blank"><img src="img/1a068b2057.png" alt="三、WBS" loading="lazy" decoding="async" width="1495" height="1280"></a></figure>
 <h4>四、每個任務的前提條件、主要工作與品質驗證</h4>
 <div class="tw"><table><thead><tr><th><strong>任務</strong></th><th><strong>前提條件</strong></th><th><strong>主要工作</strong></th><th><strong>如何驗證品質</strong></th></tr></thead><tbody><tr><td>1 分析模型簽核</td><td>需求萃取與分析完成</td><td>客戶確認 use case、物件模型與非功能需求</td><td>分析模型完整、一致、明確、正確；客戶簽核</td></tr><tr><td>2.1 推導設計目標</td><td>非功能需求已定義</td><td>把效能、可靠度、成本等需求轉成可檢驗的設計目標</td><td>每個設計目標都能追溯到某一條非功能需求</td></tr><tr><td>2.2 目標取捨</td><td>設計目標清單</td><td>處理互相衝突的目標（例如效能 vs. 成本、記憶體 vs. 速度）並排序</td><td>衝突目標都已排優先序，且不違反任何非功能需求</td></tr><tr><td>3.1 架構風格</td><td>設計目標、系統類型</td><td>選擇適合的架構風格；沒有現成風格時自行設計</td><td>風格符合系統類型特性；有記錄選擇理由</td></tr><tr><td>3.2 子系統分解</td><td>架構風格確定</td><td>依高內聚、低耦合切出子系統，每個 use case 分配到子系統</td><td>每個子系統都能追溯到 use case 或非功能需求；每個 use case 都對應到一組子系統</td></tr><tr><td>3.3 子系統介面</td><td>子系統清單</td><td>定義各子系統提供的服務、介面與互動行為</td><td>每個子系統都有定義；名稱易懂；子系統之間傳遞的資料方式一致</td></tr><tr><td>4.1 硬體／軟體對應</td><td>子系統清單</td><td>決定節點與部署、採用的現成元件</td><td>新技術已評估其適用性與穩健性；效能與可靠度需求在此分解下仍成立</td></tr><tr><td>4.2 持久化資料</td><td>物件模型</td><td>決定哪些物件要保存、儲存方式與資料庫</td><td>每個持久化物件都知道在哪個 use case 建立與刪除</td></tr><tr><td>4.3 存取控制</td><td>參與者與物件清單</td><td>建立 access matrix、認證與加密機制</td><td>每個參與者都有存取政策，且與安全需求一致</td></tr><tr><td>4.4 全域控制流程</td><td>子系統與部署</td><td>選擇控制機制，處理並行與同步</td><td>競爭、死結等並行問題已處理</td></tr><tr><td>4.5 邊界條件</td><td>子系統與持久化物件</td><td>為每個元件加入啟動、關機、組態 use case；為每種元件失效（如網路中斷）寫例外 use case</td><td>所有邊界條件都已處理；以 use case walkthrough 確認沒有遺漏</td></tr><tr><td>5 設計審查</td><td>4.1–4.5 完成</td><td>由獨立審查者或同儕依檢查表審查</td><td>五項準則：正確（可對應回分析模型）、完整、一致（無矛盾）、可實現、可讀</td></tr><tr><td>6 管理系統設計</td><td>審查通過</td><td>整合 SDD、追蹤 open issue、基準化並納入組態管理</td><td>所有 open issue 有負責人與期限；文件版本受控</td></tr></tbody></table></div>
-</div></details>
-</section>
-<section class="q" id="y100q3"><h3><span class="qno">第三題</span>金鑰產生器的設計模式<span class="rep hot">重考 ×2</span><span class="also"><a href="#y110q3">110-三</a></span><span class="pts">30%</span></h3>
+</div></details></section>
+<section id="q6"><h3>USB 個案的 WBS 與安排原則<span class="yrs"><i>111</i></span></h3>
+<p class="prompt">USB 個案：</p>
+<p class="prompt">(A) WBS — analysis, design, implementation, testing</p>
+<p class="prompt">(B) 你 (A) 的安排原則</p>
+<p class="prompt">（另一版本回憶：畫出 USB 那個個案的 WBS，並解釋為何這樣安排。）</p>
+<details class="ans" open><summary>參考解答</summary><div>
+<h4>個案重點</h4>
+<ul>
+<li>跨國 USB 隨身碟經銷公司要建立全球鎖碼／解鎖基礎架構：隨身碟在製造時以密碼鎖住，售出時在零售商櫃檯 PC 解鎖；鎖碼與解碼之間可由演算法直接計算。</li>
+<li>鎖碼由公司統一管理；製造商須註冊並下載鎖碼，<strong>每週回報</strong>使用情形；門市須<strong>定期回報</strong>所有解鎖紀錄。</li>
+<li>每家門市 30 個櫃檯，各一台跑 Linux 的低成本 PC，<strong>零售商不願意維護</strong>；門市有一台中央伺服器，以<strong>不穩定的 Wi-Fi</strong> 連接櫃檯；門市伺服器與總部可建立安全連線。全球 300 家門市，共 9,000 台櫃檯 PC。</li>
+<li>系統可切成四個分區：<strong>總部</strong>（鎖碼管理、對帳）、<strong>製造端</strong>、<strong>門市伺服器</strong>、<strong>櫃檯 PC</strong>。WBS 第二層以下依這四個分區展開。</li>
+</ul>
+<h4>(A) WBS</h4>
+<figure><a href="img/acc593e38d.png" target="_blank"><img src="img/acc593e38d.png" alt="(A) WBS" loading="lazy" decoding="async" width="1611" height="2120"></a></figure>
+<h4>(B) 安排原則</h4>
+<ol>
+<li><strong>第一層依題目指定的生命週期階段、葉節點是可交付成果</strong>：每個葉節點都是可以指派、追蹤的 task，有前提條件、工期、資源、產出物與驗收標準（Ch23 的 work package），大小足以規劃追蹤，又不致於微管理。</li>
+<li><strong>第二層以下依系統切割展開</strong>：WBS 與架構一致（總部、製造端、門市伺服器、櫃檯 PC），每個分區可交給一個小組平行開發；分區之間的介面先在 2.4、2.5 定義好，整合測試計畫才能依元件相依關係排順序。</li>
+<li><strong>風險優先</strong>：最大的風險是鎖碼安全、Wi-Fi 不穩與「零售商不維護 PC」。這三項在分析與設計早期處理（1.4、2.3、2.4、2.6），必要時先做原型；鎖碼演算法 → 櫃檯解鎖程式 → 門市整合 → 試點是關鍵路徑，優先安排人力。</li>
+<li><strong>測試計畫提前（V 型）</strong>：驗收測試計畫在分析階段（1.6）、整合與系統測試計畫在設計階段（2.8）就寫好；實作階段以 TDD 做單元測試。個案第 6 題的五種失效情境直接轉成 4.3 的復原測試案例。</li>
+<li><strong>能買就不寫</strong>：作業系統、資料庫、VPN、裝置管理採用現成套件；自行開發只集中在差異化的鎖碼管理、解鎖與回報。9,000 台櫃檯 PC 與 300 台門市伺服器的單價差異會被數量放大，所以 1.5、2.2 要先算全球總成本。</li>
+<li><strong>分批上線</strong>：從 1 家門市試點，到 1 個國家，再到全球，避免 300 家同時切換的風險。</li>
+<li><strong>每階段結束設審查關卡</strong>：M1 需求簽核、M2 設計基準化、M3 程式完成、M4 全球上線；用 skill matrix 指派人力，例如安全專家負責 2.3 與 3.5、網路工程師負責 2.4。</li>
+</ol>
+</div></details></section>
+<h2>測試</h2>
+<section id="q7"><h3>七種測試、生命週期與白箱／黑箱<span class="yrs hot"><i>112</i><i>111</i></span></h3>
+<p class="prompt">Please list 7 types of testing, and</p>
+<p class="prompt">(A) Organize them according to software lifecycle.</p>
+<p class="prompt">(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p>
+<p class="prompt zh">中譯：請列出 7 種測試類型，(A) 依軟體生命週期加以組織；(B) 說明白箱及／或黑箱測試策略如何適當地應用在這些測試上，以及如何依測試策略決定每一種測試的覆蓋率。</p>
+<details class="ans" open><summary>參考解答</summary><div>
+<p>依課本 Ch20 的 Test Categories，七種測試為：<strong>單元測試、整合測試、確認（驗收）測試、復原測試、安全測試、壓力測試、效能測試</strong>，後四者屬於系統測試。迴歸測試貫穿各階段，列為補充。</p>
+<h4>(A) 依軟體生命週期組織</h4>
+<p>測試計畫在 V 型的左側（開發階段）就先寫好，右側再依序執行：</p>
+<div class="tw"><table><thead><tr><th><strong>左側：開發階段</strong></th><th><strong>在此階段撰寫的計畫</strong></th><th><strong>右側：對應的測試階段</strong></th></tr></thead><tbody><tr><td>System Engineering（系統工程）</td><td>依系統需求與限制撰寫 system test plan</td><td>System Testing：確認整個系統（軟體＋硬體＋環境）滿足系統需求</td></tr><tr><td>Software Requirements Analysis（需求分析）</td><td>依軟體需求、use case 撰寫 acceptance test plan</td><td>Acceptance Testing：確認軟體滿足軟體需求</td></tr><tr><td>Design（設計）</td><td>依元件相依、介面與互動行為撰寫 integration test plan</td><td>Integration Testing：確認元件之間互動正確</td></tr><tr><td>Implementation（實作）</td><td>—</td><td>Unit Testing：以各種測試方法測試類別，建議 TDD</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th><strong>測試類型</strong></th><th><strong>執行時機</strong></th><th><strong>執行人員</strong></th><th><strong>目的</strong></th><th><strong>完成（驗收）條件</strong></th></tr></thead><tbody><tr><td>1. 單元測試<br>Unit</td><td>實作階段</td><td>開發人員（亦可由同儕或測試人員）</td><td>驗證每個模組、類別、方法的功能、結構、介面與例外處理；用 test driver 與 stub 隔離</td><td>所有單元測試通過，達到白箱覆蓋率目標（如 100% branch）</td></tr><tr><td>2. 整合測試<br>Integration</td><td>整合階段（計畫於設計階段訂定）</td><td>開發人員／整合測試人員</td><td>驗證元件之間的介面與互動；策略有 top-down（用 stub）、bottom-up（用 driver）、關鍵模組優先、功能導向等</td><td>所有介面與呼叫關係都測過，無未解決的嚴重缺陷</td></tr><tr><td>3. 確認／驗收測試<br>Validation</td><td>驗收階段（計畫於需求分析階段訂定）</td><td>客戶、使用者；alpha 由開發者觀察、beta 由客戶在真實環境自行操作</td><td>確認軟體的行為符合客戶在需求規格中的合理期待</td><td>所有需求與 use case 通過，客戶簽核</td></tr><tr><td>4. 復原測試<br>Recovery</td><td>系統測試階段</td><td>系統測試團隊</td><td>強迫系統以各種方式失效，驗證能否正確恢復、資料是否完整</td><td>恢復時間與資料完整性符合需求</td></tr><tr><td>5. 安全測試<br>Security</td><td>系統測試階段</td><td>安全測試工程師／白帽</td><td>驗證保護機制能抵擋不當存取與攻擊</td><td>弱點掃描與滲透測試無高風險項目，存取控制符合安全需求</td></tr><tr><td>6. 壓力測試<br>Stress</td><td>系統測試階段</td><td>效能測試工程師</td><td>以異常的數量、頻率或資料量運作系統，找出極限與失效行為</td><td>在指定極限下不崩潰，或能平穩降級</td></tr><tr><td>7. 效能測試<br>Performance</td><td>系統測試階段（關鍵模組可在單元層級先量）</td><td>效能測試工程師</td><td>驗證回應時間、吞吐量等非功能需求</td><td>達到需求規格中的效能數字（如一般負載下 3 秒內回應）</td></tr><tr><td>補充：迴歸測試<br>Regression</td><td>整合、驗收與維護階段，每次修改後</td><td>測試人員（自動化工具）</td><td>確認修改後功能仍正確、沒有產生副作用</td><td>既有測試全部重跑通過</td></tr></tbody></table></div>
+<h4>(B) 白箱／黑箱策略的應用與覆蓋率</h4>
+<p><strong>黑箱</strong>依功能規格設計測試（等價劃分、邊界值、因果測試），覆蓋率以<strong>需求、功能、use case、效能因素</strong>定義；<strong>白箱</strong>依程式結構與內部邏輯設計測試（基本路徑、條件、資料流、迴圈測試），覆蓋率以 <strong>statement、branch、basis path、data define-use</strong> 定義。達到預訂的覆蓋率即可停止測試。</p>
+<div class="tw"><table><thead><tr><th><strong>測試類型</strong></th><th><strong>策略</strong></th><th><strong>如何應用</strong></th><th><strong>覆蓋率如何決定</strong></th></tr></thead><tbody><tr><td>單元</td><td>白箱為主，搭配黑箱</td><td>白箱：basis path、condition、loop、data flow testing 測方法內部邏輯；黑箱：依方法的規格（pre/post condition）用等價劃分與邊界值選資料</td><td>以 structure coverage analyzer 量測 statement／branch 覆蓋率；基本路徑數須等於 cyclomatic complexity；必要時加 def-use 覆蓋</td></tr><tr><td>整合</td><td>黑箱＋白箱</td><td>黑箱：對介面參數做等價劃分、邊界值，跑 use case 情境；白箱：依模組呼叫結構與 sequence diagram 的訊息順序設計測試</td><td>介面覆蓋（每個介面與方法呼叫至少一次）、呼叫對（caller–callee）覆蓋、每張 sequence diagram 的訊息路徑都被走過</td></tr><tr><td>確認／驗收</td><td>黑箱</td><td>Use case based testing：以需求–use case 追溯矩陣排優先序，產生主要與次要情境；以等價劃分與邊界值選測試資料</td><td>Requirements coverage 與 use case coverage：高優先 use case 100%，每個 use case 的主要與例外情境都要有案例；可用 requirements coverage analyzer 檢查</td></tr><tr><td>復原</td><td>黑箱為主，白箱輔助</td><td>黑箱：注入失效（斷電、斷網、DB 毀損、程序被終止）；白箱：檢查 exception handler、rollback、交易紀錄的程式路徑</td><td>失效情境清單中每一種都至少測一次；例外處理分支的 branch coverage</td></tr><tr><td>安全</td><td>黑箱＋白箱</td><td>黑箱：滲透測試、模擬攻擊、權限越界；白箱：static analyzer、code auditor 檢查程式碼弱點與引用套件</td><td>威脅／攻擊向量清單的覆蓋、存取控制矩陣中每個「角色 × 資源」都測過；白箱以掃描規則的覆蓋為準</td></tr><tr><td>壓力</td><td>黑箱</td><td>逐步加大負載、資料量與請求頻率，直到超過設計上限</td><td>負載剖面覆蓋：尖峰、持續高載（sustained）、瞬間爆量（burst）、資源耗盡等情境都測過</td></tr><tr><td>效能</td><td>黑箱量測，白箱找瓶頸</td><td>黑箱：負載工具量測回應時間與吞吐量；白箱：profiler 與 complexity analyzer 找出熱點</td><td>每一項效能需求、每一個關鍵交易都有量測結果（performance factors coverage）</td></tr></tbody></table></div>
+<h4>何時可以停止測試</h4>
+<ul>
+<li><strong>覆蓋率準則</strong>：達到測試計畫中訂的黑箱與白箱覆蓋率即停止。</li>
+<li><strong>Zero-failure method</strong>：計算發布前還需要多少「零失效」測試時數，Hz = Ht × ln(Nc / (0.5 + Nc)) / ln((0.5 + Nc) / (Nt + Nc))。課本例：33,000 行程式、Nc = 33 × 0.03 ≈ 1、Nt = 15、Ht = 500 − 50 = 450，Hz = 450 × ln(1/1.5) / ln(1.5/16) ≈ 77，扣掉最後已無失效的 50 小時，還需 27 小時零失效測試；期間若又出現失效就繼續測試並重算。</li>
+</ul>
+</div></details></section>
+<section id="q8"><h3>六種測試方法比較表<span class="yrs hot"><i>110</i><i>104</i></span></h3>
+<p class="prompt">請以表格分別列出以下幾種測試方法 basis path testing、boundary value testing、equivalence partitioning、cause-effect testing、use case based testing、web testing 中的 (A) Method (B) Model (C) Test case generate (D) Test criteria。</p>
+<p class="prompt">（課本第 20 章章末習題）</p>
+<details class="ans" open><summary>參考解答</summary><div>
+<p>前三種黑箱方法（等價劃分、邊界值、因果）與白箱的基本路徑測試出自 Ch20.1、20.2；use case based testing 出自 Ch20.3；web testing 出自 Ch20.5。</p>
+<div class="tw"><table><thead><tr><th><strong>測試方法</strong></th><th><strong>(A) Method</strong></th><th><strong>(B) Model</strong></th><th><strong>(C) Test case generation</strong></th><th><strong>(D) Test criteria</strong></th></tr></thead><tbody><tr><td>Basis path testing<br>基本路徑測試</td><td>白箱。依程式的控制結構，找出一組線性獨立的基本路徑，每條路徑設計一個測試案例。</td><td>Flow graph（控制流程圖）＋ cyclomatic complexity V(G)。</td><td>① 畫 flow graph<br>② 算 V(G) = 邊數 − 節點數 + 2 = 封閉區域數 + 1 = 二元判斷數 + 1<br>③ 找出基本路徑（每個迴圈走 0 次或 1 次）<br>④ 確認路徑數 = V(G)<br>⑤ 為每條路徑找出會走到它的輸入值</td><td>每條基本路徑至少執行一次（路徑數 = V(G)），因此也達到 statement 與 branch coverage。</td></tr><tr><td>Boundary value testing<br>邊界值測試</td><td>黑箱，補足等價劃分：錯誤常發生在分割的「邊緣」，因此在邊界上取值。</td><td>輸入／輸出值域的分割及其邊界；資料結構的容量上限。</td><td>範圍 (a, b)：取 a、b、a 的上下、b 的上下；<br>若是數個值：取 min、max 及其上下；<br>輸出條件同樣套用；<br>陣列上限（如 100 筆）測到滿；<br>特殊值：0、1、極大值、null list、空陣列、滿陣列。</td><td>每個輸入與輸出條件的每個邊界及其相鄰值都被測過。</td></tr><tr><td>Equivalence partitioning<br>等價劃分</td><td>黑箱。用等價關係（自反、對稱、遞移）把輸入值域切成互不相交的子集合，同一子集合的值會找出相同的錯誤，因此每類取一個值即可，減少測試案例數。</td><td>等價類別表（有效類別／無效類別），也可用於輸出值域。</td><td>範圍 → 1 個有效、2 個無效類別<br>指定值 → 1 個有效、2 個無效<br>集合成員 → 1 個有效、1 個無效<br>布林 → 1 個有效、1 個無效<br>每個類別挑一個代表值。</td><td>每個有效與無效等價類別至少有一個測試案例。</td></tr><tr><td>Cause-effect testing<br>因果測試</td><td>黑箱。分析功能的「因」（輸入條件）與「果」（動作／輸出），把兩者關係寫成決策表。</td><td>Cause-effect graph／decision table（條件樁、動作樁、規則）。</td><td>① 列出因與果並編號<br>② 建立決策表（或決策樹）描述哪些輸入組合導致哪些動作<br>③ 每條規則轉成一個測試案例並選資料</td><td>每條規則至少執行一次；並檢查完整性（case count 總和 = 2ⁿ）與一致性（相同條件組合不可對應不同動作）。</td></tr><tr><td>Use case based testing<br>以使用案例為基礎的測試</td><td>黑箱。從 expanded use case 產生情境（scenario），再展開成測試案例。</td><td>需求–use case 追溯矩陣（排優先序）、expanded use case、測試案例矩陣（V／I／N/A）。</td><td>① 用追溯矩陣排出 use case 優先序<br>② 從 expanded use case 產生主要與次要情境<br>③ 以測試案例矩陣找出測試案例<br>④ 產生測試資料值<br>⑤ 撰寫測試腳本（如 JUnit）</td><td>高優先 use case 全部測過；每個 use case 的主要情境與所有次要／例外情境（輸入無效、系統停機、使用者中途離開等）都有測試案例。</td></tr><tr><td>Web testing<br>網頁應用程式測試</td><td>靜態分析（白箱）＋動態驗證。測試案例 = 一串要造訪的 URL 加上要輸入的變數值。</td><td>Web application meta-model：Web Page、Client／Server Page、Form、Frame、link to、submit to、redirect 等關係所形成的網站圖。</td><td>靜態：找出 unreachable pages、ghost pages、frame 指派錯誤、最短路徑過長；<br>動態：移除靜態頁、加入 entry／exit node，依網站圖產生 URL 序列與表單輸入值，執行後保存輸出頁面比對。</td><td>Page coverage、link coverage、define-use coverage、all-uses coverage、all-paths coverage（由弱到強）。</td></tr></tbody></table></div>
+<h4>各方法的範例</h4>
+<ul>
+<li><strong>Basis path</strong>：課本 purge(L) 程式的 V(G) = 4，四條基本路徑對應的輸入為 L = ( )、(Ap)、(Ap, Aq) 且 Ap = Aq、(Ap, Aq) 且 Ap ≠ Aq。</li>
+<li><strong>Boundary value</strong>：範圍 [3, 8] → 測 {2, 3, 4, 7, 8, 9}；資料 {32, 56, 19, 77, 21, 11} 的最小值 11、最大值 77 → 測 {10, 11, 12, 76, 77, 78}。</li>
+<li><strong>Equivalence partitioning</strong>：輸入範圍 0–100 → 負整數（無效）、0–100（有效）、大於 100（無效）；預期輸入為 &quot;SunOS&quot; → {&quot;SunOS&quot;}（有效）與其他所有字串（無效）。</li>
+<li><strong>Cause-effect</strong>：人員去留判斷程式，因為「加薪 10%、升職、個人辦公室」三個條件，果為「留下／離職」。決策表有 4 條規則，case count 為 4 + 1 + 1 + 2 = 8 = 2³，表示完整。</li>
+<li><strong>Use case based</strong>：Register for Event 的 TC1 成功報名、TC2 使用者不存在、TC3 資料無效、TC4 使用者中途離開、TC5 系統無法使用、TC6 報名已截止、TC7 重複報名。</li>
+<li><strong>Web testing</strong>：以 HttpUnit 依 URL 序列送出請求與表單值，比對回傳頁面。</li>
+</ul>
+</div></details></section>
+<h2>設計模式</h2>
+<section id="q9"><h3>金鑰產生器的設計模式（Bridge）<span class="yrs hot"><i>110</i><i>100</i></span></h3>
 <p class="prompt">You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p>
 <p class="prompt">However, for the release version of the system, you want to substitute the stub implementation with the random implementation, so that the generated keys are not predictable to an outsider.</p>
 <p class="prompt">What kind of design pattern should you use for this design goal? Please use sample class diagram to illustrate your design to cover all cases in the statements.</p>
 <p class="prompt zh">中譯：你負責一個「加密網路流量」系統的整合測試。系統內有一個以亂數產生金鑰的子系統。整合測試時，你用金鑰產生器的 stub 實作，讓它產生可預測的結果；但在發行版本中，要把 stub 換成真正的亂數實作，使外部人士無法預測金鑰。請問應使用哪一種設計模式？請以範例類別圖說明你的設計，並涵蓋題目敘述中的所有情況。</p>
-<details class="ans" open><summary>參考答案</summary><div>
+<details class="ans" open><summary>參考解答</summary><div>
 <p><strong>結論：使用 Bridge Pattern（橋接模式），並由 Factory（依設定檔）決定接上哪一個實作。</strong> 學長姐整理的答案多寫 Strategy 或 Factory Method；兩者結構相近，可作為替代答案，但以題意與課本（Ch17）來看，Bridge 最貼切。</p>
 <h4>一、為什麼是 Bridge</h4>
 <ul>
@@ -509,16 +300,46 @@ class EncryptionSystem {                                // Client
     byte[] encrypt(byte[] data) { byte[] key = keyGen.generateKey(); /* ... */ return data; }
 }</code></pre>
 <p>補充：發行版的建置設定應鎖定 RELEASE，並在系統測試加一個檢查「連續產生的金鑰不相同」，避免 stub 被誤包進正式版本。</p>
-</div></details>
-</section>
-</section>
+</div></details></section>
+<section id="q10"><h3>Persistence Framework<span class="yrs"><i>112</i></span></h3>
+<p class="prompt">What is persistent framework, what patterns can be applied to this framework and what is the benefits of applying these patterns?</p>
+<p class="prompt zh">中譯：什麼是 persistence framework？這個框架可以套用哪些設計模式？套用這些模式有什麼好處？</p>
+<p class="prompt">（回憶補充關鍵字：bridge、test）</p>
+<details class="ans" open><summary>參考解答</summary><div>
+<h4>一、什麼是 Persistence Framework</h4>
+<ul>
+<li>Persistence framework 是介於商業物件與資料庫之間的一層，<strong>把資料庫存取功能對商業物件隱藏起來</strong>；資料庫更換時，對商業物件的影響大幅降低（Ch17）。</li>
+<li>動機：若由 Controller 直接存取資料庫，會有以下問題——Controller 必須知道資料庫怎麼用、可能也要懂商業邏輯；每個 Controller 都重複寫資料庫存取程式；換資料庫就要改 Controller；資料庫在遠端時 Controller 還得實作網路協定；資料分散在多個資料庫時要逐一處理。</li>
+<li>解法是<strong>關注點分離（separation of concerns）</strong>：把資料庫相關的工作交給 <strong>DBMgr（資料庫管理者）</strong>。DBMgr 對 Controller 隱藏資料庫、是 Controller 與資料庫之間的橋樑，並負責由資料庫紀錄建構商業物件。</li>
+</ul>
+<h4>二、可套用的模式與好處</h4>
+<div class="tw"><table><thead><tr><th><strong>模式</strong></th><th><strong>解決的設計問題</strong></th><th><strong>在框架中的作法</strong></th><th><strong>好處</strong></th></tr></thead><tbody><tr><td>Bridge</td><td>DBMS 可能更換（SQL → Oracle → LDAP），或同時使用多個資料庫</td><td>DBMgr（抽象）持有 DBAccessImpl 介面（實作）；OracleAccess、SQLAccess、LDAPAccess 各自實作；由 Config 決定接哪一個</td><td>介面與實作分離、可各自獨立變化；Client 不知道用的是哪個實作；可動態更換資料庫；測試時可接上 stub 實作</td></tr><tr><td>Command</td><td>DBMgr 功能一多，每個資料庫存取類別會有上千行程式</td><td>定義 SQLCmd 介面 execute(): Object；每個操作一個具體命令（GetUser、GetBook、SaveLoan、SaveBook），存取類別把工作委派給命令</td><td>每個命令封裝一個請求、介面一致；Client 與命令解耦；容易新增命令；命令可排隊延後執行；支援 undo／redo；可再以 Composite 組合命令</td></tr><tr><td>Template Method</td><td>各命令的步驟大同小異（連線、組查詢、執行、斷線、處理結果）</td><td>SQLCmd.execute() 是樣板方法，固定呼叫 connectDB → makeQuery → executeQuery → disconnectDB → processResult；子類別只實作 makeQuery、processResult 兩個 hook</td><td>共用程式抽到父類別，易於維護；降低實作子類別的工作量；父類別可提供 hook 的預設實作</td></tr><tr><td>Factory Method</td><td>命令執行結果要建構不同的商業物件</td><td>Template method 應用在「建立物件」上：processResult() 由子類別決定建立 User、Book 等物件</td><td>物件建立延後到子類別決定，框架程式不必知道具體類別</td></tr><tr><td>Proxy（Remote）</td><td>資料庫位於遠端機器</td><td>SQLAccessProxy 實作與 SQLAccess 相同的介面，內部處理 openSocket、送出查詢、接收結果、建構物件、closeSocket（可用 TCP/IP、Java RMI、CORBA）</td><td>遠端物件在本地有代表，Client 不必處理網路通訊；也可延伸為 virtual proxy（延遲載入）、protection proxy（權限控管）、smart reference（追蹤修改過的屬性以減少 DB 操作）</td></tr><tr><td>Prototype</td><td>命令類別或要建構的物件種類很多</td><td>以複製既有原型物件的方式產生新物件</td><td>可減少命令類別數量，也可取代 Abstract Factory</td></tr></tbody></table></div>
+<h4>三、類別圖</h4>
+<figure><a href="img/a7e4e5b167.png" target="_blank"><img src="img/a7e4e5b167.png" alt="三、類別圖" loading="lazy" decoding="async" width="2413" height="1979"></a></figure>
+<h4>四、與測試的關係（回憶關鍵字）</h4>
+<ul>
+<li>因為 Bridge 把介面與實作分開，測試商業邏輯時可以接上一個回傳固定資料的 <strong>stub 資料庫實作</strong>，不必連線真正的資料庫；上線時再透過設定換成正式實作，Controller 與商業物件都不用改。</li>
+<li>這和民國 100、110 年考過的「金鑰產生器整合測試用 stub、發行版用亂數實作」是同一個概念。</li>
+</ul>
+</div></details></section>
+<section id="q11"><h3>產品銷售系統的設計模式與類別圖<span class="yrs"><i>104</i></span></h3>
+<p class="prompt">某一個系統是做產品銷售的，會有 catalog、product、unit ……（題目敘述有點忘了），請寫出這個系統會用到哪些 design pattern，並簡單說明理由，最後畫出這個系統需要的 class diagram。</p>
+<p class="prompt">※ 可以參考課本第 10 章（Applying Responsibility Assignment Patterns）、第 16 章（Applying Patterns）。</p>
+<details class="ans" open><summary>參考解答</summary><div>
+<p>題目回憶不完整，以下先說明假設：<strong>Catalog</strong> 是商品目錄，可以再分子目錄；<strong>Product</strong> 是產品（例如某款洗髮精）；<strong>Unit</strong> 是實際販售的單位（例如單瓶、一盒六瓶），各自有價格與庫存。</p>
+<h4>一、會用到的設計模式與理由</h4>
+<div class="tw"><table><thead><tr><th><strong>模式</strong></th><th><strong>出處</strong></th><th><strong>用在哪裡</strong></th><th><strong>理由</strong></th></tr></thead><tbody><tr><td>Composite</td><td>Ch16</td><td>Catalog 可包含子 Catalog 與 Product</td><td>目錄是遞迴的「部分－整體」結構。Client 以同一個 CatalogComponent 介面處理目錄與產品，不必區分，新增目錄層級也不需改程式。</td></tr><tr><td>Iterator</td><td>Ch16</td><td>走訪整棵目錄樹（列出全部商品、搜尋）</td><td>不暴露目錄的內部結構，也可提供不同的走訪方式（深度優先、只列上架商品）。</td></tr><tr><td>Strategy</td><td>Ch16</td><td>價格計算：一般價、會員價、數量折扣、促銷</td><td>定價規則常變且要能互換，封裝成可抽換的策略，不必修改 Unit。</td></tr><tr><td>Observer</td><td>Ch16</td><td>Unit 的價格或庫存變動時，通知購物車與「貨到通知我」的訂閱者</td><td>讓被觀察者與觀察者低耦合，新增通知對象不影響 Unit。</td></tr><tr><td>Controller</td><td>Ch10（GRASP）</td><td>SalesController 接收 UI 的系統事件（加入購物車、結帳）</td><td>讓 UI 不直接處理商業邏輯，集中處理一個 use case 的流程。</td></tr><tr><td>Expert</td><td>Ch10（GRASP）</td><td>Unit 計算自己的價格；OrderLine 計算小計；Order 計算總額</td><td>把責任交給擁有所需資訊的類別。</td></tr><tr><td>Creator</td><td>Ch10（GRASP）</td><td>Product 建立 Unit；Order 建立 OrderLine</td><td>A 包含或聚合 B 時，由 A 負責建立 B。</td></tr><tr><td>Low Coupling／High Cohesion</td><td>Ch10（GRASP）</td><td>整體責任分配的檢驗原則</td><td>每個類別只做一件事，彼此依賴越少越好。</td></tr></tbody></table></div>
+<h4>二、類別圖</h4>
+<figure><a href="img/bfc9b66496.png" target="_blank"><img src="img/bfc9b66496.png" alt="二、類別圖" loading="lazy" decoding="async" width="1657" height="2141"></a></figure>
+<div class="tw"><table><thead><tr><th><strong>類別</strong></th><th><strong>屬性</strong></th><th><strong>操作</strong></th><th><strong>關係</strong></th></tr></thead><tbody><tr><td>CatalogComponent（抽象）</td><td>name</td><td>getName()、add()、remove()、createIterator()</td><td>Composite 的 Component</td></tr><tr><td>Catalog</td><td>children: List&lt;CatalogComponent&gt;</td><td>add()、remove()、getChildren()</td><td>繼承 CatalogComponent；聚合 0..* 個 CatalogComponent</td></tr><tr><td>Product</td><td>productId、description</td><td>addUnit()、getUnits()</td><td>繼承 CatalogComponent（leaf）；組合 1..* 個 Unit</td></tr><tr><td>Unit</td><td>sku、unitName、basePrice、stock</td><td>getPrice(qty)、attach(o)、setStock()</td><td>使用 PricingStrategy；通知 StockObserver</td></tr><tr><td>PricingStrategy（介面）</td><td>—</td><td>calcPrice(unit, qty)</td><td>實作：RegularPricing、MemberPricing、VolumeDiscount</td></tr><tr><td>StockObserver（介面）</td><td>—</td><td>update(unit)</td><td>實作：Cart、RestockSubscriber</td></tr><tr><td>Order</td><td>orderId、date、customer</td><td>addLine()、total()</td><td>組合 1..* 個 OrderLine</td></tr><tr><td>OrderLine</td><td>qty</td><td>subtotal()</td><td>參照一個 Unit</td></tr><tr><td>SalesController</td><td>—</td><td>addToCart()、checkout()</td><td>使用 Catalog、Order</td></tr></tbody></table></div>
+</div></details></section>
 </main>
 <script>
 const b=document.getElementById('t'),ds=[...document.querySelectorAll('details.ans')];
 b.onclick=()=>{const open=ds.some(d=>d.open);ds.forEach(d=>d.open=!open);b.textContent=open?'顯示解答':'隱藏解答'};
 const links=new Map([...document.querySelectorAll('nav a')].map(a=>[a.hash.slice(1),a]));
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('nav a.on').forEach(a=>a.classList.remove('on'));const a=links.get(e.target.id);if(a)a.classList.add('on')}},{rootMargin:'0px 0px -80% 0px'});
-document.querySelectorAll('section.q,section.year').forEach(s=>io.observe(s));
+document.querySelectorAll('section').forEach(s=>io.observe(s));
 </script>
 </body>
 </html>
