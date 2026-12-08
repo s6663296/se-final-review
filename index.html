@@ -44,6 +44,18 @@ td:first-child{font-weight:600;min-width:6em}
 figure{margin:1rem 0;text-align:center}
 figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;overflow-x:auto;font-size:.85rem;line-height:1.5}
+.rep{display:inline-block;font-size:.75rem;font-weight:700;line-height:1;padding:.3rem .5rem;border-radius:999px;background:var(--line);color:var(--fg);white-space:nowrap}
+.rep.hot{background:#cf222e;color:#fff}
+.rep.near{background:#bf8700;color:#fff}
+.also{display:inline-flex;flex-wrap:wrap;gap:.3rem;font-size:.8rem;font-weight:500}
+.also a{color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:.05rem .45rem}
+.also a:hover{background:var(--soft)}
+table.ov td{vertical-align:middle;font-weight:400}
+table.ov td:first-child{min-width:0;width:1%;white-space:nowrap}
+table.ov td:nth-child(2){font-weight:600}
+nav i{font-style:normal;font-size:.7rem;font-weight:700;color:#fff;border-radius:999px;padding:0 .35rem;margin-left:.3rem;vertical-align:1px}
+nav i.hot{background:#cf222e}
+nav i.near{background:#bf8700}
 code{font-family:Consolas,"Cascadia Mono",monospace}
 @media (max-width:860px){
  nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);max-height:none;display:flex;flex-wrap:wrap;gap:.25rem;padding:.6rem}
@@ -57,31 +69,33 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </head>
 <body>
 <nav><button id="t" type="button">隱藏解答</button>
+<a class="y" href="#rep">重複題</a>
 <a class="y" href="#y112">民國 112 年</a>
-<a class="s" href="#y112q1">第一題　需求開發週期的泳道活動圖</a>
-<a class="s" href="#y112q2">第二題　七種測試、生命週期與白箱／黑箱</a>
+<a class="s" href="#y112q1">第一題　需求開發週期的泳道活動圖<i class="near">×2</i></a>
+<a class="s" href="#y112q2">第二題　七種測試、生命週期與白箱／黑箱<i class="hot">×2</i></a>
 <a class="s" href="#y112q3">第三題　Persistence Framework</a>
 <a class="y" href="#y111">民國 111 年</a>
-<a class="s" href="#y111q1">第一題　瀑布與敏捷的泳道圖及差異</a>
-<a class="s" href="#y111q2">第二題　七種測試、生命週期與覆蓋率</a>
+<a class="s" href="#y111q1">第一題　瀑布與敏捷的泳道圖及差異<i class="hot">×2</i></a>
+<a class="s" href="#y111q2">第二題　七種測試、生命週期與覆蓋率<i class="hot">×2</i></a>
 <a class="s" href="#y111q3">第三題　USB 個案的 WBS 與安排原則</a>
 <a class="y" href="#y110">民國 110 年</a>
-<a class="s" href="#y110q1">第一題　需求分析流程的泳道圖</a>
-<a class="s" href="#y110q2">第二題　六種測試方法比較表</a>
-<a class="s" href="#y110q3">第三題　金鑰產生器的設計模式</a>
+<a class="s" href="#y110q1">第一題　需求分析流程的泳道圖<i class="near">×2</i></a>
+<a class="s" href="#y110q2">第二題　六種測試方法比較表<i class="hot">×2</i></a>
+<a class="s" href="#y110q3">第三題　金鑰產生器的設計模式<i class="hot">×2</i></a>
 <a class="y" href="#y104">民國 104 年</a>
-<a class="s" href="#y104q1">第一題　瀑布模型與敏捷模型的泳道活動圖</a>
-<a class="s" href="#y104q2">第二題　六種測試方法比較表</a>
+<a class="s" href="#y104q1">第一題　瀑布模型與敏捷模型的泳道活動圖<i class="hot">×2</i></a>
+<a class="s" href="#y104q2">第二題　六種測試方法比較表<i class="hot">×2</i></a>
 <a class="s" href="#y104q3">第三題　產品銷售系統的設計模式與類別圖</a>
 <a class="y" href="#y100">民國 100 年</a>
 <a class="s" href="#y100q1">第一題　測試週期的活動圖與 WBS</a>
 <a class="s" href="#y100q2">第二題　邏輯設計週期的活動圖與 WBS</a>
-<a class="s" href="#y100q3">第三題　金鑰產生器的設計模式</a>
+<a class="s" href="#y100q3">第三題　金鑰產生器的設計模式<i class="hot">×2</i></a>
 </nav>
 <main>
+<section class="year" id="rep"><h2>重複題</h2><div class="tw"><table class="ov"><tbody><tr><td><span class="rep hot">重考</span></td><td>七種測試、生命週期與白箱／黑箱</td><td><span class="also"><a href="#y112q2">112-二</a><a href="#y111q2">111-二</a></span></td></tr><tr><td><span class="rep hot">重考</span></td><td>六種測試方法比較表</td><td><span class="also"><a href="#y110q2">110-二</a><a href="#y104q2">104-二</a></span></td></tr><tr><td><span class="rep hot">重考</span></td><td>金鑰產生器的設計模式（Bridge）</td><td><span class="also"><a href="#y110q3">110-三</a><a href="#y100q3">100-三</a></span></td></tr><tr><td><span class="rep hot">重考</span></td><td>瀑布與敏捷的泳道活動圖</td><td><span class="also"><a href="#y111q1">111-一</a><a href="#y104q1">104-一</a></span></td></tr><tr><td><span class="rep near">近似</span></td><td>需求開發／需求分析的泳道活動圖</td><td><span class="also"><a href="#y112q1">112-一</a><a href="#y110q1">110-一</a></span></td></tr></tbody></table></div><h4>每年必考題型</h4><div class="tw"><table class="ov"><tbody><tr><td><span class="rep">×6</span></td><td>泳道活動圖</td><td><span class="also"><a href="#y112q1">112-一</a><a href="#y111q1">111-一</a><a href="#y110q1">110-一</a><a href="#y104q1">104-一</a><a href="#y100q1">100-一</a><a href="#y100q2">100-二</a></span></td></tr><tr><td><span class="rep">×5</span></td><td>測試方法與策略</td><td><span class="also"><a href="#y112q2">112-二</a><a href="#y111q2">111-二</a><a href="#y110q2">110-二</a><a href="#y104q2">104-二</a><a href="#y100q1">100-一</a></span></td></tr><tr><td><span class="rep">×4</span></td><td>設計模式＋類別圖</td><td><span class="also"><a href="#y112q3">112-三</a><a href="#y110q3">110-三</a><a href="#y104q3">104-三</a><a href="#y100q3">100-三</a></span></td></tr><tr><td><span class="rep">×3</span></td><td>WBS</td><td><span class="also"><a href="#y111q3">111-三</a><a href="#y100q1">100-一</a><a href="#y100q2">100-二</a></span></td></tr></tbody></table></div></section>
 <section class="year" id="y112"><h2>民國 112 年　軟體工程　期末考</h2>
 <p class="meta">考後回憶｜申論題，共三題</p>
-<section class="q" id="y112q1"><h3>第一題　需求開發週期的泳道活動圖</h3>
+<section class="q" id="y112q1"><h3><span class="qno">第一題</span>需求開發週期的泳道活動圖<span class="rep near">近似 ×2</span><span class="also"><a href="#y110q1">110-一</a></span></h3>
 <p class="prompt">Design an activity diagram (swim lane) covering tasks, flows, roles for the cycle of requirements development (requirement elicitation, requirement analysis, requirement confirmation).</p>
 <p class="prompt zh">中譯：設計一張泳道活動圖，涵蓋需求開發週期（需求萃取、需求分析、需求確認）的任務、流程與角色。</p>
 <p class="prompt">（回憶補充：聽說至少要畫完整的三條泳道，系統自己想像。）</p>
@@ -101,7 +115,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </ul>
 </div></details>
 </section>
-<section class="q" id="y112q2"><h3>第二題　七種測試、生命週期與白箱／黑箱</h3>
+<section class="q" id="y112q2"><h3><span class="qno">第二題</span>七種測試、生命週期與白箱／黑箱<span class="rep hot">重考 ×2</span><span class="also"><a href="#y111q2">111-二</a></span></h3>
 <p class="prompt">回憶原文：7 testing, white-box, black-box，考古的！</p>
 <p class="prompt">完整題目（同民國 111 年第二題）：</p>
 <p class="prompt">Please list 7 types of testing, and</p>
@@ -124,7 +138,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </ul>
 </div></details>
 </section>
-<section class="q" id="y112q3"><h3>第三題　Persistence Framework</h3>
+<section class="q" id="y112q3"><h3><span class="qno">第三題</span>Persistence Framework</h3>
 <p class="prompt">What is persistent framework, what patterns can be applied to this framework and what is the benefits of applying these patterns?</p>
 <p class="prompt zh">中譯：什麼是 persistence framework？這個框架可以套用哪些設計模式？套用這些模式有什麼好處？</p>
 <p class="prompt">（回憶補充關鍵字：bridge、test）</p>
@@ -149,7 +163,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </section>
 <section class="year" id="y111"><h2>民國 111 年　軟體工程　期末考</h2>
 <p class="meta">考後回憶（兩份回憶版本互相對照）｜共三題</p>
-<section class="q" id="y111q1"><h3>第一題　瀑布與敏捷的泳道圖及差異</h3>
+<section class="q" id="y111q1"><h3><span class="qno">第一題</span>瀑布與敏捷的泳道圖及差異<span class="rep hot">重考 ×2</span><span class="also"><a href="#y104q1">104-一</a></span></h3>
 <p class="prompt">瀑布、敏捷各自畫一個泳道圖，兩者有何差異，標明出來。</p>
 <p class="prompt">（另一版本回憶：敏捷模型跟瀑布模型的圖跟兩者的差異？）</p>
 <details class="ans" open><summary>參考答案</summary><div>
@@ -169,7 +183,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 <p>敏捷宣言的四個價值：個人與互動重於流程與工具；可用的軟體重於詳盡的文件；與客戶合作重於合約協商；回應變化重於遵循計畫。</p>
 </div></details>
 </section>
-<section class="q" id="y111q2"><h3>第二題　七種測試、生命週期與覆蓋率</h3>
+<section class="q" id="y111q2"><h3><span class="qno">第二題</span>七種測試、生命週期與覆蓋率<span class="rep hot">重考 ×2</span><span class="also"><a href="#y112q2">112-二</a></span></h3>
 <p class="prompt">Please list 7 types of testing, and</p>
 <p class="prompt">(A) Organize them according to software lifecycle.</p>
 <p class="prompt">(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p>
@@ -190,7 +204,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </ul>
 </div></details>
 </section>
-<section class="q" id="y111q3"><h3>第三題　USB 個案的 WBS 與安排原則</h3>
+<section class="q" id="y111q3"><h3><span class="qno">第三題</span>USB 個案的 WBS 與安排原則</h3>
 <p class="prompt">USB 個案：</p>
 <p class="prompt">(A) WBS — analysis, design, implementation, testing</p>
 <p class="prompt">(B) 你 (A) 的安排原則</p>
@@ -220,7 +234,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </section>
 <section class="year" id="y110"><h2>民國 110 年　軟體工程　期末考</h2>
 <p class="meta">考後回憶｜三題皆為歷屆考古題重出｜滿分 100 分</p>
-<section class="q" id="y110q1"><h3><span class="qno">第一題</span>需求分析流程的泳道圖<span class="pts">35%</span></h3>
+<section class="q" id="y110q1"><h3><span class="qno">第一題</span>需求分析流程的泳道圖<span class="rep near">近似 ×2</span><span class="also"><a href="#y112q1">112-一</a></span><span class="pts">35%</span></h3>
 <p class="prompt">回憶原文：需求分析流程，畫泳道圖。</p>
 <p class="prompt">還原題意：請以泳道活動圖（swim lane activity diagram）畫出軟體需求分析（requirements elicitation）的完整流程，標示各角色、活動與產出。</p>
 <details class="ans" open><summary>參考答案</summary><div>
@@ -245,7 +259,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </ul>
 </div></details>
 </section>
-<section class="q" id="y110q2"><h3><span class="qno">第二題</span>六種測試方法比較表<span class="pts">35%</span></h3>
+<section class="q" id="y110q2"><h3><span class="qno">第二題</span>六種測試方法比較表<span class="rep hot">重考 ×2</span><span class="also"><a href="#y104q2">104-二</a></span><span class="pts">35%</span></h3>
 <p class="prompt">回憶原文：六種測試方式的考古題（基本路徑、Equivalent Class、Boundary test、Side affect……）。</p>
 <p class="prompt">完整題目（同民國 104 年第二題）：請以表格分別列出以下幾種測試方法 basis path testing、boundary value testing、equivalence partitioning、cause-effect testing、use case based testing、web testing 中的 (A) Method (B) Model (C) Test case generate (D) Test criteria。</p>
 <details class="ans" open><summary>參考答案</summary><div>
@@ -263,7 +277,7 @@ code{font-family:Consolas,"Cascadia Mono",monospace}
 </ul>
 </div></details>
 </section>
-<section class="q" id="y110q3"><h3><span class="qno">第三題</span>金鑰產生器的設計模式<span class="pts">30%</span></h3>
+<section class="q" id="y110q3"><h3><span class="qno">第三題</span>金鑰產生器的設計模式<span class="rep hot">重考 ×2</span><span class="also"><a href="#y100q3">100-三</a></span><span class="pts">30%</span></h3>
 <p class="prompt">回憶原文：測試的時候用固定的回傳值，真正上線用隨機值加密的考古題。</p>
 <p class="prompt">完整題目（同民國 100 年第三題）：</p>
 <p class="prompt">You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p>
@@ -335,7 +349,7 @@ class EncryptionSystem {                                // Client
 <p class="note">※ 打開你的課本　※ 關掉你的手機　※ 關掉你的電腦　※ 關掉你的朋友</p>
 <p class="note">※ Do not cheat, you will be failed the entire course if you do so.</p>
 <p class="note">※ Have nice winter vacation, and happy new lunar year.</p>
-<section class="q" id="y104q1"><h3><span class="qno">第一題</span>瀑布模型與敏捷模型的泳道活動圖<span class="pts">35%</span></h3>
+<section class="q" id="y104q1"><h3><span class="qno">第一題</span>瀑布模型與敏捷模型的泳道活動圖<span class="rep hot">重考 ×2</span><span class="also"><a href="#y111q1">111-一</a></span><span class="pts">35%</span></h3>
 <p class="prompt">請畫出 Waterfall Model（瀑布模型）和敏捷模型（Agile Process Models）的 (swim lane) activity diagram，並介紹兩個模型的不同之處。</p>
 <details class="ans" open><summary>參考答案</summary><div>
 <h4>一、瀑布模型（Waterfall）泳道活動圖</h4>
@@ -354,7 +368,7 @@ class EncryptionSystem {                                // Client
 <p>敏捷宣言的四個價值：個人與互動重於流程與工具；可用的軟體重於詳盡的文件；與客戶合作重於合約協商；回應變化重於遵循計畫。</p>
 </div></details>
 </section>
-<section class="q" id="y104q2"><h3><span class="qno">第二題</span>六種測試方法比較表<span class="pts">35%</span></h3>
+<section class="q" id="y104q2"><h3><span class="qno">第二題</span>六種測試方法比較表<span class="rep hot">重考 ×2</span><span class="also"><a href="#y110q2">110-二</a></span><span class="pts">35%</span></h3>
 <p class="prompt">請以表格分別列出以下幾種測試方法 basis path testing、boundary value testing、equivalence partitioning、cause-effect testing、use case based testing、web testing 中的 (A) Method (B) Model (C) Test case generate (D) Test criteria。</p>
 <p class="prompt">（課本第 20 章章末習題）</p>
 <details class="ans" open><summary>參考答案</summary><div>
@@ -433,7 +447,7 @@ class EncryptionSystem {                                // Client
 <div class="tw"><table><thead><tr><th><strong>任務</strong></th><th><strong>前提條件</strong></th><th><strong>主要工作</strong></th><th><strong>如何驗證品質</strong></th></tr></thead><tbody><tr><td>1 分析模型簽核</td><td>需求萃取與分析完成</td><td>客戶確認 use case、物件模型與非功能需求</td><td>分析模型完整、一致、明確、正確；客戶簽核</td></tr><tr><td>2.1 推導設計目標</td><td>非功能需求已定義</td><td>把效能、可靠度、成本等需求轉成可檢驗的設計目標</td><td>每個設計目標都能追溯到某一條非功能需求</td></tr><tr><td>2.2 目標取捨</td><td>設計目標清單</td><td>處理互相衝突的目標（例如效能 vs. 成本、記憶體 vs. 速度）並排序</td><td>衝突目標都已排優先序，且不違反任何非功能需求</td></tr><tr><td>3.1 架構風格</td><td>設計目標、系統類型</td><td>選擇適合的架構風格；沒有現成風格時自行設計</td><td>風格符合系統類型特性；有記錄選擇理由</td></tr><tr><td>3.2 子系統分解</td><td>架構風格確定</td><td>依高內聚、低耦合切出子系統，每個 use case 分配到子系統</td><td>每個子系統都能追溯到 use case 或非功能需求；每個 use case 都對應到一組子系統</td></tr><tr><td>3.3 子系統介面</td><td>子系統清單</td><td>定義各子系統提供的服務、介面與互動行為</td><td>每個子系統都有定義；名稱易懂；子系統之間傳遞的資料方式一致</td></tr><tr><td>4.1 硬體／軟體對應</td><td>子系統清單</td><td>決定節點與部署、採用的現成元件</td><td>新技術已評估其適用性與穩健性；效能與可靠度需求在此分解下仍成立</td></tr><tr><td>4.2 持久化資料</td><td>物件模型</td><td>決定哪些物件要保存、儲存方式與資料庫</td><td>每個持久化物件都知道在哪個 use case 建立與刪除</td></tr><tr><td>4.3 存取控制</td><td>參與者與物件清單</td><td>建立 access matrix、認證與加密機制</td><td>每個參與者都有存取政策，且與安全需求一致</td></tr><tr><td>4.4 全域控制流程</td><td>子系統與部署</td><td>選擇控制機制，處理並行與同步</td><td>競爭、死結等並行問題已處理</td></tr><tr><td>4.5 邊界條件</td><td>子系統與持久化物件</td><td>為每個元件加入啟動、關機、組態 use case；為每種元件失效（如網路中斷）寫例外 use case</td><td>所有邊界條件都已處理；以 use case walkthrough 確認沒有遺漏</td></tr><tr><td>5 設計審查</td><td>4.1–4.5 完成</td><td>由獨立審查者或同儕依檢查表審查</td><td>五項準則：正確（可對應回分析模型）、完整、一致（無矛盾）、可實現、可讀</td></tr><tr><td>6 管理系統設計</td><td>審查通過</td><td>整合 SDD、追蹤 open issue、基準化並納入組態管理</td><td>所有 open issue 有負責人與期限；文件版本受控</td></tr></tbody></table></div>
 </div></details>
 </section>
-<section class="q" id="y100q3"><h3><span class="qno">第三題</span>金鑰產生器的設計模式<span class="pts">30%</span></h3>
+<section class="q" id="y100q3"><h3><span class="qno">第三題</span>金鑰產生器的設計模式<span class="rep hot">重考 ×2</span><span class="also"><a href="#y110q3">110-三</a></span><span class="pts">30%</span></h3>
 <p class="prompt">You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p>
 <p class="prompt">However, for the release version of the system, you want to substitute the stub implementation with the random implementation, so that the generated keys are not predictable to an outsider.</p>
 <p class="prompt">What kind of design pattern should you use for this design goal? Please use sample class diagram to illustrate your design to cover all cases in the statements.</p>
