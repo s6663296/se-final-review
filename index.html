@@ -828,7 +828,7 @@ details.full td:first-child{font-weight:600}
 <div class="tw"><table>
 <tr><th>階段</th><th>誰</th><th>做什麼</th><th>產出</th><th>為什麼</th></tr>
 <tr><td>萃取</td><td>分析師問，客戶與使用者答</td><td>客戶簡報、訪談店長與顧客、寫 user stories</td><td>初步需求、user stories</td><td class="why">需求在客戶腦中，要先挖出來</td></tr>
-<tr><td>分析</td><td>分析師；專案團隊評估可行性</td><td>建分析模型、推導 use case、和客戶排優先序</td><td>use case 圖、expanded use case、排序後的需求</td><td class="why">挖出來的需求零散又互相衝突，要整理成能開發的樣子</td></tr>
+<tr><td>分析</td><td>分析師；專案團隊評估可行性</td><td>建分析模型、推導 use case、和客戶排優先序、可行性研究</td><td>use case 圖、expanded use case、排序後的需求</td><td class="why">挖出來的需求零散又互相衝突，要整理成能開發的樣子</td></tr>
 <tr><td>確認</td><td>分析師寫，客戶與團隊審查，客戶簽核</td><td>寫 SRS、客戶試用原型、技術審查</td><td>簽核的 SRS、驗收測試計畫、迭代計畫</td><td class="why">SRS 是雙方的合約基礎，兩邊都同意才開工</td></tr>
 </table></div>
 <p><b>必畫</b>：三條泳道（客戶／使用者、系統分析師、專案團隊）；「資訊足夠？」否就回去再訪談；客戶審查與技術審查並行；「完整、一致、明確、正確？」否就回分析重做，是才簽核 SRS；最後定驗收測試與迭代計畫。</p>
@@ -866,6 +866,7 @@ details.full td:first-child{font-weight:600}
 <tr><td>⑤ 審查需求規格</td><td>SRS 草稿、審查問卷、檢查表</td><td>修正並簽核的 SRS</td><td class="why">錯誤留在需求階段，修起來最便宜</td></tr>
 <tr><td>接著</td><td>簽核的 SRS</td><td>驗收測試計畫、use case 分配到各迭代</td><td class="why">需求定了，就能決定怎麼驗收、先做哪些</td></tr>
 </table></div>
+<p><b>必畫</b>：四條泳道（客戶／管理階層、使用者、系統分析師、技術團隊／PM）。PM 啟動、排訪談 → 客戶簡報 → 分析師蒐集文獻、準備問題 → 使用者受訪、填問卷 → 分析師寫 user stories、建模型，「足夠理解領域？」否就再訪談 → 客戶說明優先序 → 分析師推導需求、編號排序 → 技術團隊做可行性研究，「可行？」否就和客戶協商調整需求 → 分析師寫 SRS → 客戶、使用者、技術審查 →「完整、一致、明確、正確？」否就回去說明優先序、重新推導，是才由客戶簽核 → 分析師定驗收測試 → 技術團隊定迭代計畫。</p>
 <div class="tw"><table>
 <tr><th>審查方式</th><th>怎麼做</th></tr>
 <tr><td>專家審查</td><td>領域專家看規格</td></tr>
@@ -931,7 +932,7 @@ details.full td:first-child{font-weight:600}
 </section>
 <section class="chap" id="a-logic"><h2>邏輯設計</h2>
 <article class="card" id="logical"><header class="ch"><h3>邏輯設計週期的活動圖與 WBS</h3><div class="yrs"><i>100</i><a class="u" href="#u-arch">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋邏輯設計週期（第 6、7 章）的流程、角色與活動；再用 WBS 描述各活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of logical design (i.e., coverage of chapter 6 and 7).</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
-<p class="rule">邏輯設計就是把需求變成子系統：定目標 → 切子系統 → 處理跨子系統的共通議題 → 審查。WBS 的前提條件就是上一個任務的產出；品質驗證幾乎都在問「能不能追溯回需求」。</p>
+<p class="rule">邏輯設計就是把需求變成子系統：定目標 → 切子系統 → 處理跨子系統的共通議題 → 審查 → 管理。前提條件大多是上一個任務的產出，但持久化與存取控制要回頭用分析模型。前三項的品質驗證問「能不能追溯回需求」，後三項問「有沒有漏處理、有沒有受控」。</p>
 <div class="tw"><table>
 <tr><th>角色</th><th>負責</th></tr>
 <tr><td>架構師</td><td>主導子系統切分與架構風格</td></tr>
@@ -942,14 +943,15 @@ details.full td:first-child{font-weight:600}
 <tr><td>審查者</td><td>沒參與設計的人，獨立審查</td></tr>
 <tr><td>客戶</td><td>只在設計目標衝突時做決策</td></tr>
 </table></div>
+<p><b>必畫</b>：五條泳道（專案經理、架構師、子系統聯絡人／開發、審查者、文件編輯）。PM 確認分析模型已簽核 → 架構師排設計目標、判斷系統類型、選架構風格 → 子系統分解（高內聚、低耦合）→ 聯絡人定義子系統服務與介面 → 架構師做硬軟體對應 → 聯絡人評估新技術、做原型 → 架構師處理持久化、存取控制、全域控制流程、邊界條件 → 審查者依五準則審查 → PM 記錄 open issues，「審查通過？」否就回子系統分解，是 → 文件編輯定稿 SDD、納入組態管理 → PM 設計基準化。</p>
 <div class="tw"><table>
-<tr><th>WBS</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
-<tr><td>1 分析模型簽核</td><td>客戶確認 use case、物件模型、非功能需求</td><td>完整、一致、明確、正確；客戶簽核</td><td class="why">設計的輸入要先穩定</td></tr>
-<tr><td>2 設計目標</td><td>把非功能需求轉成可檢驗的目標；衝突的目標排優先序</td><td>每個目標都追溯到需求；衝突都排好序</td><td class="why">效能和成本常常互相衝突，要先決定誰優先</td></tr>
-<tr><td>3 架構與分解</td><td>選架構風格；依高內聚、低耦合切子系統；定介面</td><td>每個 use case 都對應到子系統；介面一致</td><td class="why">切得好，各團隊才能分開做</td></tr>
-<tr><td>4 共通議題</td><td>硬軟體對應、持久化資料、存取控制、全域控制流程、邊界條件</td><td>新技術評估過；物件知道何時建立、刪除；每個角色有存取政策；死結處理過；啟動、關機、失效都有 use case</td><td class="why">這些議題橫跨所有子系統，各做各的就會不一致</td></tr>
-<tr><td>5 設計審查</td><td>獨立審查者照檢查表審</td><td>正確、完整、一致、可實現、可讀</td><td class="why">設計者看不見自己的盲點</td></tr>
-<tr><td>6 管理系統設計</td><td>整合 SDD、追蹤 open issue、納入組態管理</td><td>open issue 都有負責人和期限；文件版本受控</td><td class="why">設計會一直改，要能追蹤版本</td></tr>
+<tr><th>WBS</th><th>前提</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
+<tr><td>1 分析模型簽核</td><td>需求萃取與分析完成</td><td>客戶確認 use case、物件模型、非功能需求</td><td>完整、一致、明確、正確；客戶簽核</td><td class="why">設計的輸入要先穩定</td></tr>
+<tr><td>2 設計目標</td><td>非功能需求已定義</td><td>把非功能需求轉成可檢驗的目標；衝突的目標排優先序</td><td>每個目標都追溯到需求；衝突都排好序</td><td class="why">效能和成本常常互相衝突，要先決定誰優先</td></tr>
+<tr><td>3 架構與分解</td><td>設計目標排好序、系統類型已判斷</td><td>選架構風格；依高內聚、低耦合切子系統；定介面</td><td>每個 use case 都對應到子系統；介面一致</td><td class="why">切得好，各團隊才能分開做</td></tr>
+<tr><td>4 共通議題</td><td>子系統清單；持久化看物件模型、存取控制看參與者清單</td><td>硬軟體對應、持久化資料、存取控制、全域控制流程、邊界條件</td><td>新技術評估過；物件知道何時建立、刪除；每個角色有存取政策；死結處理過；啟動、關機、失效都有 use case</td><td class="why">這些議題橫跨所有子系統，各做各的就會不一致</td></tr>
+<tr><td>5 設計審查</td><td>4 的五項都完成</td><td>獨立審查者照檢查表審</td><td>正確、完整、一致、可實現、可讀</td><td class="why">設計者看不見自己的盲點</td></tr>
+<tr><td>6 管理系統設計</td><td>審查通過</td><td>整合 SDD、追蹤 open issue、納入組態管理</td><td>open issue 都有負責人和期限；文件版本受控</td><td class="why">設計會一直改，要能追蹤版本</td></tr>
 </table></div>
 <div class="exam"><p><b>簽、目、切、共、審、管</b>。第 4 項的五個共通議題：<b>硬、存、權、控、邊</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
@@ -976,6 +978,7 @@ details.full td:first-child{font-weight:600}
 <tr><td>RandomKeyGenerator</td><td>ConcreteImplementor</td><td>用 SecureRandom 產生</td><td class="why">正式版的金鑰不能被猜到</td></tr>
 <tr><td>KeyGeneratorFactory</td><td>輔助</td><td>依設定建立實作，預設 RELEASE</td><td class="why">換實作只改設定，不改程式</td></tr>
 </table></div>
+<p><b>類別圖必畫</b>：EncryptionSystem 使用 KeyGenerator；KeyGenerator 聚合 KeyGeneratorImpl（這條線就是橋）；StubKeyGenerator、RandomKeyGenerator 用虛線空心三角實作 KeyGeneratorImpl；KeyGeneratorFactory 建立 KeyGeneratorImpl；兩個實作旁註明「整合測試」「發行版」。</p>
 <div class="tw"><table>
 <tr><th>情況</th><th>接上</th><th>結果</th></tr>
 <tr><td>整合測試</td><td>Stub</td><td>金鑰可預測，自動比對輸出</td></tr>
@@ -1146,7 +1149,7 @@ class EncryptionSystem {                                // Client
 </ul>
 </div></details></article>
 <article class="card" id="testplan"><header class="ch"><h3>測試計畫的內容與撰寫時機<span class="kw">測試計畫</span></h3><div class="yrs"><i class="m">預測</i><a class="u" href="#u-vmodel">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>測試計畫是什麼？應包含哪些內容？各種測試計畫在生命週期的哪個階段撰寫？</span></li></ul><div class="ans">
-<p class="rule">測試計畫就是「先想好怎麼考」：需求一確定，就能寫好怎麼驗收。所以計畫在 V-model 左側寫，右側才執行。內容按「為什麼測 → 怎麼測 → 要什麼資源」的順序排。</p>
+<p class="rule">測試計畫就是「先想好怎麼考」：需求一確定，就能寫好怎麼驗收。所以計畫在 V-model 左側寫，右側才執行。內容按「測什麼 → 怎麼測 → 要什麼資源」的順序排。</p>
 <p>定義：規定要執行哪些活動，來證明軟體符合需求。</p>
 <div class="tw"><table>
 <tr><th>何時寫</th><th>寫哪份計畫</th><th>依據</th><th>為什麼這時寫</th></tr>
@@ -1157,7 +1160,7 @@ class EncryptionSystem {                                // Client
 </table></div>
 <div class="tw"><table>
 <tr><th>八項內容</th><th>要寫什麼</th></tr>
-<tr><td>為什麼測：1 Objectives、2 Types</td><td>要達成什麼；用哪些測試類型（單元到效能）</td></tr>
+<tr><td>測什麼：1 Objectives、2 Types</td><td>要達成什麼；用哪些測試類型（單元到效能）</td></tr>
 <tr><td>怎麼測：3 Methods、4 Test cases、5 Coverage criteria</td><td>黑箱、白箱方法；要跑哪些案例（高優先 use case 一定要有）；黑箱、白箱的覆蓋率準則</td></tr>
 <tr><td>要什麼資源：6 Documents、7 Resources、8 Effort &amp; schedule</td><td>SRS、設計文件等；人力、設備、工具；工作量和時程</td></tr>
 </table></div>
@@ -1215,7 +1218,7 @@ class EncryptionSystem {                                // Client
 <div class="tw"><table>
 <tr><th>方法</th><th>Method</th><th>Model</th><th>產生案例</th><th>Criteria</th></tr>
 <tr><td>Basis path</td><td>白箱，走線性獨立路徑</td><td>flow graph＋V(G)</td><td>畫圖 → 算 V(G) → 找路徑 → 每條找輸入</td><td>每條基本路徑一次（路徑數＝V(G)）</td></tr>
-<tr><td>Equivalence partitioning</td><td>黑箱，同一類的值找出同樣的錯</td><td>等價類別表（有效／無效）</td><td>範圍 1 有效 2 無效；集合、布林 1 有效 1 無效；每類取一個代表值</td><td>每個有效、無效類別至少一案</td></tr>
+<tr><td>Equivalence partitioning</td><td>黑箱，同一類的值找出同樣的錯</td><td>等價類別表（有效／無效）</td><td>範圍、指定值 1 有效 2 無效；集合、布林 1 有效 1 無效；每類取一個代表值</td><td>每個有效、無效類別至少一案</td></tr>
 <tr><td>Boundary value</td><td>黑箱，錯常在邊緣</td><td>值域分割的邊界</td><td>取 a、b 和它們的上下；min、max 的上下；陣列測到滿；0、null、空陣列</td><td>每個邊界和相鄰值都測過</td></tr>
 <tr><td>Cause-effect</td><td>黑箱，輸入組合決定動作</td><td>決策表（因、果、規則）</td><td>列因果 → 建決策表 → 每條規則一案</td><td>每條規則一次；case count 總和＝2ⁿ</td></tr>
 <tr><td>Use case based</td><td>黑箱，從使用情境出發</td><td>追溯矩陣、expanded use case、測試案例矩陣</td><td>排優先 → 主要／次要情境 → 案例矩陣 → 資料 → 腳本</td><td>高優先全測；主要與例外情境都有案例</td></tr>
@@ -1225,7 +1228,7 @@ class EncryptionSystem {                                // Client
 <tr><th>範例</th><th>答案</th><th>為什麼</th></tr>
 <tr><td>範圍 [3, 8] 的邊界值</td><td>{2, 3, 4, 7, 8, 9}</td><td class="why">兩端各取本身、內側、外側</td></tr>
 <tr><td>範圍 0～100 的等價類別</td><td>負數（無效）、0～100（有效）、大於 100（無效）</td><td class="why">範圍型：1 有效、2 無效</td></tr>
-<tr><td>V(G)</td><td>邊 − 節點 + 2 ＝ 封閉區域 + 1 ＝ 判斷數 + 1</td><td class="why">三種算法要算出同一個數</td></tr>
+<tr><td>V(G)</td><td>邊 − 節點 + 2 ＝ 封閉區域 + 1 ＝ 二元判斷數 + 1</td><td class="why">三種算法要算出同一個數</td></tr>
 <tr><td>三個條件的決策表</td><td>case count 總和要等於 2³ ＝ 8</td><td class="why">確認每種組合都被規則涵蓋</td></tr>
 </table></div>
 <div class="exam"><p>口訣：<b>方法 → 模型 → 案例 → 準則</b>。白箱只有 basis path，web 是靜態加動態，其他四種都是黑箱。</p></div>
@@ -1243,7 +1246,7 @@ class EncryptionSystem {                                // Client
 </ul>
 </div></details></article>
 <article class="card" id="testcycle"><header class="ch"><h3>測試週期的活動圖與 WBS<span class="kw">測試計畫</span></h3><div class="yrs"><i>100</i><a class="u" href="#u-vmodel">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋整個測試週期的流程、角色與活動；再用 WBS 描述各測試活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of testing.</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
-<p class="rule">測試週期就是 V-model 的實際做法：開發時先寫計畫，再設計案例、建環境，然後由小到大執行測試，最後處理缺陷並結案。WBS 的前提條件就是上一個任務的產出；品質驗證幾乎都在問「每條需求、每個介面都被測到了嗎」。</p>
+<p class="rule">測試週期就是 V-model 的實際做法：開發時先寫計畫，再設計案例、建環境，然後由小到大執行測試，最後處理缺陷並結案。WBS 的前提條件多半是前面任務的產出（執行測試還要等程式實作完成）；品質驗證幾乎都在問「每條需求、每個介面都被測到了嗎」。</p>
 <div class="tw"><table>
 <tr><th>泳道</th><th>做什麼</th></tr>
 <tr><td>客戶／使用者</td><td>提需求；alpha／beta 驗收；簽核</td></tr>
@@ -1252,15 +1255,15 @@ class EncryptionSystem {                                // Client
 <tr><td>開發人員</td><td>實作＋單元測試（TDD）；修正缺陷</td></tr>
 <tr><td>測試工程師</td><td>設計案例與資料、建環境；整合、系統測試；寫 incident report；迴歸測試</td></tr>
 </table></div>
-<p><b>必畫</b>：開發與測試設計並行（fork）；「發現缺陷？」是 → incident report → 修正 → 迴歸測試；「覆蓋率達標？」否就回去增補測試；是 → summary report → 客戶簽核 → 決定發布。</p>
+<p><b>必畫</b>：開發與測試設計並行（fork）；「發現缺陷？」是 → incident report → 修正 → 迴歸測試；系統測試通過後客戶做 alpha／beta 驗收 →「覆蓋率達標？」否就回整合測試增補；是 → summary report → 客戶簽核 → 決定發布 → 維護期迴歸測試。</p>
 <div class="tw"><table>
-<tr><th>WBS</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
-<tr><td>1 前置</td><td>SRS、設計文件、程式碼納入組態管理</td><td>已簽核、有版本號</td><td class="why">測試對象要固定，結果才有意義</td></tr>
-<tr><td>2 測試計畫</td><td>範圍、驗收／系統／整合計畫、覆蓋率準則、工作量與排程</td><td>每條需求都對應到測試；每個介面都排入整合順序；客戶與管理階層核准</td><td class="why">先想好怎麼考，才不會漏測</td></tr>
-<tr><td>3 測試設計</td><td>依各方法產生案例；準備資料、腳本、driver、stub</td><td>同儕審查；需求覆蓋分析；stub 介面和真實元件相同</td><td class="why">案例品質決定能不能找到錯</td></tr>
-<tr><td>4 環境</td><td>建置接近正式環境的測試環境</td><td>冒煙測試通過</td><td class="why">環境不像正式環境，測過也不算數</td></tr>
-<tr><td>5 執行</td><td>單元 → 整合 → 系統 → 驗收</td><td>branch 覆蓋達標；介面全測；非功能數字達標；客戶簽核</td><td class="why">由小到大，出錯時才知道錯在哪一層</td></tr>
-<tr><td>6 缺陷與結案</td><td>記錄、修正、迴歸；寫 summary report</td><td>關閉前重測通過；覆蓋率與 zero-failure 準則達成</td><td class="why">修一個錯可能弄壞別的，所以要迴歸</td></tr>
+<tr><th>WBS</th><th>前提</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
+<tr><td>1 前置</td><td>需求、設計審查完成</td><td>SRS、設計文件、程式碼納入組態管理</td><td>已簽核、有版本號</td><td class="why">測試對象要固定，結果才有意義</td></tr>
+<tr><td>2 測試計畫</td><td>SRS 基準化；整合計畫要等架構設計完成</td><td>範圍、驗收／系統／整合計畫、覆蓋率準則、工作量與排程</td><td>每條需求都對應到測試；每個介面都排入整合順序；客戶與管理階層核准</td><td class="why">先想好怎麼考，才不會漏測</td></tr>
+<tr><td>3 測試設計</td><td>測試計畫核准，需求與設計文件可用</td><td>依各方法產生案例；準備資料、腳本、driver、stub</td><td>同儕審查；需求覆蓋分析；stub 介面和真實元件相同</td><td class="why">案例品質決定能不能找到錯</td></tr>
+<tr><td>4 環境</td><td>測試計畫列出資源需求</td><td>建置接近正式環境的測試環境</td><td>冒煙測試通過</td><td class="why">環境不像正式環境，測過也不算數</td></tr>
+<tr><td>5 執行</td><td>程式實作完成（或 TDD 先寫測試）；前一層測試通過；環境就緒</td><td>單元 → 整合 → 系統 → 驗收</td><td>branch 覆蓋達標；介面全測；非功能數字達標；客戶簽核</td><td class="why">由小到大，出錯時才知道錯在哪一層</td></tr>
+<tr><td>6 缺陷與結案</td><td>發現缺陷；結案要所有測試活動完成</td><td>記錄、修正、迴歸；寫 summary report</td><td>關閉前重測通過；覆蓋率與 zero-failure 準則達成</td><td class="why">修一個錯可能弄壞別的，所以要迴歸</td></tr>
 </table></div>
 <p>四份文件：Test Plan（範圍、方法、資源、時程）、Test Case Specification（輸入、driver、stub、預期輸出）、Test Incident Report（實際和預期的差異）、Test Summary Report（失效、覆蓋率、剩餘風險）。</p>
 <div class="exam"><p><b>前、計、設、境、執、結</b>：前置、計畫、設計、環境、執行、結案。</p></div>
@@ -1288,11 +1291,11 @@ class EncryptionSystem {                                // Client
 <article class="card" id="usb"><header class="ch"><h3>USB 個案的架構概念<span class="kw">概念</span></h3><div class="yrs"><i class="m">預測</i><a class="u" href="#u-usb">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>系統如何切割？各分區需要哪些軟硬體與模組，哪些自行開發、哪些用現成套件？「零售商不願意維護櫃檯 PC」有什麼影響？各種失效情境如何處理？今天重做有何不同？</span></li></ul><div class="ans">
 <p class="rule">由限制推出架構：題目每一句限制都會決定一個元件放在哪裡。數量最多的地方（9,000 台櫃檯）要最便宜、最簡單，把複雜度往上集中到 300 台門市伺服器和總部。</p>
 <div class="tw"><table>
-<tr><th>分區</th><th>數量</th><th>自行開發</th><th>現成套件</th></tr>
-<tr><td>總部</td><td>1 套（含備援）</td><td>鎖碼產生與配發、製造商註冊、對帳、異常偵測</td><td>OS、資料庫、VPN、備份、監控</td></tr>
-<tr><td>製造端</td><td>依製造商數</td><td>鎖碼下載與燒錄、每週回報</td><td>OS、加密通訊</td></tr>
-<tr><td>門市伺服器</td><td>300 台</td><td>解鎖服務、紀錄彙整回報（store-and-forward）、櫃檯軟體派送</td><td>Linux、本地資料庫、VPN、遠端管理</td></tr>
-<tr><td>櫃檯 PC</td><td>9,000 台</td><td>極簡的解鎖用戶端</td><td>Linux（唯讀映像）</td></tr>
+<tr><th>分區</th><th>數量與硬體</th><th>自行開發</th><th>現成套件</th></tr>
+<tr><td>總部</td><td>1 套高可用伺服器叢集（含備援）</td><td>鎖碼產生與配發、製造商註冊、對帳、異常偵測</td><td>OS、資料庫、VPN、備份、監控</td></tr>
+<tr><td>製造端</td><td>製造商現有 PC＋USB 埠（依製造商數）</td><td>鎖碼下載與燒錄、每週回報</td><td>OS、加密通訊</td></tr>
+<tr><td>門市伺服器</td><td>300 台門市中央伺服器</td><td>解鎖服務、紀錄彙整回報（store-and-forward）、櫃檯軟體派送</td><td>Linux、本地資料庫、VPN、遠端管理</td></tr>
+<tr><td>櫃檯 PC</td><td>9,000 台低成本 Linux PC＋USB 埠</td><td>極簡的解鎖用戶端</td><td>Linux（唯讀映像）</td></tr>
 </table></div>
 <p><b>自製或現成</b>：只自己寫有差異、關乎安全的部分（鎖碼、解鎖、回報、對帳），其他都買現成的。授權費要乘上數量來算全球總成本，所以櫃檯優先選免授權費的開源方案。</p>
 <p><b>零售商不維護 PC</b>：影響最大的一句限制。櫃檯要無狀態、唯讀映像，壞了直接換機；資料都放門市伺服器；更新由遠端自動派送；敏感資料不留在櫃檯，被偷也不會外洩。</p>
@@ -1352,7 +1355,7 @@ class EncryptionSystem {                                // Client
 </ul>
 </div></details></article>
 <article class="card" id="usb-wbs"><header class="ch"><h3>USB 個案的 WBS 與安排原則</h3><div class="yrs"><i>111</i><a class="u" href="#u-wbs">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">111</span><span>(A) 依 analysis、design、implementation、testing 畫出 WBS；(B) 說明你的安排原則。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>(A) WBS — analysis, design, implementation, testing</p></div></details><div class="ans">
-<p class="rule">第一層照題目指定的四個階段，第二層以下照四個分區展開，讓 WBS 和架構一致、各組能平行開發。排順序的原則是：被依賴的先做，風險大的先做，測試計畫提早寫。</p>
+<p class="rule">第一層照題目指定的四個階段；實作那一支照四個分區（總部、製造端、門市伺服器、櫃檯 PC）展開，讓 WBS 和架構一致、各組能平行開發。排順序的原則是：被依賴的先做，風險大的先做，測試計畫提早寫。</p>
 <div class="tw"><table>
 <tr><th>第一層</th><th>第二層（舉要點）</th><th>里程碑</th></tr>
 <tr><td>1 分析</td><td>訪談總部、製造商、零售商；限制分析（300 店 × 30 櫃檯、Wi-Fi 不穩、零維護）；use case；非功能需求；全球成本估算；SRS 與驗收測試計畫</td><td>M1 需求簽核</td></tr>
@@ -1363,7 +1366,7 @@ class EncryptionSystem {                                // Client
 <div class="tw"><table>
 <tr><th>安排原則</th><th>怎麼做</th><th>為什麼</th></tr>
 <tr><td>葉節點是工作包</td><td>每個都寫前提、工期、資源、產出、驗收標準</td><td class="why">能指派、能追蹤，又不會管太細</td></tr>
-<tr><td>跟架構一致</td><td>第二層以下照四個分區展開，介面先定義</td><td class="why">各組平行開發，整合時才接得起來</td></tr>
+<tr><td>跟架構一致</td><td>實作照四個分區展開，介面在設計階段（通訊、資料設計）先定義</td><td class="why">各組平行開發，整合時才接得起來</td></tr>
 <tr><td>風險優先</td><td>鎖碼安全、Wi-Fi 不穩、零維護提早處理，必要時先做原型</td><td class="why">風險越晚發現，改起來越貴</td></tr>
 <tr><td>測試計畫提前</td><td>驗收計畫在分析、整合／系統計畫在設計就寫好；失效情境轉成復原測試</td><td class="why">V-model：先想好怎麼考</td></tr>
 <tr><td>能買就不寫</td><td>OS、資料庫、VPN 用現成套件；先算全球總成本</td><td class="why">數量會把單價放大</td></tr>
@@ -1371,7 +1374,7 @@ class EncryptionSystem {                                // Client
 <tr><td>階段審查</td><td>M1～M4 設關卡；用 skill matrix 分派人力</td><td class="why">每階段確認後才往下走</td></tr>
 </table></div>
 <p>關鍵路徑：鎖碼演算法 → 櫃檯解鎖程式 → 門市整合 → 試點，要優先安排人力。</p>
-<div class="exam"><p><b>階段為綱、分區為目；先依賴、先風險、先寫測試計畫</b>。</p></div>
+<div class="exam"><p><b>階段為綱、實作依分區；先依賴、先風險、先寫測試計畫</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <h4>個案重點</h4>
 <ul>
