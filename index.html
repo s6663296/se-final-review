@@ -64,15 +64,37 @@ figure{margin:12px 0}
 figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 pre{background:var(--soft);border-radius:6px;padding:10px 14px;overflow-x:auto;font-size:13.5px;line-height:1.55}
 code{font-family:var(--mono);font-size:.92em}
-.hint td a{display:inline-block;margin:0 10px 0 0;color:var(--mid);text-decoration:none}
-.hint td a:hover{text-decoration:underline}
-.hint td:first-child{font-weight:700;width:38%}
-.cram{columns:2 340px;column-gap:32px}
-.cram section{break-inside:avoid;margin:0 0 22px}
-.cram h3{font-size:16px;margin:0 0 4px;padding-bottom:4px;border-bottom:1.5px solid var(--ink)}
-.cram ul,.cram table{font-size:14.5px;margin:0}
-.cram h2{column-span:all;font-size:22px;margin:8px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.cram h2:not(:first-child){margin-top:24px}
+.yrs a{font-size:12px;font-weight:700;line-height:20px;padding:0 6px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none;font-variant-numeric:tabular-nums}
+.yrs a.m{background:none;color:var(--mid);box-shadow:inset 0 0 0 1px var(--mid)}
+.yrs a.u{background:none;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.unit h4{margin:20px 0 4px;font-size:16px}
+.unit td:first-child{font-weight:600}
+.unit table.dt td:not(:first-child),.unit table.dt th:not(:first-child){text-align:center}
+.unit a:not(.mk),.ans a,.plan a{color:var(--mid)}
+.flow{background:var(--soft);border-radius:6px;padding:8px 12px;font-weight:600;font-size:15px}
+.unit .lead{font-size:17px;line-height:1.85;color:var(--ink);margin:0 0 16px}
+ol.steps{padding-left:1.65em;margin:12px 0 16px}
+ol.steps li+li,ul.trap li+li{margin-top:7px}
+ol.steps li::marker{font-weight:700;color:var(--mid)}
+ul.trap{list-style:none;border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:16px 0;color:var(--ink2)}
+ul.trap li{padding-left:1.45em;position:relative}
+ul.trap li::before{content:"×";position:absolute;left:0;color:var(--acc);font-weight:700}
+.exam{border-left:3px solid var(--ink);background:var(--soft);padding:12px 16px;margin-top:16px}
+.exam>:first-child{margin-top:0}.exam>:last-child{margin-bottom:0}
+.formula{font-family:var(--mono);font-size:15px;background:var(--soft);border-radius:6px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+ol.cols{columns:2 240px;column-gap:24px}ol.cols li{break-inside:avoid}
+.gist{font-weight:600;background:var(--acc-bg);border-radius:6px;padding:8px 12px;margin:0 0 14px!important}
+.plan td:first-child{font-weight:700;white-space:nowrap}
+.plan td:first-child a{color:var(--ink)}
+.plan td.said{color:var(--acc);font-weight:600}
+.out{font-size:14.5px;color:var(--ink2)}
+.mq h3{font-size:17px}
+.mq .ch{margin-bottom:8px}
+.check{list-style:none;padding:0}
+.check li{padding:4px 0}
+.check input{width:16px;height:16px;vertical-align:-2px;margin-right:6px;accent-color:var(--ok)}
+.check label:has(input:checked){color:var(--ink3);text-decoration:line-through}
+.nav{display:none}.nav.on{display:block}
 @media (max-width:860px){.wrap{grid-template-columns:1fr;gap:0}.side{display:none}.brand{display:none}}
 @media print{.top,.side,.mk{display:none!important}.wrap{display:block;padding:0}.view{display:block!important}.ans{filter:none!important}}
 </style>
@@ -80,12 +102,34 @@ code{font-family:var(--mono);font-size:.92em}
 <body>
 <header class="top"><div class="top-in">
 <div class="brand">軟工期末</div>
-<nav class="tabs"><a href="#qa" data-v="qa">申論題</a><a href="#cram" data-v="cram">速記</a></nav>
+<nav class="tabs"><a href="#learn" data-v="learn">講義</a><a href="#qa" data-v="qa">考古題</a><a href="#mock" data-v="mock">模擬題</a></nav>
 <button class="tog" id="reciteBtn">背誦</button>
 </div></header>
 <div class="wrap">
 <aside class="side">
-<h4><a href="#hint">老師提示</a></h4>
+<div class="nav" data-v="learn">
+<h4><a href="#plan">這次怎麼考</a></h4>
+<h4><a href="#s-test">測試</a></h4>
+<a href="#u-test" data-c="u-test">基本觀念與七種測試</a>
+<a href="#u-vmodel" data-c="u-vmodel">V-model、整合與測試計畫</a>
+<a href="#u-black" data-c="u-black">黑箱方法</a>
+<a href="#u-white" data-c="u-white">白箱方法與計算</a>
+<a href="#u-uc" data-c="u-uc">Use Case、Web 與停止準則</a>
+<h4><a href="#s-req">需求＋專案管理</a></h4>
+<a href="#u-req" data-c="u-req">三大階段與 Use Case</a>
+<a href="#u-swim" data-c="u-swim">泳道圖與瀑布／敏捷</a>
+<a href="#u-wbs" data-c="u-wbs">工作拆解與工作包</a>
+<a href="#u-pert" data-c="u-pert">PERT 算法與其他管理題</a>
+<h4><a href="#s-usb">邏輯設計＋USB 個案</a></h4>
+<a href="#u-arch" data-c="u-arch">架構選擇與畫圖</a>
+<a href="#u-usb" data-c="u-usb">USB 個案：講評與答題骨架</a>
+<h4><a href="#s-detail">細部設計</a></h4>
+<a href="#u-dcd" data-c="u-dcd">從 Use Case 到類別圖</a>
+<a href="#u-pattern" data-c="u-pattern">Pattern 判斷與類別圖</a>
+<a href="#u-persist" data-c="u-persist">Persistence Framework</a>
+<a href="#u-ai" data-c="u-ai">AI 補充：先懂這些</a>
+</div>
+<div class="nav" data-v="qa">
 <h4><a href="#a-req">需求</a></h4>
 <a href="#req-dev" data-c="req-dev">需求開發週期的泳道活動圖</a>
 <a href="#req-ana" data-c="req-ana">需求分析流程的泳道活動圖</a>
@@ -104,12 +148,673 @@ code{font-family:var(--mono);font-size:.92em}
 <h4><a href="#a-usb">USB 個案</a></h4>
 <a href="#usb" data-c="usb">USB 個案的架構概念</a>
 <a href="#usb-wbs" data-c="usb-wbs">USB 個案的 WBS 與安排原則</a>
+</div>
 </aside>
 <main>
+<section class="view" id="v-learn">
+<section class="chap plan" id="plan"><h2>這次怎麼考</h2>
+<div class="tw"><table>
+<tr><th>範圍</th><th>老師說</th><th>要練到</th></tr>
+<tr><td><a href="#s-test">測試</a></td><td class="said">測試考書</td><td>七種測試、六種方法、V-model、Test Plan 能默寫；會算 V(G)、會設計黑箱案例</td></tr>
+<tr><td><a href="#s-req">需求</a></td><td class="said">需求考流程，三大動作：萃取、分析、確認</td><td>畫三泳道圖，說出每一步的角色與產出</td></tr>
+<tr><td><a href="#u-wbs">專案管理</a></td><td class="said">或是變成專案管理（邏輯設計到細部設計）</td><td>把設計工作拆成 WBS、工作包，排 PERT、算要徑</td></tr>
+<tr><td><a href="#s-usb">USB 個案</a></td><td class="said">需求切開、該怎麼排順序、相關性；設計題目：大架構圖、細部設計圖</td><td>切需求 → 依相依排順序 → 畫四區架構圖 → 畫解鎖流程的循序圖／類別圖</td></tr>
+<tr><td><a href="#s-detail">細部設計</a></td><td class="said">細部設計給 case</td><td>看新 case 選 Pattern，畫類別圖與循序圖，說明低耦合高內聚</td></tr>
+</table></div>
+<p class="out">不考：HttpUnit API／操作、frame 內容、COCOMO II、聚陽個案。Symbolic Evaluation 看看就好。零失效法公式、Web 測試觀念仍要會。CMMI 用舊版課本名稱作答。</p>
+</section>
+
+<section class="chap" id="s-test"><h2>測試</h2>
+
+<article class="card unit" id="u-test"><header class="ch"><h3>基本觀念與七種測試<span class="kw">必背</span></h3><div class="yrs"><a href="#tests7">112</a><a href="#tests7">111</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">訂票時，明明座位已售，系統卻扣了款。只要碰到一次，就知道有問題。反過來，成功買到一張票，能保證所有人都不會被扣錯錢嗎？</p>
+<p>Software Testing（軟體測試）是<b>動態驗證</b>：實際執行軟體，找出錯誤、檢查是否符合需求與限制。測試只能證明<b>有錯</b>，不能證明<b>沒錯</b>。好的測試案例，就是很有機會找出還沒發現的錯誤的案例。</p>
+<div class="tw"><table>
+<tr><th>觀念</th><th>要問的問題</th></tr>
+<tr><td>Verification（驗證）</td><td>Are we building the product <b>right</b>?　是否照規格、流程正確地做出來</td></tr>
+<tr><td>Validation（確認）</td><td>Are we building the <b>right</b> product?　做的是不是使用者真正要的</td></tr>
+<tr><td>Testing（測試）與 Debugging（除錯）</td><td>測試負責找出問題；除錯負責找原因並修正</td></tr>
+<tr><td>Inspection（檢查）與 Testing</td><td>Inspection 不執行程式，看文件、程式碼；Testing 執行程式，看行為</td></tr>
+</table></div>
+<p>假設規格漏寫「座位已售時不得扣款」，程式可能完全照規格做，卻仍讓顧客損失。這就是兩個問題要分開問的原因。</p>
+<h4>七種測試</h4>
+<p>先看測試對象有多大。從一個函式開始，把元件接起來，再確認使用者能完成任務。最後四列則把整個系統放進不同情境。黑箱看輸入和結果，白箱看程式內部走了哪條路。</p>
+<div class="tw"><table>
+<tr><th>種類</th><th>在測什麼</th><th>方法與覆蓋對象</th></tr>
+<tr><td>Unit（單元）</td><td>寫程式時，單獨試一個函式或類別，結果對嗎？</td><td>黑＋白箱；輸入分割、敘述、分支</td></tr>
+<tr><td>Integration（整合）</td><td>把元件接起來，能透過介面正確互動嗎？</td><td>黑＋白箱；介面、互動、失敗情境</td></tr>
+<tr><td>Validation（確認／驗收）</td><td>照 Use Case（使用案例）走一遍，結果符合軟體需求嗎？</td><td>黑箱；需求、主要與例外情境</td></tr>
+<tr><td>Recovery（復原）</td><td>故障後能否恢復資料與服務</td><td>黑箱情境＋白箱例外路徑；失效情境</td></tr>
+<tr><td>Security（安全）</td><td>擋不擋得住未授權存取</td><td>黑＋白箱；角色權限、威脅、防護分支</td></tr>
+<tr><td>Stress（壓力）</td><td>超過設計負載時能否妥善失效</td><td>黑箱；超載、尖峰、資源耗盡</td></tr>
+<tr><td>Performance（效能）</td><td>正常負載下，回應要多久？能處理多少交易（吞吐量）？</td><td>黑箱量測；效能需求、關鍵交易</td></tr>
+</table></div>
+<p>Coverage（覆蓋率）回答「打算檢查的項目中，實際測過多少？」先選好要數的對象，百分比才有意義。</p>
+<div class="tw"><table>
+<tr><th>覆蓋率</th><th>看什麼</th></tr>
+<tr><td>黑箱</td><td>需求、功能、Use Case、效能因素</td></tr>
+<tr><td>白箱</td><td>statement（敘述）、branch（分支）、basis path（基本路徑）、data def-use（資料的定義與使用）</td></tr>
+</table></div>
+<p>覆蓋率目標由需求重要性、風險、資源與測試計畫決定，不是每項都要 100%。</p>
+<ul class="trap">
+<li>效能看正常負載下有多快，壓力看超載時如何失效。</li>
+<li>覆蓋率達到 100%，仍可能漏掉需求或判錯預期結果。</li>
+</ul>
+<div class="exam"><p><b>單、整、驗；復、安、壓、效。</b>單元測函式或類別，整合測介面，確認／驗收測需求。復原、安全、壓力、效能屬 System Testing（系統測試）。Regression Testing（迴歸測試）貫穿各階段，每次修改後重測原有功能。</p></div>
+</article>
+
+<article class="card unit" id="u-vmodel"><header class="ch"><h3>V-model、整合與測試計畫<span class="kw">必背</span></h3><div class="yrs"><a href="#tests7">112</a><a href="#tests7">111</a><a href="#testcycle">100</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">如果要出一份考卷，得先知道這堂課要教會學生什麼。開發軟體也一樣，需求確定時就能想好怎麼驗收，等程式做好再實際考它。</p>
+<p>V-model（V 字模型）把開發工作和對應的測試連起來。Test Plan（測試計畫）寫的是要測什麼、怎麼測、需要哪些資源。</p>
+<p>左側開發時先<b>寫計畫</b>，右側再依序<b>執行測試</b>。依原課本的 Software Testing in the Life Cycle（生命週期中的軟體測試）圖作答。</p>
+<figure><img src="img/vmodel.png" alt="V-model" width="1350" height="430" loading="lazy"></figure>
+<div class="tw"><table>
+<tr><th>左側開發階段</th><th>這時寫的計畫與依據</th><th>右側測試</th></tr>
+<tr><td>System Engineering（系統工程）</td><td>System Test Plan（系統測試計畫）依據系統需求與限制</td><td>System Testing（系統測試）</td></tr>
+<tr><td>Requirements Analysis（需求分析）</td><td>Acceptance Test Plan（驗收測試計畫）依據軟體需求、Use Case（使用案例）</td><td>Acceptance Testing（驗收測試）</td></tr>
+<tr><td>Design（設計）</td><td>Integration Test Plan（整合測試計畫）依據元件介面、相依、互動</td><td>Integration Testing（整合測試）</td></tr>
+<tr><td>Implementation（實作）</td><td>依類別與方法規格，採 TDD（測試驅動開發）先寫測試</td><td>Unit Testing（單元測試）</td></tr>
+</table></div>
+<p>畫圖時，左邊由上往下 System Engineering → Requirements → Design → Implementation；底部轉向右邊由下往上 Unit → Integration → Acceptance → System。同一列用水平虛線連起來。</p>
+<h4>整合、TDD 與 Regression（迴歸測試）</h4>
+<p>把被測元件想成排練中的演員。缺了先開口的人，就找人唸上一句，讓演員接話。缺了回話的人，就找人代答。看誰先開口，就知道要用哪種替身。</p>
+<div class="tw"><table>
+<tr><th>名詞</th><th>一句話</th></tr>
+<tr><td>Driver（驅動程式）／Stub（替身）</td><td>Driver 去呼叫被測元件；Stub 代替還沒做好、被呼叫的元件</td></tr>
+<tr><td>Top-down（由上而下）</td><td>先整合上層，下層先用 Stub，一層層往下</td></tr>
+<tr><td>Bottom-up（由下而上）</td><td>先整合下層，上層先用 Driver，一層層往上</td></tr>
+<tr><td>其他整合</td><td>關鍵模組優先、功能導向、做好先整合、一次整合或混合</td></tr>
+<tr><td>Alpha（現場觀察測試）／Beta（實地試用測試）</td><td>Alpha：開發者在旁觀察使用者操作；Beta：使用者在真實環境自己試用並回報</td></tr>
+<tr><td>TDD</td><td>先寫會失敗的測試 → 寫最少程式讓它通過 → 重構 → 再跑一次</td></tr>
+<tr><td>Regression</td><td>改完程式後重跑測試，確認原功能沒壞</td></tr>
+</table></div>
+<h4>測試文件</h4>
+<p>拿訂票來說，計畫會寫要涵蓋成功與失敗情境。其中一筆案例則寫「已登入，選擇已售座位並送出，預期遭拒且不扣款」。執行後若發現扣款，就要記錄差異。</p>
+<p>短版八項可以分成三組來記。先決定目標和測試類型，再選方法、案例和覆蓋準則，最後盤點文件、資源、工作量與時程。</p>
+<p>Test Plan 長版再加上進入與完成準則、整合策略、各模組方法、任務與責任、交付物、程序、組態管理。</p>
+<p><b>計畫</b>是規定「怎麼測」；<b>Test case（測試案例）</b> 是一筆輸入、執行步驟與預期結果。</p>
+<div class="tw"><table>
+<tr><th>測試文件</th><th>內容</th></tr>
+<tr><td>Test Plan</td><td>範圍、方法、資源、時程</td></tr>
+<tr><td>Test Case Specification（測試案例規格）</td><td>輸入、driver、stub、預期輸出</td></tr>
+<tr><td>Test Incident Report（測試事件報告）</td><td>實際結果和預期結果的差異</td></tr>
+<tr><td>Test Summary Report（測試總結報告）</td><td>失效、覆蓋率、剩餘風險 → 決定能否發布</td></tr>
+</table></div>
+<p>完整版答案見考古題<a href="#testplan">測試計畫的內容與撰寫時機</a>。</p>
+<ul class="trap">
+<li>Driver 主動發出呼叫，Stub 等被測元件來呼叫。</li>
+<li>圖的左側先規劃，右側從單元測試開始執行，別把兩邊的順序畫反。</li>
+</ul>
+<div class="exam"><p><b>Test Plan 短版八項</b></p><ol class="cols">
+<li>Test objectives（目標）</li>
+<li>Types of test（類型）</li>
+<li>Methods &amp; techniques（方法）</li>
+<li>Test cases（案例）</li>
+<li>Test coverage criteria（覆蓋準則）</li>
+<li>Documents needed（文件）</li>
+<li>Required resources（資源）</li>
+<li>Effort estimation &amp; schedule（工作量與時程）</li>
+</ol></div>
+</article>
+
+<article class="card unit" id="u-black"><header class="ch"><h3>黑箱方法<span class="kw">必練</span></h3><div class="yrs"><a href="#methods6">110</a><a href="#methods6">104</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">售票機寫著「每次限買 1 到 6 張」。不用打開機器，你也知道買 6 張應該成功，買 7 張應該被拒絕。要挑哪些數字，才能用少量嘗試找出錯誤？</p>
+<p>不看程式碼，只從<b>功能規格</b>推出輸入和預期結果。</p>
+<div class="tw"><table>
+<tr><th>方法</th><th>怎麼做</th><th>考試重點</th></tr>
+<tr><td>Equivalence Partitioning（等價劃分）</td><td>把規格上應該同樣處理的輸入或輸出歸成一類，每筆資料只屬於一類（互斥），每類挑一個代表值</td><td>案例變少；有效類、無效類都要測</td></tr>
+<tr><td>Boundary Value Analysis（邊界值分析）</td><td>找出上下限，各試剛好等於、少一個和多一個的值</td><td>範圍 1–20 的整數：0、1、2、19、20、21</td></tr>
+<tr><td>Cause-Effect Testing（因果測試）</td><td>找出條件與結果 → 建決策表 → 每條規則變成案例</td><td>n 個二元條件共有 2ⁿ 種組合，完整且不重疊時，各欄組合數總和 = 2ⁿ；一致：同條件不能有矛盾結果</td></tr>
+</table></div>
+<h4>例題 A｜每筆票券訂購數量須為 1–6 的整數</h4>
+<ol class="steps">
+<li>先檢查格式 → 2.5 不是整數，空值也不合規格，都應拒絕。</li>
+<li>再把整數分成三段 → 小於 1、1–6、大於 6。</li>
+<li>各挑一筆並寫下預期 → 0 拒絕、3 接受、7 拒絕。</li>
+<li>把手指放在兩個端點，各往左右移一格 → 1 附近試 0、1、2，6 附近試 5、6、7。</li>
+</ol>
+<div class="tw"><table>
+<tr><th>等價類</th><th>代表值</th><th>預期</th></tr>
+<tr><td>小於 1 的整數</td><td>0</td><td>拒絕</td></tr>
+<tr><td>1–6</td><td>3</td><td>接受</td></tr>
+<tr><td>大於 6 的整數</td><td>7</td><td>拒絕</td></tr>
+<tr><td>非整數／空值</td><td>2.5／空</td><td>拒絕</td></tr>
+</table></div>
+<p>把邊界值 <b>0、1、2、5、6、7</b> 逐一代回規格，只有頭尾兩筆要拒絕。假如程式誤把上限寫成「小於 6」，試 3 張看不出來，試 6 張就會發現。</p>
+<h4>例題 B｜已登入、座位可用才可訂票</h4>
+<p>決策表每一欄是一條規則。從上往下讀，Y 表示是，N 表示否，打勾的是應執行的動作。</p>
+<ol class="steps">
+<li>列出「已登入」和「座位可用」的組合 → YY、YN、NY、NN。</li>
+<li>先看已登入的兩組 → YY 允許訂票（R1），YN 拒絕（R2）。</li>
+<li>再看未登入的兩組 → NY、NN 都拒絕，合併成 R3，把座位欄寫成「—」。</li>
+<li>檢查是否遺漏或重複 → 三欄分別涵蓋 1、1、2 組，四組各出現一次。</li>
+</ol>
+<div class="tw"><table class="dt">
+<tr><th>條件／動作</th><th>R1</th><th>R2</th><th>R3</th></tr>
+<tr><td>已登入</td><td>Y</td><td>Y</td><td>N</td></tr>
+<tr><td>座位可用</td><td>Y</td><td>N</td><td>—</td></tr>
+<tr><td>允許訂票</td><td>✓</td><td></td><td></td></tr>
+<tr><td>拒絕訂票</td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>組合數</td><td>1</td><td>1</td><td>2</td></tr>
+</table></div>
+<p>「—」代表不影響結果，算兩種。完整性：1＋1＋2＝4＝2²。每條規則選一組資料測，並檢查同條件有沒有出現不同動作。</p>
+<h4>黑箱 vs. 白箱</h4>
+<p>黑箱依功能規格設計輸入與預期結果，不用知道內部；白箱依控制流程與程式結構設計案例，測內部邏輯。兩者互補：黑箱不保證每條路徑都跑過，白箱不保證做的是真正的需求。</p>
+<ul class="trap">
+<li>等價劃分問「每一類都試了嗎」，邊界值分析問「臨界點和兩側都試了嗎」。</li>
+<li>決策表的「—」代表兩種取值都適用，不能當成零種。</li>
+</ul>
+<div class="exam"><p>等價劃分列出有效類、無效類與代表值。邊界值分析列出上下限及其相鄰值。因果測試列條件與動作，檢查完整性、一致性，再逐條寫出輸入與預期結果。</p></div>
+</article>
+
+<article class="card unit" id="u-white"><header class="ch"><h3>白箱方法與計算<span class="kw">必練</span></h3><div class="yrs"><a href="#methods6">110</a><a href="#methods6">104</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">同樣是買到票，會員可能走了折扣流程，非會員卻直接付原價。只看「購買成功」，怎麼知道程式裡哪條路還沒走過？</p>
+<p>白箱測試沿著程式的判斷追蹤執行路線。Flow Graph（控制流程圖）用節點表示處理或判斷，用有方向的邊表示下一步。</p>
+<p>Basis Path Testing（基本路徑測試）先算 V(G)（環路複雜度），求出需要幾條線性獨立路徑。在下面的折扣例題中，每次都挑一條能走到新分支的路。最後再反推能走出這些路徑的資料。</p>
+<p class="formula">V(G) = E − N + 2 = 判斷數 + 1 = 封閉區域數 + 1</p>
+<h4>例題｜票券折扣程式</h4>
+<ol>
+<li>若會員：price = 90；否則 price = 100</li>
+<li>若 qty ≥ 5：price = price − 10</li>
+<li>回傳 price</li>
+</ol>
+<figure><img src="img/flowgraph.png" alt="票券折扣程式的流程圖" width="1562" height="284" loading="lazy"></figure>
+<ol class="steps">
+<li>沿圖數箭頭，每條邊只數一次 → E = 8。</li>
+<li>數節點，分岔後共用的節點只算一次 → N = 7。</li>
+<li>把邊數和節點數代入 → V(G) = 8 − 7 + 2 = <b>3</b>。</li>
+<li>找出「是否會員」與「qty ≥ 5」兩個判斷 → 2 + 1 = 3，與前式一致。</li>
+<li>先讓兩個判斷都成立 → 會員買 5 張，先取 90，再減 10，回傳 80。</li>
+<li>改成只買 1 張，再保持 1 張並把會員改成非會員 → 依序走到不減價、取原價的分支，得到 90 和 100。</li>
+</ol>
+<p>表中的 T 表示判斷成立，F 表示不成立。從左到右讀，就是從路徑反推測試資料，再算出預期回傳值。</p>
+<div class="tw"><table>
+<tr><th>基本路徑</th><th>測試資料</th><th>預期</th></tr>
+<tr><td>會員 T → 90 → 數量 T → 減 10 → 回傳</td><td>會員、qty = 5</td><td>80</td></tr>
+<tr><td>會員 T → 90 → 數量 F → 回傳</td><td>會員、qty = 1</td><td>90</td></tr>
+<tr><td>會員 F → 100 → 數量 F → 回傳</td><td>非會員、qty = 1</td><td>100</td></tr>
+</table></div>
+<p>三條路徑已走遍所有分支，但不等於四種組合全測；有業務風險時再補「非會員、qty = 5」。</p>
+<h4>其他白箱觀念</h4>
+<div class="tw"><table>
+<tr><th>方法</th><th>要記的</th></tr>
+<tr><td>Condition Testing（條件測試）</td><td>一次改一個條件，看結果會不會跟著變。A AND B（且） 測 TT、TF、FT；A OR B（或） 測 FF、TF、FT</td></tr>
+<tr><td>Loop Testing（迴圈測試）</td><td>若上限為 n，單一迴圈測 0、1、2、典型 m、n−1、n、n+1 次；巢狀迴圈從最內層往外</td></tr>
+<tr><td>Data Flow Testing（資料流測試）</td><td>追蹤變數從哪裡被賦值（定義），到哪裡被讀取（使用）</td></tr>
+<tr><td>Coverage（覆蓋率）</td><td>Statement（敘述覆蓋率） = 跑到的敘述／全部；Branch（分支覆蓋率） = 跑到的分支／全部。覆蓋率達標不代表沒有 bug（程式錯誤）</td></tr>
+</table></div>
+<ul class="trap">
+<li>V(G) 算出的是獨立路徑數，兩個二元判斷仍有四種真假組合。</li>
+<li>就算分支覆蓋率是 100%，程式仍可能算錯折扣。</li>
+</ul>
+<div class="exam"><p>Flow Graph → V(G) = E − N + 2 → Basis Paths（基本路徑）→ Test Cases（測試案例）。每條路徑列出判斷結果、測試資料與預期輸出。</p></div>
+</article>
+
+<article class="card unit" id="u-uc"><header class="ch"><h3>Use Case、Web 與停止準則<span class="kw">必讀</span></h3><div class="yrs"><a href="#methods6">110</a><a href="#methods6">104</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">你試著買了一張票，從登入到付款一路順利。下一次座位已售，系統還會讓你付款嗎？把成功和中途停下來的情境都寫出來，才知道還缺哪些測試。</p>
+<p>Use Case Based Testing（使用案例導向測試）從使用者要完成的任務出發。比較六種方法時，先看依據，再問如何挑資料、怎樣才算測夠。</p>
+<h4>六種方法</h4>
+<div class="tw"><table>
+<tr><th>方法</th><th>Model（模型或依據）</th><th>產生案例與 Criteria（覆蓋準則）</th></tr>
+<tr><td>Basis Path（基本路徑，白箱）</td><td>Flow graph（控制流程圖）</td><td>獨立路徑 → 輸入；基本路徑覆蓋</td></tr>
+<tr><td>Boundary Value（邊界值，黑箱）</td><td>輸入／輸出邊界</td><td>邊界與上下值；邊界覆蓋</td></tr>
+<tr><td>Equivalence（等價劃分，黑箱）</td><td>輸入／輸出等價類</td><td>每類一個代表；有效、無效類都覆蓋</td></tr>
+<tr><td>Cause-Effect（因果測試，黑箱）</td><td>Decision table（決策表）</td><td>每條規則至少一例；規則完整一致</td></tr>
+<tr><td>Use Case Based（使用案例導向，黑箱）</td><td>追溯矩陣、Expanded Use Case（展開式使用案例）</td><td>主要／例外情境；需求、Use Case 覆蓋</td></tr>
+<tr><td>Web Testing（網頁測試）</td><td>導航圖／URL（網址）、輸入值</td><td>沿路徑輸入資料，檢查頁面、連結、資料使用與路徑覆蓋</td></tr>
+</table></div>
+<h4>Use Case Based Testing 五步驟</h4>
+<ol class="steps">
+<li>用追溯矩陣把需求對到使用案例，排出優先序 → 這裡挑「訂票」示範。</li>
+<li>先走一次成功流程，再找會中斷的地方 → 主情境是成功訂票，次要情境包括座位已售、付款失敗。</li>
+<li>每個情境寫一列，依執行順序填入有效（V）、無效（I）或不適用（NA）→ 座位已售時走不到付款，所以是 V、I、NA。</li>
+<li>把代號換成測試資料 → 第三列用已登入的帳號、可用的座位和會失敗的付款資料。</li>
+<li>將操作和檢查寫成腳本 → 登入、選座、嘗試付款，確認沒有成功訂單，再依需求檢查是否釋放座位。</li>
+</ol>
+<div class="tw"><table>
+<tr><th>案例</th><th>登入</th><th>座位</th><th>付款</th><th>預期</th></tr>
+<tr><td>成功訂票</td><td>V</td><td>V</td><td>V</td><td>建立訂單</td></tr>
+<tr><td>座位已售</td><td>V</td><td>I</td><td>NA</td><td>拒絕，不扣款</td></tr>
+<tr><td>付款失敗</td><td>V</td><td>V</td><td>I</td><td>不建立成功訂單；依規格釋放座位</td></tr>
+</table></div>
+<p>比較後兩列。第二列根本沒試付款，第三列才是試了卻失敗。兩列的預期結果都要從<b>需求</b>來。</p>
+<h4>Web 測試</h4>
+<ul>
+<li><b>Ghost page（幽靈頁面）</b>：連結指向不存在的頁面</li>
+<li><b>Unreachable page（不可達頁面）</b>：頁面存在，但從入口走不到</li>
+<li>Page coverage（頁面覆蓋） 走遍所有頁面；Link coverage（連結覆蓋） 走遍所有連結</li>
+<li>依本課定義，Def-use（定義與使用）：每個定義到每個使用至少一條路；all-uses（所有使用）：該定義到使用的所有導航路徑；all-paths（所有路徑）：所有路徑</li>
+</ul>
+<h4>何時停止測試：零失效法</h4>
+<p>零失效法要估算的是「最後一次失效後，必須連續多久沒再失效」。把這段目標時數叫作 Hz。公式中的 ln 是自然對數。</p>
+<p class="formula">Hz = Ht × ln(Nc / (0.5 + Nc)) ÷ ln((0.5 + Nc) / (Nt + Nc))</p>
+<div class="tw"><table>
+<tr><th>代號</th><th>意思</th><th>課本例</th></tr>
+<tr><td>Nc</td><td>目標客戶端失效數</td><td>33,000 行 × 每千行 0.03 ≈ 1</td></tr>
+<tr><td>Nt</td><td>到目前測到的失效數</td><td>15</td></tr>
+<tr><td>Ht</td><td>到最後一次失效為止的測試時數</td><td>總測 500 小時，最近 50 小時沒失效 → 450</td></tr>
+</table></div>
+<ol class="steps">
+<li>先把行數換成千行 → Nc = 33 × 0.03 = 0.99，依課本取約 1。</li>
+<li>數出已發生的失效，再扣掉最後一段沒有失效的時間 → Nt = 15，Ht = 500 − 50 = 450 小時。</li>
+<li>代入公式 → Hz = 450 × ln(1 / 1.5) ÷ ln(1.5 / 16) ≈ 77 小時。</li>
+<li>扣掉已連續通過的 50 小時 → 77 − 50 = <b>還要約 27 小時</b>。</li>
+</ol>
+<ul class="trap">
+<li>走遍頁面仍可能漏走連到同一頁的其他連結。</li>
+<li>Ht 只算到最後一次失效，若期間再失效，就要更新數據重算。</li>
+</ul>
+<div class="exam"><p>使用案例測試依序為追溯矩陣排序 → 主、次情境 → 案例矩陣 → 測試資料 → 測試腳本。停止準則可採達到計畫的覆蓋目標，或連續無失效時數達到 Hz。</p></div>
+</article>
+</section>
+
+<section class="chap" id="s-req"><h2>需求＋專案管理</h2>
+
+<article class="card unit" id="u-req"><header class="ch"><h3>三大階段與 Use Case<span class="kw">必背</span></h3><div class="yrs"><a href="#req-dev">112</a><a href="#req-ana">110</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">門市說「結帳時要能解鎖」，你可能打算每次都連線請求授權。多問一句「斷網時還要賣嗎？」就會發現，這個答案可能改變整套設計。</p>
+<p>Requirements（需求）說明系統必須提供的能力。先釐清使用者真正要做什麼，再把雙方確認的需求和限制寫入 SRS（軟體需求規格書），作為合約的基礎。</p>
+<div class="tw"><table>
+<tr><th>階段</th><th>主要工作</th><th>產出</th></tr>
+<tr><td>Elicitation（萃取）</td><td>聽客戶簡報、讀文件、做問卷和訪談，用 User Stories（使用者故事）說明目前怎麼做、哪裡有問題</td><td>初步需求、問題與商業目標</td></tr>
+<tr><td>Analysis（分析）</td><td>建立分析模型，將需求分類排序，推導 Use Case（使用案例），再研究做不做得到</td><td>功能／非功能需求、限制、SRS 草案</td></tr>
+<tr><td>Confirmation（確認）</td><td>請客戶、領域專家和技術人員審查，用原型驗證，有落差就修正</td><td>確認後的 SRS；驗收測試與迭代依據</td></tr>
+</table></div>
+<p><b>Ch4 五步驟</b>：收集資訊 → 視需要建分析模型 → 推導需求與限制 → 可行性研究 → 審查需求規格。之後指定驗收測試、制定迭代計畫。</p>
+<h4>需求品質與分類</h4>
+<div class="tw"><table>
+<tr><th>四準則</th><th>意思</th></tr>
+<tr><td>Complete（完整）</td><td>除了正常結帳，有沒有寫斷線時怎麼辦？</td></tr>
+<tr><td>Consistent（一致）</td><td>逐條比對，確認彼此不矛盾</td></tr>
+<tr><td>Unambiguous（明確）</td><td>兩人讀完同一句，是否只有一種解讀？</td></tr>
+<tr><td>Correct（正確）</td><td>拿回門市核對，是否符合真正需求？</td></tr>
+</table></div>
+<p>三種審查：專家、客戶／使用者、技術（peer review（同儕審查）、walkthrough（逐步走查）、inspection（檢查））。高風險的部分先做原型。</p>
+<ul>
+<li><b>功能需求</b>：系統能做什麼。例：USB 在售出時解鎖。</li>
+<li><b>非功能需求</b>：效能、安全、可靠度等品質與限制。例：Wi-Fi 不穩時仍要能營業。</li>
+<li><b>可行性</b>：技術、成本、時程、外部限制。</li>
+</ul>
+<h4>同一個 Use Case 可以寫多細？</h4>
+<p>先取一個能說清楚任務的名字，再交代從哪裡開始、做到哪裡結束。需要逐步檢查時，才展開雙方的動作和例外。</p>
+<div class="tw"><table>
+<tr><th>概念</th><th>答法</th></tr>
+<tr><td>Actor（參與者）</td><td>和系統互動的外部角色：人、裝置或其他系統</td></tr>
+<tr><td>Use Case 四條件</td><td>是商業流程、由 actor 開始、由 actor 結束、替 actor 完成有用的商業任務</td></tr>
+<tr><td>Abstract（摘要式）</td><td>動詞＋名詞，例如 Unlock USB（解鎖隨身碟）</td></tr>
+<tr><td>High-level（高階式）</td><td>TUCBW（從哪裡開始）、TUCEW（何時結束）。不寫背景處理</td></tr>
+<tr><td>Expanded（展開式）</td><td>一步步寫 Actor 與 System（系統）的互動，含前置／後置條件、主流程、例外</td></tr>
+</table></div>
+<ul class="trap">
+<li>「售出時解鎖」是功能，「網路不穩仍能營業」是對功能的品質要求。</li>
+<li>高階使用案例只交代起訖，別把系統內部的背景處理寫進去。</li>
+</ul>
+<div class="exam"><p>萃取取得現況、問題與商業目標。分析推導功能需求、非功能需求與限制，形成 SRS 草案。確認由各方審查、驗證與修正，通過後據以指定驗收測試及規劃迭代。</p></div>
+</article>
+
+<article class="card unit" id="u-swim"><header class="ch"><h3>泳道圖與瀑布／敏捷<span class="kw">必畫</span></h3><div class="yrs"><a href="#req-dev">112</a><a href="#agile">111</a><a href="#req-ana">110</a><a href="#agile">104</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">分組報告被退回時，誰改稿、誰複查？把每個人的工作排在各自的欄裡，再用箭頭連起來，交接和退回的位置就一目了然。</p>
+<p>泳道圖畫的是：<b>誰做什麼、先後順序、不通過怎麼回頭改</b>。三條泳道：客戶、分析師、專案團隊。</p>
+<figure><img src="img/swimlane-req.png" alt="需求開發三泳道活動圖" width="1350" height="710" loading="lazy"></figure>
+<p>跨泳道的箭頭表示工作交接。沿著圖上的編號走一次。</p>
+<ol class="steps">
+<li>從客戶欄出發 → 客戶提供現況與問題，分析師訪談、建立模型並推導需求。</li>
+<li>把需求交給專案團隊評估可行性 → 分析師據此撰寫 SRS（軟體需求規格書）草稿，團隊進行技術審查。</li>
+<li>在客戶欄畫確認的菱形 → 不同意就回到草稿修正，同意才形成確認的 SRS。</li>
+<li>把確認版交回團隊 → 規劃驗收與迭代。</li>
+</ol>
+<p>同一組人可以一次把整體工作做完，也可以每輪交付一部分，再依回饋調整。畫圖時，找出客戶回饋會回到哪一步。</p>
+<h4>瀑布 vs. 敏捷</h4>
+<div class="tw"><table>
+<tr><th>Waterfall（瀑布式）</th><th>Agile Unified Methodology（敏捷統一方法，AUM）</th></tr>
+<tr><td>需求確認 → 整體設計 → 實作／單元測試 → 整合 → 驗收／交付</td><td>初始規劃（需求、Use Case（使用案例）、架構、分配迭代）→ 每輪分析、設計、TDD（測試驅動開發）、整合部署 → 客戶回饋 → 下一輪</td></tr>
+<tr><td>需求前期就穩定；大變更要控管</td><td>需求依回饋變更、重新排序</td></tr>
+<tr><td>測試集中在實作之後</td><td>每輪都產出可運作增量，持續測試</td></tr>
+<tr><td>客戶只在需求、審查、驗收出現</td><td>客戶每輪檢視回饋，跨職能團隊協作</td></tr>
+</table></div>
+<p>畫法：瀑布圖畫<b>一趟</b>主流程；敏捷圖一定要畫出<b>回饋迴圈</b>。</p>
+<div class="tw"><table>
+<tr><th>AUM 階段</th><th>做什麼</th></tr>
+<tr><td>規劃（一次）</td><td>需求萃取 → 推導 use case → use case 與子系統分配到迭代 → 架構設計</td></tr>
+<tr><td>迭代（每輪）</td><td>接受需求變更 → domain modeling（領域建模） → actor-system interaction（參與者與系統互動） → behavior modeling（行為建模） 與責任分配 → 設計類別圖 → TDD、整合、部署</td></tr>
+</table></div>
+<p>敏捷宣言的「&gt;」表示左側更受重視。個人與互動 &gt; 流程工具；可用的軟體 &gt; 詳盡文件；與客戶合作 &gt; 合約協商；回應變化 &gt; 遵循計畫。</p>
+<ul class="trap">
+<li>敏捷仍有初始規劃、文件與設計，只畫單向流程會漏掉每輪的回饋。</li>
+</ul>
+<div class="exam"><p>先畫三條泳道 → 標出角色分工與各階段產出 → 連接有前置條件的工作 → 標出審查點與退回修正路線。比較瀑布和敏捷時，逐項寫出迭代、變更、客戶參與和交付方式的差異。</p></div>
+</article>
+
+<article class="card unit" id="u-wbs"><header class="ch"><h3>工作拆解與工作包<span class="kw">必背</span></h3><div class="yrs"><a href="#usb-wbs">111</a><a href="#logical">100</a><a href="#testcycle">100</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">你把「負責設計」分給組員，他交來一張圖就算完成了嗎？先把大工作拆小，再說清楚每一件要交什麼、誰來驗收，才知道能不能交差。</p>
+<p>先分清三個問題。工作包含哪些部分？哪件要等別人先做完？每件排在哪幾天？表格最後三列各回答一個。</p>
+<div class="tw"><table>
+<tr><th>名詞</th><th>考試答法</th></tr>
+<tr><td>Function（職能）</td><td>橫跨整個專案的活動：品保、文件管理、專案管理</td></tr>
+<tr><td>Activity（活動）</td><td>一大項工作，可再拆成活動或任務，完成時形成里程碑</td></tr>
+<tr><td>Task（任務）</td><td>最小可管理的工作，有工期、資源、可驗收的產出</td></tr>
+<tr><td>Work Package（工作包）</td><td>Task 的規格：名稱、工作、前置條件、工期、資源、產出、驗收標準、風險、完成條件</td></tr>
+<tr><td>WBS（工作分解結構）</td><td>由大到小拆成階層；<b>不表達</b>時間先後</td></tr>
+<tr><td>PERT（計畫評核術）</td><td>有向無環圖表示任務與先後；本課箭頭 = Task，節點 = milestone（里程碑）</td></tr>
+<tr><td>Gantt（甘特圖）</td><td>橫條表示工作起訖與工期</td></tr>
+</table></div>
+<h4>USB 個案 WBS 骨架</h4>
+<p>讀編號就能找出從屬關係。2 是邏輯設計，2.2 是其中的方案比較。T1（瘦櫃檯）每次向門市取得授權，T3（較完整櫃檯）可先取得有限授權。</p>
+<div class="tw"><table>
+<tr><th>Activity</th><th>Tasks</th><th>產出</th></tr>
+<tr><td>1 需求開發</td><td>1.1 訪談總部／門市／製造商　1.2 梳理鎖碼與解鎖規則　1.3 確認離線限制　1.4 審查</td><td>SRS、需求追溯</td></tr>
+<tr><td>2 邏輯設計</td><td>2.1 設定設計目標　2.2 比較 T1／T3　2.3 定義四區與介面　2.4 審查</td><td>架構圖、介面規格</td></tr>
+<tr><td>3 細部設計</td><td>3.1 設計解鎖流程　3.2 設計同步、去重　3.3 循序圖與類別圖</td><td>設計圖、資料規則</td></tr>
+<tr><td>4 實作／測試</td><td>4.1 開發各模組　4.2 單元　4.3 整合　4.4 斷網／復原　4.5 驗收</td><td>程式、報告</td></tr>
+</table></div>
+<h4>把 2.2 寫成工作包</h4>
+<ol class="steps">
+<li>圈出任務名稱 → 2.2 要交代 T1 和 T3 哪個適合門市。</li>
+<li>先問比較前要知道什麼 → 列出櫃檯數量、網路限制和成本目標。</li>
+<li>找出執行者與資料 → 架構師用成本資料比較本地運算、同步與硬體成本，題目未給工期就註明假設。</li>
+<li>把工作換成能驗收的成果 → 交選型比較表，逐項對回限制並驗證離線服務。</li>
+<li>再查一次容易漏掉的限制 → 納入零售商不願維護的風險，審查通過才結案。</li>
+</ol>
+<div class="tw"><table>
+<tr><th colspan="2">Task 2.2 比較 T1／T3</th></tr>
+<tr><td>前提</td><td>已知櫃檯數量、Wi-Fi 限制、成本目標</td></tr>
+<tr><td>工作</td><td>比較兩方案的本地運算、資料同步、硬體成本</td></tr>
+<tr><td>工期</td><td>題目未指定，作答時列明假設工期</td></tr>
+<tr><td>資源</td><td>架構師、成本資料</td></tr>
+<tr><td>產出</td><td>選型比較表</td></tr>
+<tr><td>驗收</td><td>能追溯到限制，且離線服務經驗證</td></tr>
+<tr><td>風險</td><td>漏掉「零售商不願維護」條件</td></tr>
+<tr><td>完成</td><td>審查通過</td></tr>
+</table></div>
+<ul class="trap">
+<li>WBS 的編號表示階層，時間先後要看 PERT。</li>
+<li>交出比較表只是有了產出，還要符合驗收標準、通過審查才算完成。</li>
+</ul>
+<div class="exam"><p>邏輯設計、細部設計與測試都可按「前提 → 主要工作 → 產出 → 品質驗證」拆解。每個工作包列名稱、工作、前置條件、工期、資源、產出、驗收標準、風險與完成條件。</p></div>
+</article>
+
+<article class="card unit" id="u-pert"><header class="ch"><h3>PERT 算法與其他管理題<span class="kw">必練</span></h3><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">兩組同學分頭買東西，約好人到齊再一起出發。第一組早到兩天也得等第二組。要提早出發，得先找出哪一路讓大家等最久。</p>
+<p>PERT（計畫評核術）用箭頭表示任務，用節點表示里程碑。TE（最早發生時間）問「前面的工作何時全做完」，TL（最晚發生時間）問「最晚何時到這裡，才不會拖延完工」。</p>
+<p>例：A 訪談 2 天、B 問卷 3 天可同時開始；A 後接 C 分析 2 天，B 後接 D 整理 3 天；C、D 都完成才開始 E 審查 1 天。</p>
+<figure><img src="img/pert.png" alt="PERT 圖，節點標 TE / TL" width="947" height="359" loading="lazy"></figure>
+<p>節點左邊寫 TE，右邊寫 TL。從 m0 的第 0 天出發，先沿箭頭加，再反向減。遇到兩條路匯合，去程要等比較晚的那一條，回程要守住比較早的期限。</p>
+<h4>向前算 TE</h4>
+<ol class="steps">
+<li>走上路 A → m1 = 0 + 2 = 2。</li>
+<li>走下路 B → m2 = 0 + 3 = 3。</li>
+<li>從 m1 做 C 要到第 4 天，從 m2 做 D 要到第 6 天 → m3 = max(2 + 2, 3 + 3) = 6。</li>
+<li>兩路到齊才能做 E → m4 = 6 + 1 = 7。</li>
+</ol>
+<h4>倒推 TL</h4>
+<ol class="steps">
+<li>固定完工時間 → m4 的 TL = TE = 7。</li>
+<li>扣掉 E 的 1 天 → m3 = 7 − 1 = 6。</li>
+<li>往上路扣掉 C → m1 = 6 − 2 = 4。</li>
+<li>往下路扣掉 D → m2 = 6 − 3 = 3。</li>
+<li>起點要同時滿足兩條路的期限 → m0 = min(4 − 2, 3 − 3) = 0。</li>
+</ol>
+<h4>從浮時找 Critical Path（要徑）</h4>
+<p>浮時就是這件工作可以延後多久而不拖累完工日。對每支箭頭，用終點的 TL 減起點的 TE，再扣掉工作本身的天數。</p>
+<ol class="steps">
+<li>算上路 → A = 4 − 0 − 2 = 2，C = 6 − 2 − 2 = 2，這條路有 2 天餘裕，因為第 4 天就能完成，最晚第 6 天才需要到齊。</li>
+<li>算下路 → B = 3 − 0 − 3 = 0，D = 6 − 3 − 3 = 0。</li>
+<li>算共同的最後一段 → E = 7 − 6 − 1 = 0。</li>
+<li>依序連起浮時為 0 的箭頭 → 圖中橘色的 <b>B → D → E，共 7 天</b>。</li>
+</ol>
+<div class="tw"><table>
+<tr><th>步驟</th><th>公式與本例</th></tr>
+<tr><td>向前算 TE</td><td>起點 0；每個節點取 <b>max</b>(前置 TE ＋ 工期)。m3 = max(2+2, 3+3) = 6；終點 = 7</td></tr>
+<tr><td>向後算 TL</td><td>終點 TL = TE；每個節點取 <b>min</b>(後繼 TL − 工期)。m1 = 6 − 2 = 4；m2 = 6 − 3 = 3</td></tr>
+<tr><td>Critical Path</td><td>起點到終點最長的路徑。任務浮時 = TL(終點) − TE(起點) − 工期；浮時為 0 連成的路就是要徑</td></tr>
+<tr><td>加速題</td><td>縮短非要徑的工作不一定縮短總工期；要重算看要徑有沒有換</td></tr>
+</table></div>
+<h4>其他管理題</h4>
+<div class="tw"><table>
+<tr><th>觀念</th><th>如何使用</th></tr>
+<tr><td>Risk Exposure（風險曝險值）</td><td>損失機率 × 損失金額；比較方案時加總期望損失（含固定成本）</td></tr>
+<tr><td>Skill Matrix（技能矩陣）</td><td>對照人員技能與任務，依技能、時間、資源排人力</td></tr>
+<tr><td>Function Point（功能點）</td><td>先算加權總數 GFP = Σ 功能數 × 權重；再求調整因子 PCA = 0.65 + 0.01 ΣPC；FP = GFP × PCA；工作量 = FP ÷ 生產力</td></tr>
+<tr><td>CMMI（能力成熟度模型整合，課本舊版）</td><td>1 Initial（初始）→ 2 Repeatable（可重複）→ 3 Defined（已定義）→ 4 Managed（已管理）→ 5 Optimizing（最佳化）</td></tr>
+</table></div>
+<p>CMMI 記法：混亂 → 可重複 → 組織有流程 → 量化管理 → 持續最佳化。</p>
+<ul class="trap">
+<li>A 和 C 共用同一段 2 天餘裕，不能相加成 4 天。</li>
+<li>只縮短上路，仍要等下路完成，改工期後要重算要徑。</li>
+</ul>
+<div class="exam"><p>TE 取前置 TE 加工期的最大值。終點 TL = TE，往回取後繼 TL 減工期的最小值。任務浮時 = TL(終點) − TE(起點) − 工期。要徑 B → D → E，總工期 3 + 3 + 1 = 7 天。</p></div>
+</article>
+</section>
+
+<section class="chap" id="s-usb"><h2>邏輯設計＋USB 個案</h2>
+
+<article class="card unit" id="u-arch"><header class="ch"><h3>架構選擇與畫圖<span class="kw">必理解</span></h3><div class="yrs"><a href="#logical">100</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">門市斷網時，櫃檯要是每賣一件商品都得連回去問一次，生意就停了。畫架構圖之前，先問「哪件事一定得在現場做完？」</p>
+<p>Software Architecture（軟體架構）描述系統的整體結構、主要元件、介面與互動。架構圖不是把功能方塊堆在一起，而是<b>依需求與限制做決策</b>，會影響效能、可靠度、安全與維護。</p>
+<p>先讀中間欄，找出請求或資料怎麼進來，再往右看哪種架構適合這種工作方式。</p>
+<div class="tw"><table>
+<tr><th>系統類型</th><th>特性</th><th>對應架構</th></tr>
+<tr><td>Interactive（互動式）</td><td>使用者依大致固定的順序提出請求</td><td>N-tier（多層式）</td></tr>
+<tr><td>Event-driven（事件驅動式）</td><td>事件隨機到達，依狀態反應</td><td>Event-driven</td></tr>
+<tr><td>Transformational（轉換式）</td><td>一批輸入經計算轉成輸出</td><td>Main Program &amp; Subroutines（主程式與副程式）</td></tr>
+<tr><td>Object-Persistence（物件持久化）</td><td>集中處理物件的儲存與取用</td><td>Persistence Framework（持久化框架）</td></tr>
+<tr><td>Client-server（主從式）</td><td>客戶端請求，伺服器提供服務</td><td>Client-server</td></tr>
+<tr><td>Distributed decentralized（分散去中心式）</td><td>每個節點都能提供與請求服務</td><td>Peer-to-peer（點對點）</td></tr>
+</table></div>
+<h4>從新 Case（案例）的限制畫出架構</h4>
+<p>例如，斷網時仍要解鎖，便要讓櫃檯能在授權範圍內自行處理。總部又要對帳，圖上就要補出紀錄回傳的路線。</p>
+<ol class="steps">
+<li>畫系統邊界與實體節點（總部、門市、裝置、外部服務）</li>
+<li>從需求推出功能責任，決定運算和資料放哪</li>
+<li>箭頭標上資料、控制、方向、通訊方式</li>
+<li>用題目的限制說明為什麼這樣選</li>
+<li>列出故障與復原方式</li>
+</ol>
+<h4>邏輯設計週期的活動圖與 WBS（工作分解結構）</h4>
+<div class="tw"><table>
+<tr><th>任務</th><th>前提</th><th>品質驗證</th></tr>
+<tr><td>決定目標</td><td>需求清單</td><td>每項都對得到需求／限制</td></tr>
+<tr><td>切割子系統</td><td>目標與系統類型</td><td>每項工作都有人做，相關責任放一起（高內聚），減少彼此牽連（低耦合）</td></tr>
+<tr><td>定義介面</td><td>子系統清單</td><td>收發雙方的資料格式一致，看得出誰依賴誰</td></tr>
+<tr><td>架構審查</td><td>架構圖與介面</td><td>正常用例和異常都能處理，方案也做得到</td></tr>
+</table></div>
+<p>角色：專案經理（安排與審查）、架構師（分解、選風格）、子系統聯絡人（協調介面）、開發人員、文件編輯負責 SDD（軟體設計文件）、審查者、客戶（目標取捨時）。</p>
+<p>設計審查五準則：<b>正確</b>（對得回分析模型）、<b>完整</b>、<b>一致</b>、<b>可實現</b>、<b>可讀</b>。</p>
+<ul class="trap">
+<li>方塊只交代有哪些部分，還要用箭頭交代資料或控制的方向與通訊方式。</li>
+</ul>
+<div class="exam"><p>決定設計目標 → 判斷系統類型 → 選架構風格，無合適者自行設計 → 定義子系統功能、介面、互動 → 依正確、完整、一致、可實現、可讀五項準則審查修正。</p></div>
+</article>
+
+<article class="card unit" id="u-usb"><header class="ch"><h3>USB 個案：講評與答題骨架<span class="kw">重點</span></h3><div class="yrs"><a href="#usb-wbs">111</a><a href="#usb" class="m">預測</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">顧客已經付款，櫃檯的無線網路卻斷了。顧客現在就要帶走能用的 USB，總部日後也要查得到這筆交易。哪件事一定得立刻做，哪件可以等連線恢復？</p>
+<p>USB（隨身碟）售出時要解鎖，這是功能需求。Wi-Fi（無線網路）不穩仍要能營業，則限制了功能的做法。沿著這兩個條件，就能推回各區應負責的工作。這個個案要學的是<b>從限制推出架構</b>，不是背小組的答案。</p>
+<ol class="steps">
+<li><b>需求切開</b>：依四區（總部、製造端、門市、櫃檯）分組，再分功能／非功能（<a href="#u-req">需求</a>）</li>
+<li><b>排順序、看相關性</b>：被依賴的先做——鎖碼規則 → 解鎖 → 回報 → 對帳；用 WBS（工作分解結構）拆工作、用 PERT（計畫評核術）標先後與要徑（<a href="#u-wbs">WBS</a>、<a href="#u-pert">PERT</a>）</li>
+<li><b>大架構圖</b>：四區＋通訊方式，標出資料流向（下圖）</li>
+<li><b>細部設計圖</b>：解鎖或同步流程的循序圖與類別圖（<a href="#u-dcd">畫法</a>）</li>
+</ol>
+<figure><img src="img/usb-arch.png" alt="USB 個案四區架構圖" width="687" height="554" loading="lazy"></figure>
+<div class="tw"><table>
+<tr><th>分區</th><th>做什麼</th></tr>
+<tr><td>總部</td><td>鎖碼產生與配發、製造商註冊、帳務、對帳</td></tr>
+<tr><td>製造端</td><td>下載與燒錄鎖碼、每週回報</td></tr>
+<tr><td>門市伺服器（300 台）</td><td>同步並主動拉取櫃檯紀錄，彙整資料，也檢查設備是否正常</td></tr>
+<tr><td>櫃檯專用機（9,000 台）</td><td>在本機檢查授權、解鎖，把待送紀錄存入持久化佇列，斷線也保留</td></tr>
+</table></div>
+<p>成本：300 店 × 30 台 = <b>9,000 台</b>，每台多 1 美元全球就多 9,000 美元。改用低成本專用機，是因為零售商不願維護、也不宜依賴他們的 POS（銷售點系統）。</p>
+<h4>T1 與 T3</h4>
+<div class="tw"><table>
+<tr><th>比較</th><th>T1 瘦櫃檯</th><th>T3 較完整櫃檯</th></tr>
+<tr><td>解鎖</td><td>每次都向門市取授權</td><td>先取得有限授權，斷線也能解鎖</td></tr>
+<tr><td>回報</td><td>靠當下連線與重送</td><td>本地持久化佇列；恢復連線後推／拉補齊</td></tr>
+<tr><td>維護</td><td>本地功能少</td><td>要有可靠儲存、拉取與健康服務，採用租約時還要有可信時鐘</td></tr>
+<tr><td>結論</td><td>Wi-Fi 不穩就不能營業 → 不成立</td><td>講評認為合理；要衡量成本與安全</td></tr>
+</table></div>
+<h4>異常處理</h4>
+<p>如果門市已經處理交易，回覆卻在途中遺失，櫃檯只知道「沒收到回覆」。這時不補送可能漏帳，直接再記一次又可能重複。</p>
+<ol class="steps">
+<li>櫃檯替交易配一個唯一 ID（識別碼）→ 連同交易存進持久化佇列。</li>
+<li>門市處理完才回 ACK（確認回覆）→ 櫃檯據此知道對方已處理。</li>
+<li>沒收到 ACK 就沿用原 ID 重送 → 收件方能辨認同一筆交易並去重。</li>
+</ol>
+<p>解鎖授權要有期限與範圍，限制設備被偷的損失；故障後分開處理「營業恢復」和「帳務恢復」。</p>
+<div class="tw"><table>
+<tr><th>失效情境</th><th>處理</th></tr>
+<tr><td>回報傳到一半 Wi-Fi 斷線</td><td>序號＋ACK、自動續傳</td></tr>
+<tr><td>門市伺服器整晚當機</td><td>開機後補傳，總部未收到回報就告警</td></tr>
+<tr><td>櫃檯機被偷</td><td>撤銷憑證、換機</td></tr>
+<tr><td>鎖碼檔被複製</td><td>每碼只能用一次，對帳時告警</td></tr>
+<tr><td>來源不明的碼</td><td>拒絕入帳、稽核、人工追查</td></tr>
+</table></div>
+<p><b>COTS（現成商用軟體）與自行開發</b>：通訊、安全傳輸、排程、資料庫用成熟工具；鎖碼／解鎖規則、授權、對帳、同步協議要自己設計。</p>
+<ul class="trap">
+<li>T1 每次都要連線取授權，事後重送無法解決當下不能解鎖的問題。</li>
+<li>T3 的離線授權有期限與範圍，不能把它當成永久授權。</li>
+</ul>
+<div class="exam"><p>鎖碼規則 → 解鎖 → 回報 → 對帳。總部配碼與對帳，製造端燒錄，櫃檯依有限授權離線解鎖，門市彙整回報。採 T3 時以持久化佇列、ACK、重送和唯一 ID 去重補齊帳務，並評估硬體成本與安全風險。</p></div>
+</article>
+</section>
+
+<section class="chap" id="s-detail"><h2>細部設計</h2>
+
+<article class="card unit" id="u-dcd"><header class="ch"><h3>從 Use Case 到類別圖<span class="kw">必理解</span></h3><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">你按下「訂位」，畫面只回一句「成功」。背後是誰找座位、誰保留座位、誰存檔？把這幾次交接畫出來，就能知道每個物件該有哪些方法。</p>
+<p>邏輯設計看「系統切成哪些部分」；細部設計看「有哪些物件、各做什麼、怎麼合作」。Object Interaction Modeling（物件互動建模，OIM）把 Use Case（使用案例）裡看不到的背景工作，拆成物件之間的訊息。</p>
+<p>從 Expanded Use Case（展開式使用案例）挑出 Nontrivial Step（需要背景處理的步驟），例如送出訂位。用 Scenario Table（情境表）列出誰請誰做事，再依時間順序畫成 Sequence Diagram（循序圖）。</p>
+<p>BCE（邊界、控制、實體）區分物件的角色。GRASP（物件責任分配原則）幫你決定工作該交給誰。</p>
+<div class="tw"><table>
+<tr><th>BCE／GRASP</th><th>負責什麼</th></tr>
+<tr><td>Boundary（邊界）</td><td>接收輸入、顯示結果；不放商業規則</td></tr>
+<tr><td>Control（控制）／Controller（控制器）</td><td>接收系統事件、協調流程，把工作委派出去</td></tr>
+<tr><td>Entity（實體）／Expert（資訊專家）</td><td>保存業務資料與規則；誰有資訊誰負責算</td></tr>
+<tr><td>Creator（建立者）</td><td>由包含、記錄、密切使用或持有初始化資料的類別來建立物件</td></tr>
+</table></div>
+<h4>好設計怎麼判斷</h4>
+<ul>
+<li><b>Low Coupling（低耦合）</b>：改 A 不必跟著改 B</li>
+<li><b>High Cohesion（高內聚）</b>：一個模組只放相關的責任</li>
+<li><b>Separation of Concerns（關注點分離）</b>：UI（使用者介面）、商業、資料存取分開</li>
+<li><b>Dependency Inversion（依賴反轉）</b>：高低層都依賴抽象，核心不直接依賴資料庫或付款 SDK（軟體開發套件）</li>
+</ul>
+<div class="tw"><table>
+<tr><th>五種設計層次</th><th>重點／取捨</th></tr>
+<tr><td>1 單一 Controller</td><td>全部集中；快，但難改、難測</td></tr>
+<tr><td>2 BCE</td><td>畫面、控制、資料實體分開</td></tr>
+<tr><td>3 分層＋Repository（資料存取物件）</td><td>隔離資料存取、服務與業務邏輯</td></tr>
+<tr><td>4 Strategy（策略）／Factory（工廠）／Adapter（轉接器）</td><td>把會變的規則和外部實作分開</td></tr>
+<tr><td>5 Hexagonal（六角架構）</td><td>核心透過 Port（連接埠）與 Adapter 互動，依賴指向核心，好替換、好測</td></tr>
+</table></div>
+<p>不是層數越多越好：看需求變動時要改幾個地方、能不能獨立測、維護成本。</p>
+<h4>循序圖 → 類別圖四步驟</h4>
+<p>把循序圖和 Domain Model（領域模型）放在一起。前者告訴你誰收到訊息，後者幫你核對物件的資料和關係。兩者合起來就能畫 Design Class Diagram（設計類別圖）。</p>
+<figure><img src="img/seq-booking.png" alt="成功訂位的簡化循序圖" width="1350" height="470" loading="lazy"></figure>
+<ol class="steps">
+<li>讀圖上方的物件，再核對參數和回傳型別 → 列出 BookingUI、BookingController、Seat 和 Repository。</li>
+<li>順箭頭找接收者 → 控制器收到 book(seatId)，Repository 收到 getSeat(seatId) 和 save(seat)，Seat 收到 reserve()。</li>
+<li>從循序圖找資料，再對照領域模型 → 以 seatId 為線索，核對座位需要哪些屬性。</li>
+<li>檢查呼叫、參數與領域關係 → 畫出控制器對 Repository 和 Seat 的依賴，再依領域模型補上關聯。</li>
+</ol>
+<ul class="trap">
+<li>收到訊息的類別才有對應的方法，例如 reserve() 屬於 Seat。</li>
+<li>增加層數也有維護成本，要看改動範圍與能否獨立測試。</li>
+</ul>
+<div class="exam"><p>展開式使用案例 → 找出需背景處理的步驟 → 情境表 → 循序圖 → 結合領域模型畫設計類別圖 → 審查責任分配、低耦合與高內聚。</p></div>
+</article>
+
+<article class="card unit" id="u-pattern"><header class="ch"><h3>Pattern 判斷與類別圖<span class="kw">必練</span></h3><div class="yrs"><a href="#bridge">110</a><a href="#catalog">104</a><a href="#bridge">100</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">今天加一種會員折扣，明天換一家付款商。兩次都要改程式，但一次是計算方法變了，一次是對方接受的呼叫方式變了。先分清楚哪裡會變，才知道該怎麼拆。</p>
+<p>Design Pattern（設計模式）是處理常見設計問題的做法。先讀表格中間的情境，再看右欄如何分工，最後回左欄記名稱。</p>
+<p class="flow">先認出問題 → 再選模式 → 畫類別圖 → 說明好處</p>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>看到這種情境</th><th>用途</th></tr>
+<tr><td>Strategy（策略）</td><td>多種可互換的算法、折扣</td><td>讓計價物件把計算交給可替換的折扣規則</td></tr>
+<tr><td>Bridge（橋接）</td><td>抽象和實作要分開、可替換</td><td>抽象端只呼叫共同介面，使用端不必知道具體實作</td></tr>
+<tr><td>Composite（組合）</td><td>樹狀、子計畫、套餐裡有套餐</td><td>葉節點和組合物件一樣操作</td></tr>
+<tr><td>Iterator（迭代器）</td><td>走訪集合但不暴露結構</td><td>用同一套操作逐一取出元素</td></tr>
+<tr><td>Command（命令）</td><td>操作要排隊、重試、undo（復原）</td><td>把請求包成物件</td></tr>
+<tr><td>Template Method（範本方法）</td><td>整體流程固定，步驟可變</td><td>父類定流程，子類實作差異</td></tr>
+<tr><td>Proxy（代理）</td><td>控制存取、遠端代理</td><td>用相同介面代替真實物件</td></tr>
+<tr><td>Factory Method（工廠方法）</td><td>由子類決定建立哪個類別</td><td>封裝物件建立</td></tr>
+<tr><td>Prototype（原型）／Singleton（單例）</td><td>複製既有物件／只能有一個實例</td><td>減少建立成本／共享唯一實例</td></tr>
+<tr><td>Adapter（轉接器）</td><td>外部介面不一致</td><td>轉成統一介面</td></tr>
+<tr><td>Observer（觀察者）</td><td>狀態變動要通知很多物件</td><td>讓關心變動的物件先訂閱，狀態改變時再通知</td></tr>
+</table></div>
+<h4>考古：測試用固定金鑰、正式版用亂數金鑰</h4>
+<figure><img src="img/bridge-keygen.png" alt="金鑰產生器的 Bridge 類別圖" width="1084" height="567" loading="lazy"></figure>
+<ol class="steps">
+<li>先圈出兩個版本相同的操作 → EncryptionSystem 只向 KeyGenerator 要金鑰，呼叫 generateKey()。</li>
+<li>把產生金鑰的細節分出去 → KeyGenerator 持有共同介面 KeyGeneratorImpl，委派給它的 generate()。</li>
+<li>畫兩個實作連到同一介面 → StubGenerator 是 Stub（測試替身），回傳固定值，RandomGenerator 則產生安全亂數。</li>
+<li>由設定或 Factory（工廠）選擇實作 → 切換版本時，使用端的呼叫完全相同。</li>
+</ol>
+<h4>考古：產品銷售系統</h4>
+<ul>
+<li><b>Composite</b>：Catalog（目錄）可以包子 Catalog 與 Product（產品）</li>
+<li><b>Iterator</b>：走訪目錄樹</li>
+<li><b>Strategy</b>：定價（一般、會員、數量折扣）</li>
+<li><b>Observer</b>：價格、庫存變動時通知</li>
+<li><b>GRASP（物件責任分配原則）</b>：Controller（控制器）協調，Expert（資訊專家）運用所持資料，Creator（建立者）建立物件，維持 Low Coupling（低耦合）與 High Cohesion（高內聚）</li>
+</ul>
+<ul class="trap">
+<li>Bridge 強調抽象與實作分離，Strategy 強調選擇演算法，只寫「可以替換」無法區別兩者。</li>
+</ul>
+<div class="exam"><p>金鑰題可採 Bridge。KeyGenerator 透過 KeyGeneratorImpl 委派產生金鑰的工作，測試版接固定值，正式版接安全亂數，使用端無須修改。若選 Strategy，須交代要切換的演算法。</p></div>
+</article>
+
+<article class="card unit" id="u-persist"><header class="ch"><h3>Persistence Framework<span class="kw">高頻</span></h3><div class="yrs"><a href="#persist">112</a></div><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">去圖書館借書，你只要告訴櫃檯想找哪本書。即使館方換了查詢系統，你也不用重新學一次怎麼借書。程式也能把查詢細節交給固定的窗口。</p>
+<p>Persistence Framework（持久化框架）集中處理資料的儲存與取回。若每個 Controller（控制器）都自己查資料，連線和查詢程式就會重複，換資料庫時也得逐個修改。</p>
+<p>把<b>資料存取</b>從商業物件分出去：Controller 不用知道 SQL（結構化查詢語言）、資料庫種類、遠端通訊；換資料庫時改動範圍小。</p>
+<div class="tw"><table>
+<tr><th>模式</th><th>在框架裡的作用</th></tr>
+<tr><td>Bridge（橋接）</td><td>DBMgr（資料庫管理器）持有 DBAccessImpl（資料存取介面），透過它存取資料，Oracle／SQL／LDAP（輕量目錄存取協定）等實作可獨立替換</td></tr>
+<tr><td>Command（命令）</td><td>GetUser、SaveBook 等操作各包成可執行物件</td></tr>
+<tr><td>Template Method（範本方法）</td><td>connectDB → makeQuery → executeQuery → disconnectDB → processResult 流程固定，變動步驟由子類實作</td></tr>
+<tr><td>Factory Method（工廠方法）</td><td>processResult 由子類建立 User、Book 等物件</td></tr>
+<tr><td>Prototype（原型）</td><td>複製原型物件，減少命令類別</td></tr>
+<tr><td>Proxy（代理）</td><td>先由代理物件接手，等真的需要資料才到遠端取得</td></tr>
+</table></div>
+<ol class="steps">
+<li>要查一位使用者 → 把請求包成 GetUser 命令，控制器不必寫查詢語句。</li>
+<li>執行命令 → 依序連線、組查詢、執行、斷線、處理結果，子類只實作不同的步驟。</li>
+<li>處理查詢結果 → 子類在 processResult 建立 User 物件，呼叫端拿到能使用的物件。</li>
+</ol>
+<ul class="trap">
+<li>Template Method 決定處理步驟的順序，Factory Method 決定由子類建立哪種結果物件。</li>
+</ul>
+<div class="exam"><p>Controller 直接存取 DB（資料庫）會重複程式並增加耦合。框架用 Bridge 隔離實作、Command 封裝操作、Template Method 共用流程、Factory Method 建立結果物件。如此可替換資料庫，也方便維護、重用與獨立測試。</p></div>
+</article>
+
+<article class="card unit" id="u-ai"><header class="ch"><h3>AI 補充：先懂這些<span class="kw">理解</span></h3><button class="mk" aria-label="熟了">✓</button></header>
+<p class="lead">如果同一個人把訂票上限看錯，又照自己的理解出考題、寫答案，最後可能拿到滿分。讓 AI 同時寫程式和測試，也可能讓同一個誤解過關。</p>
+<p>AI（人工智慧）能快速依規格產生程式。人要先決定哪些結果才算正確，才能判斷它交出的成果。</p>
+<div class="tw"><table>
+<tr><th>單元</th><th>人要做哪些判斷？</th></tr>
+<tr><td>需求</td><td>AI 能很快照規格實作，但規格本身可能錯；範圍、驗收條件、例外與上下文要由人決定</td></tr>
+<tr><td>架構</td><td>LLM（大型語言模型）的回答有機率性，要用 eval（評估）和護欄檢查。token（詞元）有成本，需管理用量。context（上下文）有上限，要挑選資訊。指令和資料混在一起時，要處理安全風險。</td></tr>
+<tr><td>細部設計</td><td>讓核心依賴抽象介面，以依賴反轉降低耦合。隔離資料庫、模型與付款服務，替換時較容易獨立測試。</td></tr>
+<tr><td>測試</td><td>預期結果要從需求來；AI 同時寫程式和測試可能犯同一個錯。Mutation testing（變異測試）會故意改壞程式，看測試抓不抓得到。CI（持續整合）在每次變更時重跑測試；非確定性 AI 用 eval</td></tr>
+<tr><td>專案管理</td><td>AI 降低執行成本，判斷仍在人；加速非要徑不一定縮短工期；CMMI（能力成熟度模型整合）要看實際行為和數據，光看文件不夠</td></tr>
+</table></div>
+<ol class="steps">
+<li>回到「一次限買 1–6 張」的規格 → 先獨立寫下 6 張應接受、7 張應拒絕。</li>
+<li>刻意把上限改成只接受小於 6 張 → 正確的測試應在 6 張這筆失敗。</li>
+<li>如果測試仍全部通過 → 回查是否漏測 6，或測試本身也把 6 判成不合法。</li>
+</ol>
+<ul class="trap">
+<li>程式與測試都接受錯誤的上限時，測試通過也無法證明符合需求。</li>
+<li>AI 加快非要徑工作，總工期仍可能不變。</li>
+</ul>
+<div class="exam"><p>由人界定範圍、例外與驗收條件，從需求獨立推導預期結果。用變異測試檢查測試能否抓錯，由 CI 在變更時重跑。對非確定性的模型輸出另做 eval。</p></div>
+</article>
+</section>
+
+</section>
 <section class="view" id="v-qa">
-<section class="chap hint" id="hint"><h2>老師提示</h2><table><tr><td>需求（完整、敏捷式）</td><td><a href="#req-dev">需求開發週期的泳道活動圖</a><a href="#req-ana">需求分析流程的泳道活動圖</a><a href="#agile">瀑布與敏捷的泳道活動圖</a></td></tr><tr><td>邏輯設計</td><td><a href="#logical">邏輯設計週期的活動圖與 WBS</a></td></tr><tr><td>細部設計</td><td><a href="#bridge">金鑰產生器的設計模式（Bridge）</a><a href="#persist">Persistence Framework</a><a href="#catalog">產品銷售系統的設計模式與類別圖</a></td></tr><tr><td>測試：黑箱白箱、測試計畫、生命週期 V-model</td><td><a href="#tests7">七種測試、生命週期與白箱／黑箱</a><a href="#testplan">測試計畫的內容與撰寫時機</a><a href="#methods6">六種測試方法比較表</a><a href="#testcycle">測試週期的活動圖與 WBS</a></td></tr><tr><td>USB 個案考概念</td><td><a href="#usb">USB 個案的架構概念</a><a href="#usb-wbs">USB 個案的 WBS 與安排原則</a></td></tr><tr><td colspan="2">四題申論，四個區域出兩題</td></tr><tr><td colspan="2">聚陽不考</td></tr></table></section>
 <section class="chap" id="a-req"><h2>需求</h2>
-<article class="card" id="req-dev"><header class="ch"><h3>需求開發週期的泳道活動圖<span class="kw">完整</span></h3><div class="yrs"><i>112</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>設計一張泳道活動圖，涵蓋需求開發週期（需求萃取、需求分析、需求確認）的任務、流程與角色。聽說至少要畫完整的三條泳道，系統自己想像。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>Design an activity diagram (swim lane) covering tasks, flows, roles for the cycle of requirements development (requirement elicitation, requirement analysis, requirement confirmation).</p></div></details><div class="ans">
+<article class="card" id="req-dev"><header class="ch"><h3>需求開發週期的泳道活動圖<span class="kw">完整</span></h3><div class="yrs"><i>112</i><a class="u" href="#u-swim">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>設計一張泳道活動圖，涵蓋需求開發週期（需求萃取、需求分析、需求確認）的任務、流程與角色。聽說至少要畫完整的三條泳道，系統自己想像。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>Design an activity diagram (swim lane) covering tasks, flows, roles for the cycle of requirements development (requirement elicitation, requirement analysis, requirement confirmation).</p></div></details><div class="ans">
+<p class="gist">三泳道：客戶、分析師、專案團隊。萃取 → 分析 → 確認；客戶不同意就回 SRS 草稿修正，同意後形成確認的 SRS，再規劃驗收。</p>
 <p>以下以三條主要泳道作答：<b>客戶／使用者（利害關係人）</b>、<b>系統分析師</b>、<b>專案團隊（PM、架構師、開發與測試代表）</b>。範例系統假設為課堂個案「連鎖餐廳自助式餐桌點餐系統」。</p>
 <h4>一、泳道活動圖</h4>
 <figure><a href="img/d5c621bbfb.png" target="_blank"><img src="img/d5c621bbfb.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="1406" height="2999"></a></figure>
@@ -124,7 +829,8 @@ code{font-family:var(--mono);font-size:.92em}
 <li>需求規格是客戶與開發者之間的合約基礎，雙方都要仔細審查；高風險部分應先做原型或模擬以取得使用者回饋。</li>
 </ul>
 </div></article>
-<article class="card" id="req-ana"><header class="ch"><h3>需求分析流程的泳道活動圖<span class="kw">完整</span></h3><div class="yrs"><i>110</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>需求分析流程，畫泳道圖（標示各角色、活動與產出）。 <span class="p">35%</span></span></li></ul><div class="ans">
+<article class="card" id="req-ana"><header class="ch"><h3>需求分析流程的泳道活動圖<span class="kw">完整</span></h3><div class="yrs"><i>110</i><a class="u" href="#u-swim">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>需求分析流程，畫泳道圖（標示各角色、活動與產出）。 <span class="p">35%</span></span></li></ul><div class="ans">
+<p class="gist">泳道標角色，方塊標活動，旁邊寫產出：分析模型 → 分類排序 → 推導 Use Case → 可行性 → SRS 草案 → 審查。</p>
 <p>依課本 Ch4「Software Requirements Elicitation」，需求萃取有五個步驟：① 收集應用領域的資訊 → ② 若需要，建構分析模型 → ③ 推導需求與限制 → ④ 可行性研究 → ⑤ 審查需求規格。完整的活動還包含「指定驗收測試」與「制定迭代開發計畫」。</p>
 <h4>一、泳道活動圖</h4>
 <figure><a href="img/e302f92765.png" target="_blank"><img src="img/e302f92765.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="1861" height="3324"></a></figure>
@@ -145,7 +851,8 @@ code{font-family:var(--mono);font-size:.92em}
 <li>步驟 8 要讓出錢的管理階層看懂效益、讓營運單位看懂流程、讓操作人員看懂畫面，因此同一份 SRS 要搭配流程圖、use case 與畫面原型。</li>
 </ul>
 </div></article>
-<article class="card" id="agile"><header class="ch"><h3>瀑布與敏捷的泳道活動圖<span class="kw">敏捷式</span></h3><div class="yrs"><i>111</i><i>104</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">111</span><span>瀑布、敏捷各自畫一個泳道圖，兩者有何差異，標明出來。</span></li><li><span class="y">104</span><span>畫出瀑布模型與敏捷模型的泳道活動圖，並介紹兩個模型的不同之處。 <span class="p">35%</span></span></li></ul><div class="ans">
+<article class="card" id="agile"><header class="ch"><h3>瀑布與敏捷的泳道活動圖<span class="kw">敏捷式</span></h3><div class="yrs"><i>111</i><i>104</i><a class="u" href="#u-swim">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">111</span><span>瀑布、敏捷各自畫一個泳道圖，兩者有何差異，標明出來。</span></li><li><span class="y">104</span><span>畫出瀑布模型與敏捷模型的泳道活動圖，並介紹兩個模型的不同之處。 <span class="p">35%</span></span></li></ul><div class="ans">
+<p class="gist">瀑布畫一趟主流程；敏捷一定要畫回饋迴圈。差異四點：流程形狀、客戶參與、測試位置、交付點。</p>
 <h4>一、瀑布模型（Waterfall）泳道活動圖</h4>
 <figure><a href="img/8e63a5b151.png" target="_blank"><img src="img/8e63a5b151.png" alt="一、瀑布模型（Waterfall）泳道活動圖" loading="lazy" decoding="async" width="2286" height="2831"></a></figure>
 <h4>二、敏捷模型（Agile／Scrum）泳道活動圖</h4>
@@ -163,7 +870,8 @@ code{font-family:var(--mono);font-size:.92em}
 </div></article>
 </section>
 <section class="chap" id="a-logic"><h2>邏輯設計</h2>
-<article class="card" id="logical"><header class="ch"><h3>邏輯設計週期的活動圖與 WBS</h3><div class="yrs"><i>100</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋邏輯設計週期（第 6、7 章）的流程、角色與活動；再用 WBS 描述各活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of logical design (i.e., coverage of chapter 6 and 7).</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
+<article class="card" id="logical"><header class="ch"><h3>邏輯設計週期的活動圖與 WBS</h3><div class="yrs"><i>100</i><a class="u" href="#u-arch">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋邏輯設計週期（第 6、7 章）的流程、角色與活動；再用 WBS 描述各活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of logical design (i.e., coverage of chapter 6 and 7).</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
+<p class="gist">決定目標 → 切子系統 → 定介面 → 審查。WBS 每個任務都寫：前提 → 主要工作 → 產出 → 品質驗證。</p>
 <p>當年教科書（Bruegge）的第 6、7 章是「System Design：分解系統」與「System Design：處理設計目標」；本課程 Ch6「Architectural Design」的流程（決定設計目標 → 判斷系統類型 → 套用架構風格或自行設計 → 定義子系統功能、介面與互動 → 審查）涵蓋同樣的內容，以下合併作答。</p>
 <h4>一、角色</h4>
 <div class="tw"><table><tr><th><b>角色</b></th><th><b>責任</b></th></tr><tr><td>專案經理</td><td>安排設計活動與審查、管理未解決議題（open issues）、控管時程</td></tr><tr><td>架構師（Architect）</td><td>主導子系統分解、架構風格選擇，確保整體一致</td></tr><tr><td>子系統聯絡人（Architecture liaison）</td><td>代表各子系統團隊，協調子系統之間的介面</td></tr><tr><td>開發人員</td><td>參與設計、對新技術做原型評估</td></tr><tr><td>文件編輯（Document editor）</td><td>整合並維護系統設計文件（SDD）</td></tr><tr><td>審查者（Reviewer）</td><td>未參與設計的開發人員或其他專案的同儕，獨立審查設計</td></tr><tr><td>客戶</td><td>只在設計目標的取捨（例如成本與效能衝突）需要決策時參與</td></tr></table></div>
@@ -176,7 +884,8 @@ code{font-family:var(--mono);font-size:.92em}
 </div></article>
 </section>
 <section class="chap" id="a-detail"><h2>細部設計</h2>
-<article class="card" id="bridge"><header class="ch"><h3>金鑰產生器的設計模式（Bridge）</h3><div class="yrs"><i>110</i><i>100</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>同上。回憶：測試的時候用固定的回傳值，真正上線用隨機值加密。 <span class="p">30%</span></span></li><li><span class="y">100</span><span>整合測試時，金鑰產生器用會產生可預測結果的 stub；發行版要換成亂數實作。應使用哪一種設計模式？以範例類別圖說明，並涵蓋題目的所有情況。 <span class="p">30%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p><p>However, for the release version of the system, you want to substitute the stub implementation with the random implementation, so that the generated keys are not predictable to an outsider.</p><p>What kind of design pattern should you use for this design goal? Please use sample class diagram to illustrate your design to cover all cases in the statements.</p></div></details><div class="ans">
+<article class="card" id="bridge"><header class="ch"><h3>金鑰產生器的設計模式（Bridge）</h3><div class="yrs"><i>110</i><i>100</i><a class="u" href="#u-pattern">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>同上。回憶：測試的時候用固定的回傳值，真正上線用隨機值加密。 <span class="p">30%</span></span></li><li><span class="y">100</span><span>整合測試時，金鑰產生器用會產生可預測結果的 stub；發行版要換成亂數實作。應使用哪一種設計模式？以範例類別圖說明，並涵蓋題目的所有情況。 <span class="p">30%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p><p>However, for the release version of the system, you want to substitute the stub implementation with the random implementation, so that the generated keys are not predictable to an outsider.</p><p>What kind of design pattern should you use for this design goal? Please use sample class diagram to illustrate your design to cover all cases in the statements.</p></div></details><div class="ans">
+<p class="gist">答 Bridge：KeyGenerator 委派給 KeyGeneratorImpl 介面，測試接 Stub、正式版接亂數；由設定或 Factory 決定，使用端不改。</p>
 <p><b>結論：使用 Bridge Pattern（橋接模式），並由 Factory（依設定檔）決定接上哪一個實作。</b> 學長姐整理的答案多寫 Strategy 或 Factory Method；兩者結構相近，可作為替代答案，但以題意與課本（Ch17）來看，Bridge 最貼切。</p>
 <h4>一、為什麼是 Bridge</h4>
 <ul>
@@ -234,7 +943,8 @@ class EncryptionSystem {                                // Client
 }</code></pre>
 <p>補充：發行版的建置設定應鎖定 RELEASE，並在系統測試加一個檢查「連續產生的金鑰不相同」，避免 stub 被誤包進正式版本。</p>
 </div></article>
-<article class="card" id="persist"><header class="ch"><h3>Persistence Framework</h3><div class="yrs"><i>112</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>什麼是 persistence framework？可以套用哪些設計模式？套用這些模式有什麼好處？回憶關鍵字：bridge、test。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>What is persistent framework, what patterns can be applied to this framework and what is the benefits of applying these patterns?</p></div></details><div class="ans">
+<article class="card" id="persist"><header class="ch"><h3>Persistence Framework</h3><div class="yrs"><i>112</i><a class="u" href="#u-persist">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>什麼是 persistence framework？可以套用哪些設計模式？套用這些模式有什麼好處？回憶關鍵字：bridge、test。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>What is persistent framework, what patterns can be applied to this framework and what is the benefits of applying these patterns?</p></div></details><div class="ans">
+<p class="gist">先說問題（Controller 直接碰 DB）→ 框架怎麼分責任 → Bridge、Command、Template Method、Factory Method、Proxy、Prototype 各做什麼 → 好處。</p>
 <h4>一、什麼是 Persistence Framework</h4>
 <ul>
 <li>Persistence framework 是介於商業物件與資料庫之間的一層，<b>把資料庫存取功能對商業物件隱藏起來</b>；資料庫更換時，對商業物件的影響大幅降低（Ch17）。</li>
@@ -251,7 +961,8 @@ class EncryptionSystem {                                // Client
 <li>這和民國 100、110 年考過的「金鑰產生器整合測試用 stub、發行版用亂數實作」是同一個概念。</li>
 </ul>
 </div></article>
-<article class="card" id="catalog"><header class="ch"><h3>產品銷售系統的設計模式與類別圖</h3><div class="yrs"><i>104</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">104</span><span>產品銷售系統（catalog、product、unit……）會用到哪些 design pattern？簡單說明理由，並畫出 class diagram。 <span class="p">30%</span></span></li></ul><div class="ans">
+<article class="card" id="catalog"><header class="ch"><h3>產品銷售系統的設計模式與類別圖</h3><div class="yrs"><i>104</i><a class="u" href="#u-pattern">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">104</span><span>產品銷售系統（catalog、product、unit……）會用到哪些 design pattern？簡單說明理由，並畫出 class diagram。 <span class="p">30%</span></span></li></ul><div class="ans">
+<p class="gist">Composite 管目錄樹、Iterator 走訪、Strategy 定價、Observer 通知；再補 GRASP 的 Controller、Expert、Creator。</p>
 <p>題目回憶不完整，以下先說明假設：<b>Catalog</b> 是商品目錄，可以再分子目錄；<b>Product</b> 是產品（例如某款洗髮精）；<b>Unit</b> 是實際販售的單位（例如單瓶、一盒六瓶），各自有價格與庫存。</p>
 <h4>一、會用到的設計模式與理由</h4>
 <div class="tw"><table><tr><th><b>模式</b></th><th><b>出處</b></th><th><b>用在哪裡</b></th><th><b>理由</b></th></tr><tr><td>Composite</td><td>Ch16</td><td>Catalog 可包含子 Catalog 與 Product</td><td>目錄是遞迴的「部分－整體」結構。Client 以同一個 CatalogComponent 介面處理目錄與產品，不必區分，新增目錄層級也不需改程式。</td></tr><tr><td>Iterator</td><td>Ch16</td><td>走訪整棵目錄樹（列出全部商品、搜尋）</td><td>不暴露目錄的內部結構，也可提供不同的走訪方式（深度優先、只列上架商品）。</td></tr><tr><td>Strategy</td><td>Ch16</td><td>價格計算：一般價、會員價、數量折扣、促銷</td><td>定價規則常變且要能互換，封裝成可抽換的策略，不必修改 Unit。</td></tr><tr><td>Observer</td><td>Ch16</td><td>Unit 的價格或庫存變動時，通知購物車與「貨到通知我」的訂閱者</td><td>讓被觀察者與觀察者低耦合，新增通知對象不影響 Unit。</td></tr><tr><td>Controller</td><td>Ch10（GRASP）</td><td>SalesController 接收 UI 的系統事件（加入購物車、結帳）</td><td>讓 UI 不直接處理商業邏輯，集中處理一個 use case 的流程。</td></tr><tr><td>Expert</td><td>Ch10（GRASP）</td><td>Unit 計算自己的價格；OrderLine 計算小計；Order 計算總額</td><td>把責任交給擁有所需資訊的類別。</td></tr><tr><td>Creator</td><td>Ch10（GRASP）</td><td>Product 建立 Unit；Order 建立 OrderLine</td><td>A 包含或聚合 B 時，由 A 負責建立 B。</td></tr><tr><td>Low Coupling／High Cohesion</td><td>Ch10（GRASP）</td><td>整體責任分配的檢驗原則</td><td>每個類別只做一件事，彼此依賴越少越好。</td></tr></table></div>
@@ -261,7 +972,8 @@ class EncryptionSystem {                                // Client
 </div></article>
 </section>
 <section class="chap" id="a-test"><h2>測試</h2>
-<article class="card" id="tests7"><header class="ch"><h3>七種測試、生命週期與白箱／黑箱<span class="kw">V-model</span><span class="kw">黑箱白箱</span></h3><div class="yrs"><i>112</i><i>111</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>同上。回憶：7 testing, white-box, black-box，考古的！</span></li><li><span class="y">111</span><span>列出 7 種測試：(A) 依軟體生命週期加以組織；(B) 說明白箱及／或黑箱策略如何應用在這些測試，以及如何依策略決定每種測試的覆蓋率。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please list 7 types of testing, and</p><p>(A) Organize them according to software lifecycle.</p><p>(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p></div></details><div class="ans">
+<article class="card" id="tests7"><header class="ch"><h3>七種測試、生命週期與白箱／黑箱<span class="kw">V-model</span><span class="kw">黑箱白箱</span></h3><div class="yrs"><i>112</i><i>111</i><a class="u" href="#u-test">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>同上。回憶：7 testing, white-box, black-box，考古的！</span></li><li><span class="y">111</span><span>列出 7 種測試：(A) 依軟體生命週期加以組織；(B) 說明白箱及／或黑箱策略如何應用在這些測試，以及如何依策略決定每種測試的覆蓋率。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please list 7 types of testing, and</p><p>(A) Organize them according to software lifecycle.</p><p>(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p></div></details><div class="ans">
+<p class="gist">單、整、驗；復、安、壓、效。後四種屬系統測試。每種寫：在生命週期哪裡、用黑箱或白箱、覆蓋什麼。</p>
 <p>依課本 Ch20 的 Test Categories，七種測試為：<b>單元測試、整合測試、確認（驗收）測試、復原測試、安全測試、壓力測試、效能測試</b>，後四者屬於系統測試。迴歸測試貫穿各階段，列為補充。</p>
 <h4>(A) 依軟體生命週期組織</h4>
 <p>測試計畫在 V 型的左側（開發階段）就先寫好，右側再依序執行：</p>
@@ -276,7 +988,8 @@ class EncryptionSystem {                                // Client
 <li><b>Zero-failure method</b>：計算發布前還需要多少「零失效」測試時數，Hz = Ht × ln(Nc / (0.5 + Nc)) / ln((0.5 + Nc) / (Nt + Nc))。課本例：33,000 行程式、Nc = 33 × 0.03 ≈ 1、Nt = 15、Ht = 500 − 50 = 450，Hz = 450 × ln(1/1.5) / ln(1.5/16) ≈ 77，扣掉最後已無失效的 50 小時，還需 27 小時零失效測試；期間若又出現失效就繼續測試並重算。</li>
 </ul>
 </div></article>
-<article class="card" id="testplan"><header class="ch"><h3>測試計畫的內容與撰寫時機<span class="kw">測試計畫</span></h3><div class="yrs"><i class="m">預測</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>測試計畫是什麼？應包含哪些內容？各種測試計畫在生命週期的哪個階段撰寫？</span></li></ul><div class="ans">
+<article class="card" id="testplan"><header class="ch"><h3>測試計畫的內容與撰寫時機<span class="kw">測試計畫</span></h3><div class="yrs"><i class="m">預測</i><a class="u" href="#u-vmodel">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>測試計畫是什麼？應包含哪些內容？各種測試計畫在生命週期的哪個階段撰寫？</span></li></ul><div class="ans">
+<p class="gist">八項：目標、類型、方法、案例、覆蓋準則、文件、資源、工作量與時程。在 V-model 左側各階段先寫好。</p>
 <p><strong>定義</strong>：測試計畫規定要執行哪些活動，來證明軟體產品符合需求（A test plan prescribes activities that will be performed to demonstrate that the software product meets its requirements）。</p>
 <h4>一、何時撰寫（V-model）</h4>
 <p>測試計畫在 V 型左側的開發階段就先寫，右側再依序執行；對照表見<a href="#tests7">七種測試、生命週期與白箱／黑箱</a>的 (A)。</p>
@@ -316,7 +1029,8 @@ class EncryptionSystem {                                // Client
 <li><strong>Test Summary Report</strong>：列出所有失效、覆蓋率與剩餘風險，作為是否發布的依據。</li>
 </ul>
 </div></article>
-<article class="card" id="methods6"><header class="ch"><h3>六種測試方法比較表<span class="kw">黑箱白箱</span></h3><div class="yrs"><i>110</i><i>104</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>同上。回憶：基本路徑、Equivalent Class、Boundary test、Side affect…… <span class="p">35%</span></span></li><li><span class="y">104</span><span>以表格列出 basis path、boundary value、equivalence partitioning、cause-effect、use case based、web testing 的 (A) Method (B) Model (C) Test case generation (D) Test criteria。 <span class="p">35%</span></span></li></ul><div class="ans">
+<article class="card" id="methods6"><header class="ch"><h3>六種測試方法比較表<span class="kw">黑箱白箱</span></h3><div class="yrs"><i>110</i><i>104</i><a class="u" href="#u-black">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>同上。回憶：基本路徑、Equivalent Class、Boundary test、Side affect…… <span class="p">35%</span></span></li><li><span class="y">104</span><span>以表格列出 basis path、boundary value、equivalence partitioning、cause-effect、use case based、web testing 的 (A) Method (B) Model (C) Test case generation (D) Test criteria。 <span class="p">35%</span></span></li></ul><div class="ans">
+<p class="gist">每種方法都回答同四格：Method → Model → 怎麼產生案例 → Criteria。</p>
 <p>前三種黑箱方法（等價劃分、邊界值、因果）與白箱的基本路徑測試出自 Ch20.1、20.2；use case based testing 出自 Ch20.3；web testing 出自 Ch20.5。</p>
 <div class="tw"><table><tr><th><b>測試方法</b></th><th><b>(A) Method</b></th><th><b>(B) Model</b></th><th><b>(C) Test case generation</b></th><th><b>(D) Test criteria</b></th></tr><tr><td>Basis path testing<br>基本路徑測試</td><td>白箱。依程式的控制結構，找出一組線性獨立的基本路徑，每條路徑設計一個測試案例。</td><td>Flow graph（控制流程圖）＋ cyclomatic complexity V(G)。</td><td>① 畫 flow graph<br>② 算 V(G) = 邊數 − 節點數 + 2 = 封閉區域數 + 1 = 二元判斷數 + 1<br>③ 找出基本路徑（每個迴圈走 0 次或 1 次）<br>④ 確認路徑數 = V(G)<br>⑤ 為每條路徑找出會走到它的輸入值</td><td>每條基本路徑至少執行一次（路徑數 = V(G)），因此也達到 statement 與 branch coverage。</td></tr><tr><td>Boundary value testing<br>邊界值測試</td><td>黑箱，補足等價劃分：錯誤常發生在分割的「邊緣」，因此在邊界上取值。</td><td>輸入／輸出值域的分割及其邊界；資料結構的容量上限。</td><td>範圍 (a, b)：取 a、b、a 的上下、b 的上下；<br>若是數個值：取 min、max 及其上下；<br>輸出條件同樣套用；<br>陣列上限（如 100 筆）測到滿；<br>特殊值：0、1、極大值、null list、空陣列、滿陣列。</td><td>每個輸入與輸出條件的每個邊界及其相鄰值都被測過。</td></tr><tr><td>Equivalence partitioning<br>等價劃分</td><td>黑箱。用等價關係（自反、對稱、遞移）把輸入值域切成互不相交的子集合，同一子集合的值會找出相同的錯誤，因此每類取一個值即可，減少測試案例數。</td><td>等價類別表（有效類別／無效類別），也可用於輸出值域。</td><td>範圍 → 1 個有效、2 個無效類別<br>指定值 → 1 個有效、2 個無效<br>集合成員 → 1 個有效、1 個無效<br>布林 → 1 個有效、1 個無效<br>每個類別挑一個代表值。</td><td>每個有效與無效等價類別至少有一個測試案例。</td></tr><tr><td>Cause-effect testing<br>因果測試</td><td>黑箱。分析功能的「因」（輸入條件）與「果」（動作／輸出），把兩者關係寫成決策表。</td><td>Cause-effect graph／decision table（條件樁、動作樁、規則）。</td><td>① 列出因與果並編號<br>② 建立決策表（或決策樹）描述哪些輸入組合導致哪些動作<br>③ 每條規則轉成一個測試案例並選資料</td><td>每條規則至少執行一次；並檢查完整性（case count 總和 = 2ⁿ）與一致性（相同條件組合不可對應不同動作）。</td></tr><tr><td>Use case based testing<br>以使用案例為基礎的測試</td><td>黑箱。從 expanded use case 產生情境（scenario），再展開成測試案例。</td><td>需求–use case 追溯矩陣（排優先序）、expanded use case、測試案例矩陣（V／I／N/A）。</td><td>① 用追溯矩陣排出 use case 優先序<br>② 從 expanded use case 產生主要與次要情境<br>③ 以測試案例矩陣找出測試案例<br>④ 產生測試資料值<br>⑤ 撰寫測試腳本（如 JUnit）</td><td>高優先 use case 全部測過；每個 use case 的主要情境與所有次要／例外情境（輸入無效、系統停機、使用者中途離開等）都有測試案例。</td></tr><tr><td>Web testing<br>網頁應用程式測試</td><td>靜態分析（白箱）＋動態驗證。測試案例 = 一串要造訪的 URL 加上要輸入的變數值。</td><td>Web application meta-model：Web Page、Client／Server Page、Form、Frame、link to、submit to、redirect 等關係所形成的網站圖。</td><td>靜態：找出 unreachable pages、ghost pages、frame 指派錯誤、最短路徑過長；<br>動態：移除靜態頁、加入 entry／exit node，依網站圖產生 URL 序列與表單輸入值，執行後保存輸出頁面比對。</td><td>Page coverage、link coverage、define-use coverage、all-uses coverage、all-paths coverage（由弱到強）。</td></tr></table></div>
 <h4>各方法的範例</h4>
@@ -329,7 +1043,8 @@ class EncryptionSystem {                                // Client
 <li><b>Web testing</b>：以 HttpUnit 依 URL 序列送出請求與表單值，比對回傳頁面。</li>
 </ul>
 </div></article>
-<article class="card" id="testcycle"><header class="ch"><h3>測試週期的活動圖與 WBS<span class="kw">測試計畫</span></h3><div class="yrs"><i>100</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋整個測試週期的流程、角色與活動；再用 WBS 描述各測試活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of testing.</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
+<article class="card" id="testcycle"><header class="ch"><h3>測試週期的活動圖與 WBS<span class="kw">測試計畫</span></h3><div class="yrs"><i>100</i><a class="u" href="#u-vmodel">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋整個測試週期的流程、角色與活動；再用 WBS 描述各測試活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of testing.</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
+<p class="gist">活動圖畫出角色與測試階段；WBS 每個任務寫：前提 → 主要工作 → 產出 → 品質驗證。</p>
 <h4>一、角色</h4>
 <div class="tw"><table><tr><th><b>角色</b></th><th><b>在測試週期中的責任</b></th></tr><tr><td>客戶／使用者</td><td>提供需求、參與驗收測試（alpha／beta）、簽核</td></tr><tr><td>專案經理／測試經理</td><td>撰寫測試計畫、估算工作量與時程、分派人力（skill matrix）、追蹤進度與風險、決定是否發布</td></tr><tr><td>系統分析師</td><td>提供 SRS 與 use case，協助撰寫驗收測試計畫</td></tr><tr><td>系統設計師</td><td>提供架構與設計文件，協助撰寫整合測試計畫</td></tr><tr><td>開發人員</td><td>TDD 撰寫單元測試、修正缺陷、提供 test driver／stub</td></tr><tr><td>測試工程師</td><td>設計測試案例、準備測試資料與環境、執行整合／系統測試、回報缺陷</td></tr><tr><td>組態管理員</td><td>管理測試基準版本（baseline）、變更控制</td></tr></table></div>
 <h4>二、活動圖（泳道）</h4>
@@ -350,7 +1065,8 @@ class EncryptionSystem {                                // Client
 </div></article>
 </section>
 <section class="chap" id="a-usb"><h2>USB 個案</h2>
-<article class="card" id="usb"><header class="ch"><h3>USB 個案的架構概念<span class="kw">概念</span></h3><div class="yrs"><i class="m">預測</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>系統如何切割？各分區需要哪些軟硬體與模組，哪些自行開發、哪些用現成套件？「零售商不願意維護櫃檯 PC」有什麼影響？各種失效情境如何處理？今天重做有何不同？</span></li></ul><div class="ans">
+<article class="card" id="usb"><header class="ch"><h3>USB 個案的架構概念<span class="kw">概念</span></h3><div class="yrs"><i class="m">預測</i><a class="u" href="#u-usb">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>系統如何切割？各分區需要哪些軟硬體與模組，哪些自行開發、哪些用現成套件？「零售商不願意維護櫃檯 PC」有什麼影響？各種失效情境如何處理？今天重做有何不同？</span></li></ul><div class="ans">
+<p class="gist">由限制推架構：四區切割、櫃檯用 T3、交易唯一 ID＋持久化佇列＋ACK＋去重。</p>
 <h4>一、個案在考的概念</h4>
 <ul>
 <li><strong>系統切割（partition）與部署</strong>：依實體與組織邊界切成子系統，畫出部署架構（Ch6 Architectural Design）。</li>
@@ -395,7 +1111,8 @@ class EncryptionSystem {                                // Client
 <li><strong>(c) 原因</strong>：網路比 2007 年穩定又便宜、雲端按用量計費免自建機房、裝置管理工具成熟，也更容易落實零信任的安全模型。</li>
 </ul>
 </div></article>
-<article class="card" id="usb-wbs"><header class="ch"><h3>USB 個案的 WBS 與安排原則</h3><div class="yrs"><i>111</i></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">111</span><span>(A) 依 analysis、design、implementation、testing 畫出 WBS；(B) 說明你的安排原則。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>(A) WBS — analysis, design, implementation, testing</p></div></details><div class="ans">
+<article class="card" id="usb-wbs"><header class="ch"><h3>USB 個案的 WBS 與安排原則</h3><div class="yrs"><i>111</i><a class="u" href="#u-wbs">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">111</span><span>(A) 依 analysis、design、implementation、testing 畫出 WBS；(B) 說明你的安排原則。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>(A) WBS — analysis, design, implementation, testing</p></div></details><div class="ans">
+<p class="gist">需求開發 → 邏輯設計 → 細部設計 → 實作測試；被依賴的先排，用工作包寫出前提與驗收。</p>
 <h4>個案重點</h4>
 <ul>
 <li>跨國 USB 隨身碟經銷公司要建立全球鎖碼／解鎖基礎架構：隨身碟在製造時以密碼鎖住，售出時在零售商櫃檯 PC 解鎖；鎖碼與解碼之間可由演算法直接計算。</li>
@@ -418,172 +1135,59 @@ class EncryptionSystem {                                // Client
 </div></article>
 </section>
 </section>
-<section class="view" id="v-cram"><div class="cram">
-<h2>需求</h2>
-<section><h3>需求開發三階段</h3><ul>
-<li><b>萃取</b>：客戶簡報、文獻、利害關係人調查、訪談 → 初步需求、user stories</li>
-<li><b>分析</b>：分析模型、推導 use case、需求排序、expanded use case、可行性研究</li>
-<li><b>確認</b>：撰寫 SRS、審查、原型驗證、簽核、定義驗收測試、變更管理</li>
-</ul></section>
-<section><h3>需求萃取五步驟（Ch4）</h3><ol>
-<li>收集應用領域的資訊</li>
-<li>建構分析模型（必要時）</li>
-<li>推導需求與限制</li>
-<li>可行性研究</li>
-<li>審查需求規格</li>
-</ol><p>之後：指定驗收測試、制定迭代開發計畫。</p></section>
-<section><h3>需求確認</h3><ul>
-<li>四準則：<b>完整、一致、明確、正確</b></li>
-<li>三種審查：專家、客戶／使用者、技術（peer review、walkthrough、inspection）</li>
-<li>高風險部分先做原型或模擬</li>
-</ul></section>
-<section><h3>瀑布 vs. 敏捷：圖上要標的差異</h3><ul>
-<li><b>流程形狀</b>：單向階段，只有簽核與缺陷時退回 vs. 兩層迴圈（Sprint、每日）</li>
-<li><b>客戶泳道</b>：只在頭尾 vs. PO 每個 Sprint 參與</li>
-<li><b>測試位置</b>：實作後集中測 vs. Sprint 內與開發同時（TDD）</li>
-<li><b>交付點</b>：最後一次 vs. 每個 Sprint 都有可運作增量</li>
-</ul></section>
-<section><h3>敏捷宣言四價值</h3><ul>
-<li>個人與互動 &gt; 流程與工具</li>
-<li>可用的軟體 &gt; 詳盡的文件</li>
-<li>與客戶合作 &gt; 合約協商</li>
-<li>回應變化 &gt; 遵循計畫</li>
-</ul></section>
-<section><h3>Agile Unified Methodology</h3><ul>
-<li><b>規劃階段（一次）</b>：需求萃取 → 推導 use case → use case 與子系統分配到迭代 → 架構設計</li>
-<li><b>迭代階段（每輪）</b>：接受需求變更 → domain modeling → actor-system interaction modeling → behavior modeling 與責任分配 → 設計類別圖 → TDD、整合與部署</li>
-</ul></section>
+<section class="view" id="v-mock">
+<section class="chap" id="m-test"><h2>測試 10 題</h2>
+<article class="card mq" id="m1"><header class="ch"><h3>1. 測試能不能證明沒有錯誤？V&amp;V 差在哪？</h3></header>
+<div class="ans"><p>不能，測試只能發現錯誤存在。Verification 檢查是否照規格正確地做；Validation 確認做的是使用者真正要的產品。</p><p>一次成功只代表這組資料通過。假如規格漏寫座位已售時不得扣款，程式即使照規格做，仍會讓使用者受損。</p></div></article>
+<article class="card mq" id="m2"><header class="ch"><h3>2. 七種測試是哪些？怎麼分類、怎麼決定覆蓋？</h3></header>
+<div class="ans"><p>單元、整合、確認／驗收、復原、安全、壓力、效能；後四種屬系統測試。逐一寫出目的、方法與覆蓋對象（見<a href="#u-test">七種測試</a>）。</p><p>測單一函式時可以數分支，驗收時則要看主要和例外情境有沒有試過。覆蓋目標還要依需求重要性、風險、資源與測試計畫決定。</p></div></article>
+<article class="card mq" id="m3"><header class="ch"><h3>3. 畫 V-model，測試計畫什麼時候寫？</h3></header>
+<div class="ans"><p>System Engineering → System Test Plan；Requirements → Acceptance Test Plan；Design → Integration Test Plan；Implementation → Unit／TDD。右側由下往上執行（見<a href="#u-vmodel">V-model</a>）。</p><p>需求分析時已知道要驗收哪些行為，設計時才看得出哪些介面要一起測。所以計畫能提早寫，執行時再從最小的單元往上組合。</p></div></article>
+<article class="card mq" id="m4"><header class="ch"><h3>4. 測試計畫要有哪些內容？</h3></header>
+<div class="ans"><p>目標、類型、方法、案例、覆蓋準則、文件、資源、工作量與時程。</p><p>目標決定要查什麼，類型、方法和案例交代怎麼查，覆蓋準則說明做到哪裡算夠。文件、資源、工作量與時程則讓團隊知道如何安排。</p></div></article>
+<article class="card mq" id="m5"><header class="ch"><h3>5. 輸入限 18–65 歲的整數，設計黑箱測試。</h3></header>
+<div class="ans"><p>等價類：&lt;18、18–65、&gt;65，代表值 17、30、66。邊界值：17、18、19、64、65、66。</p><p>30 歲能代表合法區間，卻抓不到誤拒 18 歲的錯誤。把兩端和各自相鄰的整數都試過，才能檢查上下限有沒有算進去。</p></div></article>
+<article class="card mq" id="m6"><header class="ch"><h3>6. 二元條件 A、B、C 的決策表怎麼驗證？</h3></header>
+<div class="ans"><p>總組合數 2³ = 8。不影響的條件寫「—」，每個「—」算兩種；所有規則的組合數加總要等於 8，且規則之間不能重疊、矛盾。</p><p>固定 A 和 B 後，如果 C 不影響動作，同一欄就涵蓋 C 為真和為假兩種情況。即使總數剛好是 8，也要逐組核對，因為重複一組可能剛好掩蓋漏掉的一組。</p></div></article>
+<article class="card mq" id="m7"><header class="ch"><h3>7. Flow Graph 有 12 條邊、10 個節點，V(G) 是多少？</h3></header>
+<div class="ans"><p>12 − 10 + 2 = <b>4</b>。要找 4 條線性獨立的基本路徑，再設計案例。</p><p>公式 V(G) = E − N + 2 中，E 是邊數，N 是節點數。算出的 4 是獨立路徑數，不能據此斷定所有條件組合都測完了。</p></div></article>
+<article class="card mq" id="m8"><header class="ch"><h3>8. Top-down 和 Bottom-up？Driver 和 Stub？</h3></header>
+<div class="ans"><p>Top-down 先整合上層，用 Stub 代替下層；Bottom-up 先整合下層，用 Driver 模擬上層呼叫。</p><p>想像排練時有人缺席，缺了先開口的人就用 Driver 發問，缺了接話的人就用 Stub 回答。</p></div></article>
+<article class="card mq" id="m9"><header class="ch"><h3>9. 怎麼從 Use Case 產生測試？</h3></header>
+<div class="ans"><p>排優先序 → 主／次情境 → 案例矩陣 → 測試資料 → 腳本。預期結果取自需求。</p><p>如果只寫成功訂票，就會漏掉座位已售的情境。矩陣能顯示這時根本不該進入付款步驟，因此要檢查是否拒絕且未扣款。</p></div></article>
+<article class="card mq" id="m10"><header class="ch"><h3>10. 什麼時候停止測試？為什麼 100% 覆蓋還不夠？</h3></header>
+<div class="ans"><p>達到預設的覆蓋準則，或用零失效法算出的時數。覆蓋只代表程式有被執行，不保證斷言正確、需求完整或沒有錯誤。</p><p>折扣例題的三條基本路徑已走過所有分支，卻還沒試過非會員買 5 張。若這個組合會算錯，分支覆蓋率仍可能是 100%。</p></div></article>
+</section>
 
-<h2>邏輯設計</h2>
-<section><h3>架構設計流程（Ch6）</h3><p>決定設計目標 → 判斷系統類型 → 套用架構風格或自行設計 → 定義子系統功能、介面與互動 → 審查</p></section>
-<section><h3>角色</h3><ul>
-<li>專案經理：安排活動與審查、管理 open issues</li>
-<li>架構師：子系統分解、風格選擇</li>
-<li>子系統聯絡人（liaison）：協調子系統介面</li>
-<li>開發人員、文件編輯（SDD）、審查者、客戶（只在目標取捨時）</li>
-</ul></section>
-<section><h3>WBS 主幹</h3><ol>
-<li>分析模型簽核</li>
-<li>設計目標：推導、取捨</li>
-<li>子系統：架構風格、分解（高內聚低耦合）、介面</li>
-<li>設計議題：硬體／軟體對應、持久化資料、存取控制、全域控制流程、邊界條件</li>
-<li>設計審查</li>
-<li>管理系統設計（SDD、open issue、基準化）</li>
-</ol></section>
-<section><h3>設計審查五準則</h3><p><b>正確</b>（可對應回分析模型）、<b>完整</b>、<b>一致</b>、<b>可實現</b>、<b>可讀</b></p></section>
+<section class="chap" id="m-cross"><h2>跨章節 4 題</h2>
+<article class="card mq" id="m11"><header class="ch"><h3>需求＋專案管理：某校要做活動訂票系統。畫需求三階段泳道圖、拆 WBS，並用假設工期排 PERT。</h3></header>
+<div class="ans"><p>訪談主辦方／參加者 → 整理規則與例外 → 可行性 → SRS 審查。訪談和文件蒐集可並行，需求草案要等兩者都完成，審查要等草案完成。圖上寫明假設工期，並標 TE／TL 與要徑（見<a href="#u-pert">PERT</a>）。</p><p>泳道圖交代誰把資料交給誰，WBS 列出要完成的工作，PERT 才標示哪些工作要等待。草案需要兩份資料，所以較晚完成的那一項決定最早開工時間。</p></div></article>
+<article class="card mq" id="m12"><header class="ch"><h3>邏輯設計：連鎖店每店有多台自助點餐機，Wi-Fi 不穩，總部要求回報。切分子系統並處理斷線。</h3></header>
+<div class="ans"><p>切成總部／門市服務／終端。終端保留必要的本地資料與離線操作，交易持久化；恢復連線後同步，用唯一 ID＋ACK＋去重。付款能不能離線要看支付條件，不能自己假設全部可離線（對照<a href="#u-usb">USB 個案</a>）。</p><p>門市可能已收到交易，回覆卻在途中斷線。終端保留紀錄並沿用原 ID 補送，門市才能認出重複的交易。</p></div></article>
+<article class="card mq" id="m13"><header class="ch"><h3>細部設計：活動票券有一般票、學生票、團體票等折扣，之後還會新增；各付款商的 API 都不一樣。</h3></header>
+<div class="ans"><p>折扣用 <b>Strategy</b>：PricingStrategy 介面＋各折扣實作，OrderService 委派計價。付款用 <b>Adapter</b>：PaymentPort 介面＋各付款商的 Adapter。好處：新增折扣不用改其他折扣；核心不直接依賴支付 SDK。</p><p>折扣改變的是同一筆訂單怎麼算錢，所以把算法抽出來。付款商的差異在於怎麼呼叫服務，因此用轉接器把同一個付款請求轉成各家的格式。</p></div></article>
+<article class="card mq" id="m14"><header class="ch"><h3>設計＋測試：訂位失敗時不能扣款，同一座位也不能被重複預訂。</h3></header>
+<div class="ans"><p>先由需求定驗收條件；設計交易／唯一性約束與失敗回復；用決策表列出「座位可用 × 付款成敗」，再加測並發情境；依風險規劃整合測試與系統測試。</p><p>兩個人分開訂票都成功，仍不能證明同時搶同一個座位時只會有一人成功。並發測試還要核對失敗的一方沒有被扣款。</p></div></article>
+</section>
 
-<h2>細部設計</h2>
-<section><h3>金鑰產生器 → Bridge</h3><ul>
-<li>抽象 KeyGenerator ↔ 實作介面 KeyGeneratorImpl</li>
-<li>StubKeyGenerator（整合測試，可預測）／RandomKeyGenerator（發行版，SecureRandom）</li>
-<li>Factory 依設定決定接哪個實作，預設 RELEASE</li>
-<li>Strategy 可作替代答案，但它著重執行時切換演算法</li>
-</ul></section>
-<section><h3>Persistence Framework 的模式</h3>
-<table>
-<tr><td><b>Bridge</b></td><td>DBMgr 與 DBAccessImpl 分離，可換 DB、測試接 stub</td></tr>
-<tr><td><b>Command</b></td><td>每個操作一個 SQLCmd，存取類別委派給命令</td></tr>
-<tr><td><b>Template Method</b></td><td>connectDB → makeQuery → executeQuery → disconnectDB → processResult</td></tr>
-<tr><td><b>Factory Method</b></td><td>processResult 由子類別建立 User、Book 等物件</td></tr>
-<tr><td><b>Proxy</b></td><td>遠端資料庫的本地代表</td></tr>
-<tr><td><b>Prototype</b></td><td>複製原型以減少命令類別</td></tr>
-</table></section>
-<section><h3>產品銷售系統</h3><ul>
-<li><b>Composite</b>：Catalog 可含子 Catalog 與 Product</li>
-<li><b>Iterator</b>：走訪目錄樹</li>
-<li><b>Strategy</b>：定價（一般、會員、數量折扣）</li>
-<li><b>Observer</b>：價格、庫存變動通知</li>
-<li><b>GRASP</b>：Controller、Expert、Creator、Low Coupling／High Cohesion</li>
-</ul></section>
-<section><h3>GRASP 一句話</h3><ul>
-<li><b>Expert</b>：責任交給擁有所需資訊的類別</li>
-<li><b>Creator</b>：A 包含或聚合 B，由 A 建立 B</li>
-<li><b>Controller</b>：接收 UI 的系統事件，集中處理 use case 流程</li>
-</ul></section>
+<section class="chap" id="m-check"><h2>最後 30 分鐘：不看筆記答得出來嗎</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="c1"> 七種測試、六種方法、V-model、Test Plan 八項</label></li>
+<li><label><input type="checkbox" data-k="c2"> 黑箱決策表與白箱 V(G)</label></li>
+<li><label><input type="checkbox" data-k="c3"> 需求三階段與泳道圖</label></li>
+<li><label><input type="checkbox" data-k="c4"> 工作包、WBS、PERT、TE／TL、要徑</label></li>
+<li><label><input type="checkbox" data-k="c5"> USB 四區、T3、離線與同步</label></li>
+<li><label><input type="checkbox" data-k="c6"> Pattern 選擇、類別圖、Persistence Framework</label></li>
+</ul>
+</section>
 
-<h2>測試</h2>
-<section><h3>V-model</h3>
-<table>
-<tr><th>左側撰寫</th><th>測試計畫</th><th>右側執行</th></tr>
-<tr><td>System Engineering</td><td>system test plan</td><td>System Testing</td></tr>
-<tr><td>Requirements Analysis</td><td>acceptance test plan</td><td>Acceptance Testing</td></tr>
-<tr><td>Design</td><td>integration test plan</td><td>Integration Testing</td></tr>
-<tr><td>Implementation</td><td>（TDD）</td><td>Unit Testing</td></tr>
-</table></section>
-<section><h3>七種測試</h3><ol>
-<li>單元 Unit：開發人員、driver＋stub、TDD</li>
-<li>整合 Integration：top-down（stub）、bottom-up（driver）、關鍵優先、功能導向</li>
-<li>確認／驗收 Validation：alpha（開發者觀察）、beta（客戶自行在真實環境）</li>
-<li>復原 Recovery</li>
-<li>安全 Security</li>
-<li>壓力 Stress</li>
-<li>效能 Performance</li>
-</ol><p>4–7 屬系統測試；迴歸測試貫穿各階段。</p></section>
-<section><h3>覆蓋率準則</h3><ul>
-<li><b>黑箱</b>：需求、功能、use case、效能因素</li>
-<li><b>白箱</b>：statement、branch、basis path、data define-use</li>
-<li>達到預訂覆蓋率即可停止測試</li>
-</ul></section>
-<section><h3>六種方法一句話</h3><ul>
-<li><b>Basis path</b>（白）：V(G) = E − N + 2 = 判斷數 + 1，路徑數 = V(G)</li>
-<li><b>Boundary value</b>（黑）：邊界與其上下值，min／max</li>
-<li><b>Equivalence partitioning</b>（黑）：範圍 → 1 有效 2 無效；每類取一值</li>
-<li><b>Cause-effect</b>（黑）：決策表，case count 總和 = 2ⁿ 才完整</li>
-<li><b>Use case based</b>（黑）：追溯矩陣排序 → 情境 → 測試案例矩陣 → 資料 → 腳本</li>
-<li><b>Web</b>：URL 序列＋輸入值；page → link → def-use → all-uses → all-paths</li>
-</ul></section>
-<section><h3>測試計畫（短版 8 項）</h3><ol>
-<li>Test objectives</li>
-<li>Types of test</li>
-<li>Test methods and techniques</li>
-<li>Test cases</li>
-<li>Test coverage criteria</li>
-<li>Documents needed</li>
-<li>Required resources</li>
-<li>Effort estimation and schedule</li>
-</ol></section>
-<section><h3>測試文件</h3><ul>
-<li><b>Test Plan</b>：範圍、方法、資源、時程</li>
-<li><b>Test Case Specification</b>：輸入、driver、stub、預期輸出</li>
-<li><b>Test Incident Report</b>：實際與預期的差異</li>
-<li><b>Test Summary Report</b>：失效、覆蓋率、剩餘風險 → 是否發布</li>
-</ul></section>
-<section><h3>Zero-failure method</h3><p>Hz = Ht × ln(Nc / (0.5 + Nc)) / ln((0.5 + Nc) / (Nt + Nc))</p><p>課本例：Nc = 1、Nt = 15、Ht = 450 → 約 77，扣掉已無失效的 50 小時，還需 <b>27</b> 小時。</p></section>
-
-<h2>USB 個案</h2>
-<section><h3>四個分區</h3><ul>
-<li><b>總部</b>：鎖碼產生與配發、製造商註冊、對帳</li>
-<li><b>製造端</b>：下載與燒錄鎖碼、每週回報</li>
-<li><b>門市伺服器</b>（300 台）：解鎖服務、紀錄彙整與定期回報</li>
-<li><b>櫃檯 PC</b>（9,000 台）：極簡解鎖用戶端</li>
-</ul></section>
-<section><h3>架構概念</h3><ul>
-<li>能買就不寫：只自製鎖碼、解鎖、回報、對帳</li>
-<li>單價 × 數量：櫃檯端要最便宜、免授權費</li>
-<li>「零售商不維護 PC」是主要 architectural driver：櫃檯無狀態、自動派送、敏感資料不放櫃檯</li>
-</ul></section>
-<section><h3>失效情境</h3><ul>
-<li>(a) Wi-Fi 斷線：序號＋ACK、自動續傳</li>
-<li>(b) 伺服器當機：開機後補傳，總部告警</li>
-<li>(c) 櫃檯 PC 被偷：撤銷憑證、換機</li>
-<li>(d) 鎖碼檔被複製：每碼只能用一次，對帳時告警</li>
-<li>(e) 來源不明的碼：拒絕入帳、稽核、人工追查</li>
-</ul></section>
-<section><h3>WBS 安排原則</h3><ul>
-<li>第一層依生命週期，第二層依四個分區</li>
-<li>葉節點是可指派追蹤的 work package</li>
-<li>風險優先、測試計畫提前（V 型）</li>
-<li>分批上線：1 店 → 1 國 → 全球</li>
-<li>每階段審查關卡（M1–M4）</li>
-</ul></section>
-
-</div></section>
+</section>
 </main>
 </div>
 <script>
 const LS={get:(k,d)=>{try{const v=localStorage.getItem("se-final:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem("se-final:"+k,JSON.stringify(v))}catch(e){}}};
 document.querySelectorAll(".card").forEach(c=>{
-  const b=c.querySelector(".mk"),a=document.querySelector(`.side a[data-c="${c.id}"]`);
+  const b=c.querySelector(".mk"),a=document.querySelector(`.side a[data-c="${c.id}"]`);if(!b)return;
   const set=v=>{b.classList.toggle("on",v);c.classList.toggle("mastered",v);if(a)a.classList.toggle("done",v)};
   set(!!LS.get("m:"+c.id,false));
   b.onclick=()=>{const v=!b.classList.contains("on");LS.set("m:"+c.id,v);set(v)};
@@ -593,14 +1197,17 @@ function setRecite(on){document.body.classList.toggle("recite",on);rb.classList.
 rb.onclick=()=>setRecite(!document.body.classList.contains("recite"));
 setRecite(LS.get("recite",false));
 document.addEventListener("click",e=>{const a=e.target.closest(".ans");if(a&&document.body.classList.contains("recite")&&!a.classList.contains("shown")){a.classList.add("shown");e.preventDefault()}});
-const views=["qa","cram"];
+const views=["learn","qa","mock"],alias={cram:"learn",hint:"plan"};
 function route(){
-  const h=location.hash.slice(1)||"qa",v=views.includes(h)?h:(document.getElementById(h)&&document.getElementById(h).closest("#v-cram")?"cram":"qa");
+  let h=location.hash.slice(1)||"learn";if(alias[h]){h=alias[h]}
+  const el=views.includes(h)?null:document.getElementById(h),box=el&&el.closest(".view"),v=views.includes(h)?h:(box?box.id.slice(2):"learn");
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
-  document.querySelector(".wrap").classList.toggle("full",v!=="qa");
-  if(views.includes(h))window.scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}
+  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on",n.dataset.v===v));
+  document.querySelector(".wrap").classList.toggle("full",v==="mock");
+  if(el)el.scrollIntoView();else window.scrollTo(0,0);
 }
+document.querySelectorAll(".check input").forEach(i=>{i.checked=!!LS.get("c:"+i.dataset.k,false);i.onchange=()=>LS.set("c:"+i.dataset.k,i.checked)});
 window.addEventListener("hashchange",route);route();
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 </script>
