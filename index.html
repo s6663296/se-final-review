@@ -4,20 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>軟體工程 期末考複習</title>
+<script>
+{let d=null;try{d=JSON.parse(localStorage.getItem("se-final:dark"))}catch(e){}
+document.documentElement.dataset.theme=(d===null?matchMedia("(prefers-color-scheme: dark)").matches:d)?"dark":"light"}
+</script>
 <style>
-:root{--bg:#fbfaf7;--ink:#1c1c1c;--ink2:#4d4d4d;--ink3:#6e6e6e;--line:#e6e3dc;--soft:#f3f1ec;--acc:#9c3b1b;--acc-bg:#f7ebe5;--mid:#2c5d8f;--ok:#22764a;--mono:ui-monospace,Consolas,monospace}
+:root{color-scheme:light;--on:#fff;--bg:#fbfaf7;--ink:#1c1c1c;--ink2:#4d4d4d;--ink3:#6e6e6e;--line:#e6e3dc;--soft:#f3f1ec;--acc:#9c3b1b;--acc-bg:#f7ebe5;--mid:#2c5d8f;--ok:#22764a;--mono:ui-monospace,Consolas,monospace}
+@media screen{
+:root[data-theme=dark]{color-scheme:dark;--on:#1d1a16;--bg:#1d1a16;--ink:#d9d0c1;--ink2:#b8ae9e;--ink3:#998f80;--line:#3b352d;--soft:#28241e;--acc:#df9a74;--acc-bg:#38271d;--mid:#9db9c4;--ok:#86b48d}
+:root[data-theme=dark] figure img{filter:invert(.86) hue-rotate(180deg) saturate(var(--sat,1)) sepia(.2);border-color:#e6e3dc}
+figure img.drawn{--sat:3.5}
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
-.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:0 20px;height:52px}
 .brand{font-weight:800;letter-spacing:.02em}
 .tabs{display:flex;gap:2px;flex:1}
 .tabs a{padding:14px 12px;text-decoration:none;color:var(--ink3);font-weight:600;border-bottom:2px solid transparent}
 .tabs a.on{color:var(--ink);border-color:var(--ink)}
 .tog{border:1px solid var(--line);background:none;border-radius:6px;padding:3px 10px;font-size:14px;color:var(--ink2)}
-.tog.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.togs{display:flex;gap:6px}
+.tog.on{background:var(--ink);color:var(--on);border-color:var(--ink)}
 .wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding:28px 20px 100px}
 .wrap.full{grid-template-columns:minmax(0,1fr);max-width:900px}.wrap.full .side{display:none}
 .view{display:none}.view.on{display:block}
@@ -35,10 +45,10 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .ch h3{margin:0;font-size:20px;flex:1 1 300px}
 .kw{display:inline-block;font-size:12px;font-weight:700;line-height:20px;padding:0 6px;border-radius:4px;background:var(--acc-bg);color:var(--acc);margin-left:8px;vertical-align:3px}
 .yrs{display:flex;flex-wrap:wrap;gap:4px}
-.yrs i,.ask .y{font-style:normal;font-size:12px;font-weight:700;line-height:20px;padding:0 6px;border-radius:4px;background:var(--ink);color:#fff;font-variant-numeric:tabular-nums}
+.yrs i,.ask .y{font-style:normal;font-size:12px;font-weight:700;line-height:20px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--on);font-variant-numeric:tabular-nums}
 .yrs i.m,.ask .y.mid{background:none;color:var(--mid);box-shadow:inset 0 0 0 1px var(--mid)}
 .mk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:none;padding:0;font-size:12px;line-height:1;color:transparent}
-.mk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.mk.on{background:var(--ok);border-color:var(--ok);color:var(--on)}
 .ask{list-style:none;margin:0 0 14px;padding:0}
 .ask li{display:flex;gap:10px;padding:3px 0;color:var(--ink2);font-size:15px;line-height:1.6}
 .ask .y{flex:0 0 auto;height:20px;margin-top:1px}
@@ -64,13 +74,13 @@ figure{margin:12px 0}
 figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 pre{background:var(--soft);border-radius:6px;padding:10px 14px;overflow-x:auto;font-size:13.5px;line-height:1.55}
 code{font-family:var(--mono);font-size:.92em}
-.yrs a{font-size:12px;font-weight:700;line-height:20px;padding:0 6px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none;font-variant-numeric:tabular-nums}
+.yrs a{font-size:12px;font-weight:700;line-height:20px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--on);text-decoration:none;font-variant-numeric:tabular-nums}
 .yrs a.m{background:none;color:var(--mid);box-shadow:inset 0 0 0 1px var(--mid)}
 .yrs a.u{background:none;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .unit h4{margin:20px 0 4px;font-size:16px}
 .unit td:first-child{font-weight:600}
 .unit table.dt td:not(:first-child),.unit table.dt th:not(:first-child){text-align:center}
-.unit a:not(.mk),.ans a,.plan a{color:var(--mid)}
+.unit a:not(.yrs a),.ans a,.plan a{color:var(--mid)}
 .flow{background:var(--soft);border-radius:6px;padding:8px 12px;font-weight:600;font-size:15px}
 .unit .lead{font-size:17px;line-height:1.85;color:var(--ink);margin:0 0 16px}
 ol.steps{padding-left:1.65em;margin:12px 0 16px}
@@ -113,7 +123,8 @@ details.full td:first-child{font-weight:600}
 <header class="top"><div class="top-in">
 <div class="brand">軟工期末</div>
 <nav class="tabs"><a href="#learn" data-v="learn">講義</a><a href="#qa" data-v="qa">考古題</a><a href="#mock" data-v="mock">模擬題</a></nav>
-<button class="tog" id="reciteBtn">背誦</button>
+<div class="togs"><button class="tog" id="themeBtn">護眼</button>
+<button class="tog" id="reciteBtn">背誦</button></div>
 </div></header>
 <div class="wrap">
 <aside class="side">
@@ -832,7 +843,7 @@ details.full td:first-child{font-weight:600}
 <tr><td>確認</td><td>分析師寫，客戶與團隊審查，客戶簽核</td><td>寫 SRS、客戶試用原型、技術審查</td><td>簽核的 SRS、驗收測試計畫、迭代計畫</td><td class="why">SRS 是雙方的合約基礎，兩邊都同意才開工</td></tr>
 </table></div>
 <p><b>必畫</b>：三條泳道（客戶／使用者、系統分析師、專案團隊）；「資訊足夠？」否就回去再訪談；客戶審查與技術審查並行；「完整、一致、明確、正確？」否就回分析重做，是才簽核 SRS；最後定驗收測試與迭代計畫。</p>
-<figure><a href="img/req_dev.png" target="_blank"><img src="img/req_dev.png" alt="需求開發週期的泳道活動圖" loading="lazy" decoding="async" width="586" height="1289"></a></figure>
+<figure><a href="img/req_dev.png" target="_blank"><img class="drawn" src="img/req_dev.png" alt="需求開發週期的泳道活動圖" loading="lazy" decoding="async" width="586" height="1289"></a></figure>
 <div class="tw"><table>
 <tr><th>審查準則</th><th>意思</th></tr>
 <tr><td>完整</td><td>所有情境都寫到，連例外也要</td></tr>
@@ -844,7 +855,7 @@ details.full td:first-child{font-weight:600}
 </div><details class="full"><summary>完整答案</summary><div>
 <p>以下以三條主要泳道作答：<b>客戶／使用者（利害關係人）</b>、<b>系統分析師</b>、<b>專案團隊（PM、架構師、開發與測試代表）</b>。範例系統假設為課堂個案「連鎖餐廳自助式餐桌點餐系統」。</p>
 <h4>一、泳道活動圖</h4>
-<figure><a href="img/req_dev.png" target="_blank"><img src="img/req_dev.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="586" height="1289"></a></figure>
+<figure><a href="img/req_dev.png" target="_blank"><img class="drawn" src="img/req_dev.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="586" height="1289"></a></figure>
 <h4>二、各階段的任務、角色與產出</h4>
 <div class="tw"><table><tr><th><b>階段</b></th><th><b>主要任務</b></th><th><b>負責角色</b></th><th><b>產出</b></th></tr><tr><td>需求萃取<br>Elicitation</td><td>客戶簡報、文獻探討、利害關係人調查、使用者訪談、撰寫 user stories</td><td>分析師主導；客戶與使用者提供資訊</td><td>初步需求、user stories</td></tr><tr><td>需求分析<br>Analysis</td><td>建構分析模型、推導 use case、需求排序、撰寫 expanded use case、可行性研究</td><td>分析師主導；架構師與 PM 參與可行性</td><td>分析模型、use case diagram、expanded use cases、排序後的需求</td></tr><tr><td>需求確認<br>Confirmation</td><td>撰寫 SRS、專家／客戶／技術審查、原型驗證、簽核、定義驗收測試、變更管理</td><td>客戶簽核；分析師撰寫；團隊審查</td><td>經簽核的 SRS、驗收測試計畫、迭代計畫</td></tr></table></div>
 <h4>三、需求確認的四個準則</h4>
@@ -868,7 +879,7 @@ details.full td:first-child{font-weight:600}
 <tr><td>接著</td><td>簽核的 SRS</td><td>驗收測試計畫、use case 分配到各迭代</td><td class="why">需求定了，就能決定怎麼驗收、先做哪些</td></tr>
 </table></div>
 <p><b>必畫</b>：四條泳道（客戶／管理階層、使用者、系統分析師、技術團隊／PM）。PM 啟動、排訪談 → 客戶簡報 → 分析師蒐集文獻、準備問題 → 使用者受訪、填問卷 → 分析師寫 user stories、建模型，「足夠理解領域？」否就再訪談 → 客戶說明優先序 → 分析師推導需求、編號排序 → 技術團隊做可行性研究，「可行？」否就和客戶協商調整需求 → 分析師寫 SRS → 客戶、使用者、技術審查 →「完整、一致、明確、正確？」否就回去說明優先序、重新推導，是才由客戶簽核 → 分析師定驗收測試 → 技術團隊定迭代計畫。</p>
-<figure><a href="img/req_analysis.png" target="_blank"><img src="img/req_analysis.png" alt="需求分析流程的泳道活動圖" loading="lazy" decoding="async" width="766" height="1444"></a></figure>
+<figure><a href="img/req_analysis.png" target="_blank"><img class="drawn" src="img/req_analysis.png" alt="需求分析流程的泳道活動圖" loading="lazy" decoding="async" width="766" height="1444"></a></figure>
 <div class="tw"><table>
 <tr><th>審查方式</th><th>怎麼做</th></tr>
 <tr><td>專家審查</td><td>領域專家看規格</td></tr>
@@ -880,7 +891,7 @@ details.full td:first-child{font-weight:600}
 </div><details class="full"><summary>完整答案</summary><div>
 <p>依課本 Ch4「Software Requirements Elicitation」，需求萃取有五個步驟：① 收集應用領域的資訊 → ② 若需要，建構分析模型 → ③ 推導需求與限制 → ④ 可行性研究 → ⑤ 審查需求規格。完整的活動還包含「指定驗收測試」與「制定迭代開發計畫」。</p>
 <h4>一、泳道活動圖</h4>
-<figure><a href="img/req_analysis.png" target="_blank"><img src="img/req_analysis.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="766" height="1444"></a></figure>
+<figure><a href="img/req_analysis.png" target="_blank"><img class="drawn" src="img/req_analysis.png" alt="一、泳道活動圖" loading="lazy" decoding="async" width="766" height="1444"></a></figure>
 <h4>二、各活動的輸入與產出</h4>
 <div class="tw"><table><tr><th><b>活動</b></th><th><b>輸入</b></th><th><b>產出</b></th></tr><tr><td>收集資訊</td><td>客戶簡報、文獻、訪談、問卷</td><td>業務現況、問題清單、user stories</td></tr><tr><td>建構分析模型</td><td>收集到的資訊</td><td>直覺式模型、業務流程圖、domain model、use case 圖（協助理解，非必要）</td></tr><tr><td>推導需求與限制</td><td>商業目標、現況問題、需求願望清單、產業標準與政府法規</td><td>編號並排序的功能／非功能需求與限制</td></tr><tr><td>可行性研究</td><td>需求清單、技術、時程與成本限制</td><td>可行性結論，必要時調整需求</td></tr><tr><td>審查需求規格</td><td>SRS 草稿、審查問卷與檢查表</td><td>修正後並經簽核的 SRS</td></tr><tr><td>指定驗收測試與迭代計畫</td><td>簽核的 SRS</td><td>驗收測試計畫、use case–iteration 分配矩陣</td></tr></table></div>
 <h4>三、需求審查的三種方式</h4>
@@ -906,9 +917,9 @@ details.full td:first-child{font-weight:600}
 <tr><td>敏捷</td><td>Product Owner、Scrum Master、開發團隊、利害關係人</td><td>Product Backlog 排序 → Sprint Planning → 估點、拆 tasks → 每日站會 → TDD、持續整合 → Sprint Review → 使用者回饋 → 驗收、更新 Backlog → Retrospective</td><td>兩層迴圈：內層「Sprint 結束？」否就回每日站會，外層「Backlog 還有項目？」是就進下一個 Sprint</td></tr>
 </table></div>
 <h4>瀑布</h4>
-<figure><a href="img/waterfall.png" target="_blank"><img src="img/waterfall.png" alt="瀑布模型的泳道活動圖" loading="lazy" decoding="async" width="937" height="1295"></a></figure>
+<figure><a href="img/waterfall.png" target="_blank"><img class="drawn" src="img/waterfall.png" alt="瀑布模型的泳道活動圖" loading="lazy" decoding="async" width="937" height="1295"></a></figure>
 <h4>敏捷</h4>
-<figure><a href="img/agile.png" target="_blank"><img src="img/agile.png" alt="敏捷模型的泳道活動圖" loading="lazy" decoding="async" width="855" height="1185"></a></figure>
+<figure><a href="img/agile.png" target="_blank"><img class="drawn" src="img/agile.png" alt="敏捷模型的泳道活動圖" loading="lazy" decoding="async" width="855" height="1185"></a></figure>
 <div class="tw"><table>
 <tr><th>差異</th><th>瀑布</th><th>敏捷</th><th>為什麼</th></tr>
 <tr><td>流程形狀</td><td>單向階段</td><td>兩層迴圈（Sprint、每日）</td><td class="why">需求會變，就要能一再回頭</td></tr>
@@ -921,9 +932,9 @@ details.full td:first-child{font-weight:600}
 <div class="exam"><p><b>形、客、測、交</b>：流程形狀、客戶參與、測試位置、交付點。考試時在兩張圖上把這四處圈起來標示。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <h4>一、瀑布模型（Waterfall）泳道活動圖</h4>
-<figure><a href="img/waterfall.png" target="_blank"><img src="img/waterfall.png" alt="一、瀑布模型（Waterfall）泳道活動圖" loading="lazy" decoding="async" width="937" height="1295"></a></figure>
+<figure><a href="img/waterfall.png" target="_blank"><img class="drawn" src="img/waterfall.png" alt="一、瀑布模型（Waterfall）泳道活動圖" loading="lazy" decoding="async" width="937" height="1295"></a></figure>
 <h4>二、敏捷模型（Agile／Scrum）泳道活動圖</h4>
-<figure><a href="img/agile.png" target="_blank"><img src="img/agile.png" alt="二、敏捷模型（Agile／Scrum）泳道活動圖" loading="lazy" decoding="async" width="855" height="1185"></a></figure>
+<figure><a href="img/agile.png" target="_blank"><img class="drawn" src="img/agile.png" alt="二、敏捷模型（Agile／Scrum）泳道活動圖" loading="lazy" decoding="async" width="855" height="1185"></a></figure>
 <p>課本（Kung）的 Agile Unified Methodology 也是同樣的結構：<b>規劃階段</b>（需求萃取 → 由需求推導 use case → 把 use case 與子系統分配到各迭代 → 架構設計）只做一次；<b>迭代階段</b>每一輪都做「接受需求變更 → domain modeling → actor-system interaction modeling → behavior modeling 與責任分配 → 推導設計類別圖 → TDD、整合與部署」，並以客戶回饋進入下一輪。</p>
 <h4>三、兩張圖的差異（標示處）</h4>
 <ol>
@@ -950,8 +961,8 @@ details.full td:first-child{font-weight:600}
 <tr><td>客戶</td><td>只在設計目標衝突時做決策</td></tr>
 </table></div>
 <p><b>必畫</b>：五條泳道（專案經理、架構師、子系統聯絡人／開發、審查者、文件編輯）。PM 確認分析模型已簽核 → 架構師排設計目標、判斷系統類型、選架構風格 → 子系統分解（高內聚、低耦合）→ 聯絡人定義子系統服務與介面 → 架構師做硬軟體對應 → 聯絡人評估新技術、做原型 → 架構師處理持久化、存取控制、全域控制流程、邊界條件 → 審查者依五準則審查 → PM 記錄 open issues，「審查通過？」否就回子系統分解，是 → 文件編輯定稿 SDD、納入組態管理 → PM 設計基準化。</p>
-<figure><a href="img/logical_design.png" target="_blank"><img src="img/logical_design.png" alt="邏輯設計週期的泳道活動圖" loading="lazy" decoding="async" width="675" height="1236"></a></figure>
-<figure><a href="img/wbs_design.png" target="_blank"><img src="img/wbs_design.png" alt="邏輯設計的 WBS" loading="lazy" decoding="async" width="623" height="533"></a></figure>
+<figure><a href="img/logical_design.png" target="_blank"><img class="drawn" src="img/logical_design.png" alt="邏輯設計週期的泳道活動圖" loading="lazy" decoding="async" width="675" height="1236"></a></figure>
+<figure><a href="img/wbs_design.png" target="_blank"><img class="drawn" src="img/wbs_design.png" alt="邏輯設計的 WBS" loading="lazy" decoding="async" width="623" height="533"></a></figure>
 <div class="tw"><table>
 <tr><th>WBS</th><th>前提</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
 <tr><td>1 分析模型簽核</td><td>需求萃取與分析完成</td><td>客戶確認 use case、物件模型、非功能需求</td><td>完整、一致、明確、正確；客戶簽核</td><td class="why">設計的輸入要先穩定</td></tr>
@@ -967,9 +978,9 @@ details.full td:first-child{font-weight:600}
 <h4>一、角色</h4>
 <div class="tw"><table><tr><th><b>角色</b></th><th><b>責任</b></th></tr><tr><td>專案經理</td><td>安排設計活動與審查、管理未解決議題（open issues）、控管時程</td></tr><tr><td>架構師（Architect）</td><td>主導子系統分解、架構風格選擇，確保整體一致</td></tr><tr><td>子系統聯絡人（Architecture liaison）</td><td>代表各子系統團隊，協調子系統之間的介面</td></tr><tr><td>開發人員</td><td>參與設計、對新技術做原型評估</td></tr><tr><td>文件編輯（Document editor）</td><td>整合並維護系統設計文件（SDD）</td></tr><tr><td>審查者（Reviewer）</td><td>未參與設計的開發人員或其他專案的同儕，獨立審查設計</td></tr><tr><td>客戶</td><td>只在設計目標的取捨（例如成本與效能衝突）需要決策時參與</td></tr></table></div>
 <h4>二、活動圖（泳道）</h4>
-<figure><a href="img/logical_design.png" target="_blank"><img src="img/logical_design.png" alt="二、活動圖（泳道）" loading="lazy" decoding="async" width="675" height="1236"></a></figure>
+<figure><a href="img/logical_design.png" target="_blank"><img class="drawn" src="img/logical_design.png" alt="二、活動圖（泳道）" loading="lazy" decoding="async" width="675" height="1236"></a></figure>
 <h4>三、WBS</h4>
-<figure><a href="img/wbs_design.png" target="_blank"><img src="img/wbs_design.png" alt="三、WBS" loading="lazy" decoding="async" width="623" height="533"></a></figure>
+<figure><a href="img/wbs_design.png" target="_blank"><img class="drawn" src="img/wbs_design.png" alt="三、WBS" loading="lazy" decoding="async" width="623" height="533"></a></figure>
 <h4>四、每個任務的前提條件、主要工作與品質驗證</h4>
 <div class="tw"><table><tr><th><b>任務</b></th><th><b>前提條件</b></th><th><b>主要工作</b></th><th><b>如何驗證品質</b></th></tr><tr><td>1 分析模型簽核</td><td>需求萃取與分析完成</td><td>客戶確認 use case、物件模型與非功能需求</td><td>分析模型完整、一致、明確、正確；客戶簽核</td></tr><tr><td>2.1 推導設計目標</td><td>非功能需求已定義</td><td>把效能、可靠度、成本等需求轉成可檢驗的設計目標</td><td>每個設計目標都能追溯到某一條非功能需求</td></tr><tr><td>2.2 目標取捨</td><td>設計目標清單</td><td>處理互相衝突的目標（例如效能 vs. 成本、記憶體 vs. 速度）並排序</td><td>衝突目標都已排優先序，且不違反任何非功能需求</td></tr><tr><td>3.1 架構風格</td><td>設計目標、系統類型</td><td>選擇適合的架構風格；沒有現成風格時自行設計</td><td>風格符合系統類型特性；有記錄選擇理由</td></tr><tr><td>3.2 子系統分解</td><td>架構風格確定</td><td>依高內聚、低耦合切出子系統，每個 use case 分配到子系統</td><td>每個子系統都能追溯到 use case 或非功能需求；每個 use case 都對應到一組子系統</td></tr><tr><td>3.3 子系統介面</td><td>子系統清單</td><td>定義各子系統提供的服務、介面與互動行為</td><td>每個子系統都有定義；名稱易懂；子系統之間傳遞的資料方式一致</td></tr><tr><td>4.1 硬體／軟體對應</td><td>子系統清單</td><td>決定節點與部署、採用的現成元件</td><td>新技術已評估其適用性與穩健性；效能與可靠度需求在此分解下仍成立</td></tr><tr><td>4.2 持久化資料</td><td>物件模型</td><td>決定哪些物件要保存、儲存方式與資料庫</td><td>每個持久化物件都知道在哪個 use case 建立與刪除</td></tr><tr><td>4.3 存取控制</td><td>參與者與物件清單</td><td>建立 access matrix、認證與加密機制</td><td>每個參與者都有存取政策，且與安全需求一致</td></tr><tr><td>4.4 全域控制流程</td><td>子系統與部署</td><td>選擇控制機制，處理並行與同步</td><td>競爭、死結等並行問題已處理</td></tr><tr><td>4.5 邊界條件</td><td>子系統與持久化物件</td><td>為每個元件加入啟動、關機、組態 use case；為每種元件失效（如網路中斷）寫例外 use case</td><td>所有邊界條件都已處理；以 use case walkthrough 確認沒有遺漏</td></tr><tr><td>5 設計審查</td><td>4.1–4.5 完成</td><td>由獨立審查者或同儕依檢查表審查</td><td>五項準則：正確（可對應回分析模型）、完整、一致（無矛盾）、可實現、可讀</td></tr><tr><td>6 管理系統設計</td><td>審查通過</td><td>整合 SDD、追蹤 open issue、基準化並納入組態管理</td><td>所有 open issue 有負責人與期限；文件版本受控</td></tr></table></div>
 </div></details></article>
@@ -987,7 +998,7 @@ details.full td:first-child{font-weight:600}
 <tr><td>KeyGeneratorFactory</td><td>輔助</td><td>依設定建立實作，預設 RELEASE</td><td class="why">換實作只改設定，不改程式</td></tr>
 </table></div>
 <p><b>類別圖必畫</b>：EncryptionSystem 使用 KeyGenerator；KeyGenerator 聚合 KeyGeneratorImpl（這條線就是橋）；StubKeyGenerator、RandomKeyGenerator 用虛線空心三角實作 KeyGeneratorImpl；KeyGeneratorFactory 建立 KeyGeneratorImpl；兩個實作旁註明「整合測試」「發行版」。</p>
-<figure><a href="img/keygen.png" target="_blank"><img src="img/keygen.png" alt="金鑰產生器的 Bridge 類別圖" loading="lazy" decoding="async" width="736" height="622"></a></figure>
+<figure><a href="img/keygen.png" target="_blank"><img class="drawn" src="img/keygen.png" alt="金鑰產生器的 Bridge 類別圖" loading="lazy" decoding="async" width="736" height="622"></a></figure>
 <div class="tw"><table>
 <tr><th>情況</th><th>接上</th><th>結果</th></tr>
 <tr><td>整合測試</td><td>Stub</td><td>金鑰可預測，自動比對輸出</td></tr>
@@ -1009,7 +1020,7 @@ details.full td:first-child{font-weight:600}
 <h4>二、與其他候選模式的比較</h4>
 <div class="tw"><table><tr><th><b>模式</b></th><th><b>能否達成</b></th><th><b>說明</b></th></tr><tr><td>Bridge（建議）</td><td>最適合</td><td>分離介面與實作，兩者獨立演進；實作在設定時決定、使用端完全不知情。</td></tr><tr><td>Strategy</td><td>可以</td><td>結構相似（Context 持有介面參考、可替換）。但 Strategy 著重「執行時依情境切換演算法」（例如 Ch16 的版面配置演算法），本題的替換是版本層級。答 Strategy 並說明清楚也合理。</td></tr><tr><td>Factory Method／Abstract Factory</td><td>搭配使用</td><td>負責「建立哪一個實作」，本身不解決介面與實作分離的問題，適合作為 Bridge 的輔助角色。</td></tr></table></div>
 <h4>三、類別圖</h4>
-<figure><a href="img/keygen.png" target="_blank"><img src="img/keygen.png" alt="三、類別圖" loading="lazy" decoding="async" width="736" height="622"></a></figure>
+<figure><a href="img/keygen.png" target="_blank"><img class="drawn" src="img/keygen.png" alt="三、類別圖" loading="lazy" decoding="async" width="736" height="622"></a></figure>
 <div class="tw"><table><tr><th><b>類別</b></th><th><b>Bridge 角色</b></th><th><b>主要成員</b></th><th><b>關係</b></th></tr><tr><td>EncryptionSystem</td><td>Client</td><td>encrypt(data): byte[]</td><td>使用 KeyGenerator，不知道底層實作</td></tr><tr><td>KeyGenerator</td><td>Abstraction</td><td>- impl: KeyGeneratorImpl<br>+ generateKey(): Key</td><td>聚合 KeyGeneratorImpl（即「橋」）</td></tr><tr><td>KeyGeneratorImpl</td><td>Implementor（介面）</td><td>+ generate(len): byte[]</td><td>被基準化的介面，stub 與真實實作共用</td></tr><tr><td>StubKeyGenerator</td><td>ConcreteImplementor</td><td>+ generate()：回傳固定、可預測的位元組</td><td>實作 KeyGeneratorImpl；只在整合測試使用</td></tr><tr><td>RandomKeyGenerator</td><td>ConcreteImplementor</td><td>+ generate()：使用 SecureRandom</td><td>實作 KeyGeneratorImpl；發行版使用</td></tr><tr><td>KeyGeneratorFactory</td><td>輔助（Factory）</td><td>+ create(mode): KeyGeneratorImpl</td><td>依設定建立實作，預設為 RELEASE</td></tr></table></div>
 <h4>四、涵蓋題目中的所有情況</h4>
 <div class="tw"><table><tr><th><b>情況</b></th><th><b>接上的實作</b></th><th><b>結果</b></th></tr><tr><td>整合測試</td><td>StubKeyGenerator</td><td>金鑰可預測，加密輸出可以和預期值比對，output comparator 能自動判定對錯。</td></tr><tr><td>發行版本</td><td>RandomKeyGenerator</td><td>金鑰由 SecureRandom 產生，外部人士無法預測。</td></tr><tr><td>單獨測試加密模組</td><td>StubKeyGenerator＋test driver</td><td>把金鑰子系統隔離，失敗時可確定是加密模組本身的問題。</td></tr><tr><td>日後更換金鑰來源（例如硬體 HSM）</td><td>新增 HsmKeyGenerator</td><td>只要實作同一介面，EncryptionSystem 與 KeyGenerator 都不必修改。</td></tr></table></div>
@@ -1067,7 +1078,7 @@ class EncryptionSystem {                                // Client
 <tr><td>Proxy</td><td>資料庫在遠端</td><td>SQLAccessProxy 和 SQLAccess 介面相同，內部處理 socket</td><td>Client 不用管網路</td></tr>
 <tr><td>Prototype</td><td>命令或物件種類太多</td><td>複製現有的原型物件</td><td>減少類別數量</td></tr>
 </table></div>
-<figure><a href="img/persistence.png" target="_blank"><img src="img/persistence.png" alt="Persistence Framework 類別圖" loading="lazy" decoding="async" width="1005" height="825"></a></figure>
+<figure><a href="img/persistence.png" target="_blank"><img class="drawn" src="img/persistence.png" alt="Persistence Framework 類別圖" loading="lazy" decoding="async" width="1005" height="825"></a></figure>
 <p>和測試的關係：因為有 Bridge，測商業邏輯時可以接一個回傳固定資料的 stub 資料庫，上線再改設定換回真的。這和金鑰產生器那題是同一個概念。</p>
 <div class="exam"><p>六個模式依問題出現的順序：<b>換庫 Bridge、太大 Command、重複 Template、建物件 Factory、遠端 Proxy、太多 Prototype</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
@@ -1080,7 +1091,7 @@ class EncryptionSystem {                                // Client
 <h4>二、可套用的模式與好處</h4>
 <div class="tw"><table><tr><th><b>模式</b></th><th><b>解決的設計問題</b></th><th><b>在框架中的作法</b></th><th><b>好處</b></th></tr><tr><td>Bridge</td><td>DBMS 可能更換（SQL → Oracle → LDAP），或同時使用多個資料庫</td><td>DBMgr（抽象）持有 DBAccessImpl 介面（實作）；OracleAccess、SQLAccess、LDAPAccess 各自實作；由 Config 決定接哪一個</td><td>介面與實作分離、可各自獨立變化；Client 不知道用的是哪個實作；可動態更換資料庫；測試時可接上 stub 實作</td></tr><tr><td>Command</td><td>DBMgr 功能一多，每個資料庫存取類別會有上千行程式</td><td>定義 SQLCmd 介面 execute(): Object；每個操作一個具體命令（GetUser、GetBook、SaveLoan、SaveBook），存取類別把工作委派給命令</td><td>每個命令封裝一個請求、介面一致；Client 與命令解耦；容易新增命令；命令可排隊延後執行；支援 undo／redo；可再以 Composite 組合命令</td></tr><tr><td>Template Method</td><td>各命令的步驟大同小異（連線、組查詢、執行、斷線、處理結果）</td><td>SQLCmd.execute() 是樣板方法，固定呼叫 connectDB → makeQuery → executeQuery → disconnectDB → processResult；子類別只實作 makeQuery、processResult 兩個 hook</td><td>共用程式抽到父類別，易於維護；降低實作子類別的工作量；父類別可提供 hook 的預設實作</td></tr><tr><td>Factory Method</td><td>命令執行結果要建構不同的商業物件</td><td>Template method 應用在「建立物件」上：processResult() 由子類別決定建立 User、Book 等物件</td><td>物件建立延後到子類別決定，框架程式不必知道具體類別</td></tr><tr><td>Proxy（Remote）</td><td>資料庫位於遠端機器</td><td>SQLAccessProxy 實作與 SQLAccess 相同的介面，內部處理 openSocket、送出查詢、接收結果、建構物件、closeSocket（可用 TCP/IP、Java RMI、CORBA）</td><td>遠端物件在本地有代表，Client 不必處理網路通訊；也可延伸為 virtual proxy（延遲載入）、protection proxy（權限控管）、smart reference（追蹤修改過的屬性以減少 DB 操作）</td></tr><tr><td>Prototype</td><td>命令類別或要建構的物件種類很多</td><td>以複製既有原型物件的方式產生新物件</td><td>可減少命令類別數量，也可取代 Abstract Factory</td></tr></table></div>
 <h4>三、類別圖</h4>
-<figure><a href="img/persistence.png" target="_blank"><img src="img/persistence.png" alt="三、類別圖" loading="lazy" decoding="async" width="1005" height="825"></a></figure>
+<figure><a href="img/persistence.png" target="_blank"><img class="drawn" src="img/persistence.png" alt="三、類別圖" loading="lazy" decoding="async" width="1005" height="825"></a></figure>
 <h4>四、與測試的關係（回憶關鍵字）</h4>
 <ul>
 <li>因為 Bridge 把介面與實作分開，測試商業邏輯時可以接上一個回傳固定資料的 <b>stub 資料庫實作</b>，不必連線真正的資料庫；上線時再透過設定換成正式實作，Controller 與商業物件都不用改。</li>
@@ -1101,21 +1112,21 @@ class EncryptionSystem {                                // Client
 <tr><td>Creator</td><td>Product 建 Unit、Order 建 OrderLine</td><td class="why">A 包含 B，就由 A 建立 B</td></tr>
 </table></div>
 <p><b>類別圖必畫</b>：抽象的 CatalogComponent，底下是 Catalog（聚合 0..* 個 CatalogComponent）和 Product（葉節點，組合 1..* 個 Unit）；Unit 使用 PricingStrategy、通知 StockObserver；Order 組合 1..* 個 OrderLine，OrderLine 參照 Unit；SalesController 使用 Catalog 和 Order。</p>
-<figure><a href="img/catalog.png" target="_blank"><img src="img/catalog.png" alt="產品銷售系統類別圖" loading="lazy" decoding="async" width="871" height="1075"></a></figure>
+<figure><a href="img/catalog.png" target="_blank"><img class="drawn" src="img/catalog.png" alt="產品銷售系統類別圖" loading="lazy" decoding="async" width="871" height="1075"></a></figure>
 <div class="exam"><p><b>樹 Composite、走 Iterator、價 Strategy、通知 Observer</b>；再補 GRASP 的 Controller、Expert、Creator，並用低耦合、高內聚檢查。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <p>題目回憶不完整，以下先說明假設：<b>Catalog</b> 是商品目錄，可以再分子目錄；<b>Product</b> 是產品（例如某款洗髮精）；<b>Unit</b> 是實際販售的單位（例如單瓶、一盒六瓶），各自有價格與庫存。</p>
 <h4>一、會用到的設計模式與理由</h4>
 <div class="tw"><table><tr><th><b>模式</b></th><th><b>出處</b></th><th><b>用在哪裡</b></th><th><b>理由</b></th></tr><tr><td>Composite</td><td>Ch16</td><td>Catalog 可包含子 Catalog 與 Product</td><td>目錄是遞迴的「部分－整體」結構。Client 以同一個 CatalogComponent 介面處理目錄與產品，不必區分，新增目錄層級也不需改程式。</td></tr><tr><td>Iterator</td><td>Ch16</td><td>走訪整棵目錄樹（列出全部商品、搜尋）</td><td>不暴露目錄的內部結構，也可提供不同的走訪方式（深度優先、只列上架商品）。</td></tr><tr><td>Strategy</td><td>Ch16</td><td>價格計算：一般價、會員價、數量折扣、促銷</td><td>定價規則常變且要能互換，封裝成可抽換的策略，不必修改 Unit。</td></tr><tr><td>Observer</td><td>Ch16</td><td>Unit 的價格或庫存變動時，通知購物車與「貨到通知我」的訂閱者</td><td>讓被觀察者與觀察者低耦合，新增通知對象不影響 Unit。</td></tr><tr><td>Controller</td><td>Ch10（GRASP）</td><td>SalesController 接收 UI 的系統事件（加入購物車、結帳）</td><td>讓 UI 不直接處理商業邏輯，集中處理一個 use case 的流程。</td></tr><tr><td>Expert</td><td>Ch10（GRASP）</td><td>Unit 計算自己的價格；OrderLine 計算小計；Order 計算總額</td><td>把責任交給擁有所需資訊的類別。</td></tr><tr><td>Creator</td><td>Ch10（GRASP）</td><td>Product 建立 Unit；Order 建立 OrderLine</td><td>A 包含或聚合 B 時，由 A 負責建立 B。</td></tr><tr><td>Low Coupling／High Cohesion</td><td>Ch10（GRASP）</td><td>整體責任分配的檢驗原則</td><td>每個類別只做一件事，彼此依賴越少越好。</td></tr></table></div>
 <h4>二、類別圖</h4>
-<figure><a href="img/catalog.png" target="_blank"><img src="img/catalog.png" alt="二、類別圖" loading="lazy" decoding="async" width="871" height="1075"></a></figure>
+<figure><a href="img/catalog.png" target="_blank"><img class="drawn" src="img/catalog.png" alt="二、類別圖" loading="lazy" decoding="async" width="871" height="1075"></a></figure>
 <div class="tw"><table><tr><th><b>類別</b></th><th><b>屬性</b></th><th><b>操作</b></th><th><b>關係</b></th></tr><tr><td>CatalogComponent（抽象）</td><td>name</td><td>getName()、add()、remove()、createIterator()</td><td>Composite 的 Component</td></tr><tr><td>Catalog</td><td>children: List&lt;CatalogComponent&gt;</td><td>add()、remove()、getChildren()</td><td>繼承 CatalogComponent；聚合 0..* 個 CatalogComponent</td></tr><tr><td>Product</td><td>productId、description</td><td>addUnit()、getUnits()</td><td>繼承 CatalogComponent（leaf）；組合 1..* 個 Unit</td></tr><tr><td>Unit</td><td>sku、unitName、basePrice、stock</td><td>getPrice(qty)、attach(o)、setStock()</td><td>使用 PricingStrategy；通知 StockObserver</td></tr><tr><td>PricingStrategy（介面）</td><td>—</td><td>calcPrice(unit, qty)</td><td>實作：RegularPricing、MemberPricing、VolumeDiscount</td></tr><tr><td>StockObserver（介面）</td><td>—</td><td>update(unit)</td><td>實作：Cart、RestockSubscriber</td></tr><tr><td>Order</td><td>orderId、date、customer</td><td>addLine()、total()</td><td>組合 1..* 個 OrderLine</td></tr><tr><td>OrderLine</td><td>qty</td><td>subtotal()</td><td>參照一個 Unit</td></tr><tr><td>SalesController</td><td>—</td><td>addToCart()、checkout()</td><td>使用 Catalog、Order</td></tr></table></div>
 </div></details></article>
 </section>
 <section class="chap" id="a-test"><h2>測試</h2>
 <article class="card" id="tests7"><header class="ch"><h3>七種測試、生命週期與白箱／黑箱<span class="kw">V-model</span><span class="kw">黑箱白箱</span></h3><div class="yrs"><i>112</i><i>111</i><a class="u" href="#u-test">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>同上。回憶：7 testing, white-box, black-box，考古的！</span></li><li><span class="y">111</span><span>列出 7 種測試：(A) 依軟體生命週期加以組織；(B) 說明白箱及／或黑箱策略如何應用在這些測試，以及如何依策略決定每種測試的覆蓋率。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please list 7 types of testing, and</p><p>(A) Organize them according to software lifecycle.</p><p>(B) Explain how the white box or/and black box testing strategies can be applied appropriately to these methods and how to determine the test coverage for each of the testing methods based on the testing strategies.</p></div></details><div class="ans">
 <p class="rule">(A) 時機看 V-model：測哪一層就在那一層執行，計畫在左側對應階段先寫好。(B) 越靠近程式碼越偏白箱（覆蓋 statement、branch、basis path、def-use），越靠近使用者越偏黑箱（覆蓋需求、use case、效能因素）。達到計畫訂的覆蓋率就算完成。</p>
-<figure><a href="img/vmodel.png" target="_blank"><img src="img/vmodel.png" alt="V-model：七種測試在生命週期的位置" loading="lazy" decoding="async" width="860" height="490"></a></figure>
+<figure><a href="img/vmodel.png" target="_blank"><img class="drawn" src="img/vmodel.png" alt="V-model：七種測試在生命週期的位置" loading="lazy" decoding="async" width="860" height="490"></a></figure>
 <div class="tw"><table>
 <tr><th>測試</th><th>時機／誰</th><th>測什麼</th><th>策略與完成條件</th><th>為什麼</th></tr>
 <tr><td>單元</td><td>實作／開發者</td><td>一個類別或方法；driver 呼叫它，stub 代替它要呼叫的元件</td><td>白箱為主；全部通過，branch 達標、路徑數＝V(G)</td><td class="why">寫的人看得到程式碼</td></tr>
@@ -1149,7 +1160,7 @@ class EncryptionSystem {                                // Client
 <article class="card" id="testplan"><header class="ch"><h3>測試計畫的內容與撰寫時機<span class="kw">測試計畫</span></h3><div class="yrs"><i class="m">預測</i><a class="u" href="#u-vmodel">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y mid">預測</span><span>測試計畫是什麼？應包含哪些內容？各種測試計畫在生命週期的哪個階段撰寫？</span></li></ul><div class="ans">
 <p class="rule">測試計畫就是「先想好怎麼考」：需求一確定，就能寫好怎麼驗收。所以計畫在 V-model 左側寫，右側才執行。內容按「測什麼 → 怎麼測 → 要什麼資源」的順序排。</p>
 <p>定義：規定要執行哪些活動，來證明軟體符合需求。</p>
-<figure><a href="img/vmodel.png" target="_blank"><img src="img/vmodel.png" alt="V-model：各種測試計畫的撰寫時機" loading="lazy" decoding="async" width="860" height="490"></a></figure>
+<figure><a href="img/vmodel.png" target="_blank"><img class="drawn" src="img/vmodel.png" alt="V-model：各種測試計畫的撰寫時機" loading="lazy" decoding="async" width="860" height="490"></a></figure>
 <div class="tw"><table>
 <tr><th>何時寫</th><th>寫哪份計畫</th><th>依據</th><th>為什麼這時寫</th></tr>
 <tr><td>System Engineering</td><td>system test plan</td><td>系統需求與限制</td><td class="why">系統需求在這時定下</td></tr>
@@ -1255,8 +1266,8 @@ class EncryptionSystem {                                // Client
 <tr><td>測試工程師</td><td>設計案例與資料、建環境；整合、系統測試；寫 incident report；迴歸測試</td></tr>
 </table></div>
 <p><b>必畫</b>：開發與測試設計並行（fork）；「發現缺陷？」是 → incident report → 修正 → 迴歸測試；系統測試通過後客戶做 alpha／beta 驗收 →「覆蓋率達標？」否就回整合測試增補；是 → summary report → 客戶簽核 → 決定發布 → 維護期迴歸測試。</p>
-<figure><a href="img/test_cycle.png" target="_blank"><img src="img/test_cycle.png" alt="測試週期的泳道活動圖" loading="lazy" decoding="async" width="850" height="1517"></a></figure>
-<figure><a href="img/wbs_test.png" target="_blank"><img src="img/wbs_test.png" alt="測試週期的 WBS" loading="lazy" decoding="async" width="639" height="743"></a></figure>
+<figure><a href="img/test_cycle.png" target="_blank"><img class="drawn" src="img/test_cycle.png" alt="測試週期的泳道活動圖" loading="lazy" decoding="async" width="850" height="1517"></a></figure>
+<figure><a href="img/wbs_test.png" target="_blank"><img class="drawn" src="img/wbs_test.png" alt="測試週期的 WBS" loading="lazy" decoding="async" width="639" height="743"></a></figure>
 <div class="tw"><table>
 <tr><th>WBS</th><th>前提</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
 <tr><td>1 前置</td><td>需求、設計審查完成</td><td>SRS、設計文件、程式碼納入組態管理</td><td>已簽核、有版本號</td><td class="why">測試對象要固定，結果才有意義</td></tr>
@@ -1273,9 +1284,9 @@ class EncryptionSystem {                                // Client
 <div class="tw"><table><tr><th><b>角色</b></th><th><b>在測試週期中的責任</b></th></tr><tr><td>客戶／使用者</td><td>提供需求、參與驗收測試（alpha／beta）、簽核</td></tr><tr><td>專案經理／測試經理</td><td>撰寫測試計畫、估算工作量與時程、分派人力（skill matrix）、追蹤進度與風險、決定是否發布</td></tr><tr><td>系統分析師</td><td>提供 SRS 與 use case，協助撰寫驗收測試計畫</td></tr><tr><td>系統設計師</td><td>提供架構與設計文件，協助撰寫整合測試計畫</td></tr><tr><td>開發人員</td><td>TDD 撰寫單元測試、修正缺陷、提供 test driver／stub</td></tr><tr><td>測試工程師</td><td>設計測試案例、準備測試資料與環境、執行整合／系統測試、回報缺陷</td></tr><tr><td>組態管理員</td><td>管理測試基準版本（baseline）、變更控制</td></tr></table></div>
 <h4>二、活動圖（泳道）</h4>
 <p>依課本「Software Testing in the Life Cycle」：開發階段先寫好各層測試計畫，再依序執行單元、整合、系統與驗收測試。</p>
-<figure><a href="img/test_cycle.png" target="_blank"><img src="img/test_cycle.png" alt="二、活動圖（泳道）" loading="lazy" decoding="async" width="850" height="1517"></a></figure>
+<figure><a href="img/test_cycle.png" target="_blank"><img class="drawn" src="img/test_cycle.png" alt="二、活動圖（泳道）" loading="lazy" decoding="async" width="850" height="1517"></a></figure>
 <h4>三、WBS</h4>
-<figure><a href="img/wbs_test.png" target="_blank"><img src="img/wbs_test.png" alt="三、WBS" loading="lazy" decoding="async" width="639" height="743"></a></figure>
+<figure><a href="img/wbs_test.png" target="_blank"><img class="drawn" src="img/wbs_test.png" alt="三、WBS" loading="lazy" decoding="async" width="639" height="743"></a></figure>
 <h4>四、每個任務的前提條件、主要工作與品質驗證</h4>
 <div class="tw"><table><tr><th><b>任務</b></th><th><b>前提條件</b></th><th><b>主要工作</b></th><th><b>如何驗證品質</b></th></tr><tr><td>1 前置活動</td><td>需求、設計審查完成</td><td>SRS、設計文件與程式碼納入組態管理成為基準版本</td><td>文件已簽核且有版本號；變更須走變更控制</td></tr><tr><td>2.1 測試目標與範圍</td><td>SRS 基準化</td><td>決定要測什麼、不測什麼、使用哪些測試類型</td><td>每條需求都對應到至少一種測試類型（需求追溯）</td></tr><tr><td>2.2 驗收測試計畫</td><td>SRS、use case 完成</td><td>依 use case 與需求訂定驗收情境與驗收準則</td><td>客戶審查同意；高優先 use case 全部涵蓋</td></tr><tr><td>2.3 系統測試計畫</td><td>系統需求與非功能需求明確</td><td>訂定復原、安全、壓力、效能測試的目標數字與方法</td><td>每項非功能需求都有可量測的測試</td></tr><tr><td>2.4 整合測試計畫</td><td>架構設計完成，元件介面已定義</td><td>依元件相依與互動決定整合策略與順序</td><td>每個介面都排入整合順序；設計師審查</td></tr><tr><td>2.5 覆蓋率與完成準則</td><td>測試類型已決定</td><td>訂定黑箱（需求、use case）與白箱（statement、branch、basis path）覆蓋率，及 zero-failure 時數</td><td>準則可量測、與品質目標一致</td></tr><tr><td>2.6 工作量與排程</td><td>2.1–2.5 完成</td><td>估算工作量、畫 PERT／Gantt、找出關鍵路徑、用 skill matrix 分派人力</td><td>關鍵路徑上的任務有人負責、有緩衝；管理階層核准</td></tr><tr><td>3.1–3.3 測試案例設計</td><td>測試計畫核准；需求與設計文件可用</td><td>依各種方法產生測試案例，寫成 test case specification（輸入、driver、stub、預期輸出）</td><td>同儕審查；用 requirements coverage analyzer 檢查需求覆蓋</td></tr><tr><td>3.4 測試資料與腳本</td><td>測試案例完成</td><td>準備測試資料、撰寫自動化腳本、driver 與 stub</td><td>stub 與真實元件介面相同、回傳值合理；腳本可重複執行</td></tr><tr><td>4 測試環境建置</td><td>測試計畫列出資源需求</td><td>建置與正式環境相近的測試環境，安裝工具</td><td>以冒煙測試確認環境可用、與正式環境設定一致</td></tr><tr><td>5.1 單元測試</td><td>類別實作完成（或採 TDD 先寫測試）</td><td>開發人員執行單元測試並修正</td><td>structure coverage analyzer 顯示達到 branch／basis path 覆蓋目標；全部通過</td></tr><tr><td>5.2 整合測試</td><td>單元測試通過；整合測試計畫完成</td><td>依整合順序逐步組合元件並測試介面</td><td>所有介面測過；缺陷都有 test incident report</td></tr><tr><td>5.3 系統測試</td><td>整合測試通過；測試環境就緒</td><td>執行復原、安全、壓力、效能測試</td><td>各項非功能需求的量測結果達標</td></tr><tr><td>5.4 驗收測試</td><td>系統測試通過</td><td>客戶進行 alpha、beta 測試</td><td>驗收準則全部滿足；客戶簽核</td></tr><tr><td>6.1 缺陷管理與迴歸</td><td>發現缺陷</td><td>記錄、排優先序、修正、迴歸測試</td><td>缺陷關閉前須重測通過；既有測試全部重跑通過</td></tr><tr><td>6.2 測試結案</td><td>所有測試活動完成</td><td>撰寫 test summary report，列出所有失效、覆蓋率與剩餘風險，決定是否發布</td><td>覆蓋率與 zero-failure 準則達成；報告經 PM 與客戶審查</td></tr></table></div>
 <h4>五、測試文件（課本 11.5.2）</h4>
@@ -1367,7 +1378,7 @@ class EncryptionSystem {                                // Client
 <tr><td>3 實作</td><td>總部、製造端、門市伺服器、櫃檯 PC、安全元件；TDD 與每日整合</td><td>M3 程式完成</td></tr>
 <tr><td>4 測試</td><td>整合（櫃檯-門市-總部）；系統（效能、壓力、安全）；復原（五種失效情境）；驗收分批上線；迴歸與總結報告</td><td>M4 全球上線</td></tr>
 </table></div>
-<figure><a href="img/wbs_usb.png" target="_blank"><img src="img/wbs_usb.png" alt="USB 個案的 WBS" loading="lazy" decoding="async" width="671" height="883"></a></figure>
+<figure><a href="img/wbs_usb.png" target="_blank"><img class="drawn" src="img/wbs_usb.png" alt="USB 個案的 WBS" loading="lazy" decoding="async" width="671" height="883"></a></figure>
 <div class="tw"><table>
 <tr><th>安排原則</th><th>怎麼做</th><th>為什麼</th></tr>
 <tr><td>葉節點是工作包</td><td>每個都寫前提、工期、資源、產出、驗收標準</td><td class="why">能指派、能追蹤，又不會管太細</td></tr>
@@ -1389,7 +1400,7 @@ class EncryptionSystem {                                // Client
 <li>系統可切成四個分區：<b>總部</b>（鎖碼管理、對帳）、<b>製造端</b>、<b>門市伺服器</b>、<b>櫃檯 PC</b>。WBS 第二層以下依這四個分區展開。</li>
 </ul>
 <h4>(A) WBS</h4>
-<figure><a href="img/wbs_usb.png" target="_blank"><img src="img/wbs_usb.png" alt="(A) WBS" loading="lazy" decoding="async" width="671" height="883"></a></figure>
+<figure><a href="img/wbs_usb.png" target="_blank"><img class="drawn" src="img/wbs_usb.png" alt="(A) WBS" loading="lazy" decoding="async" width="671" height="883"></a></figure>
 <h4>(B) 安排原則</h4>
 <ol>
 <li><b>第一層依題目指定的生命週期階段、葉節點是可交付成果</b>：每個葉節點都是可以指派、追蹤的 task，有前提條件、工期、資源、產出物與驗收標準（Ch23 的 work package），大小足以規劃追蹤，又不致於微管理。</li>
@@ -1460,6 +1471,11 @@ document.querySelectorAll(".card").forEach(c=>{
   set(!!LS.get("m:"+c.id,false));
   b.onclick=()=>{const v=!b.classList.contains("on");LS.set("m:"+c.id,v);set(v)};
 });
+const root=document.documentElement,tb=document.getElementById("themeBtn"),sys=matchMedia("(prefers-color-scheme: dark)");
+function setTheme(dark){root.dataset.theme=dark?"dark":"light";tb.classList.toggle("on",dark);tb.setAttribute("aria-pressed",dark)}
+const syncTheme=()=>setTheme(LS.get("dark",sys.matches));
+tb.onclick=()=>{LS.set("dark",root.dataset.theme!=="dark");syncTheme()};
+sys.addEventListener("change",syncTheme);window.addEventListener("storage",syncTheme);syncTheme();
 const rb=document.getElementById("reciteBtn");
 function setRecite(on){document.body.classList.toggle("recite",on);rb.classList.toggle("on",on);LS.set("recite",on);document.querySelectorAll(".ans.shown").forEach(a=>a.classList.remove("shown"))}
 rb.onclick=()=>setRecite(!document.body.classList.contains("recite"));
