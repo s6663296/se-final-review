@@ -949,7 +949,7 @@ details.full td:first-child{font-weight:600}
 </section>
 <section class="chap" id="a-logic"><h2>邏輯設計</h2>
 <article class="card" id="logical"><header class="ch"><h3>邏輯設計週期的活動圖與 WBS</h3><div class="yrs"><i>100</i><a class="u" href="#u-arch">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">100</span><span>以詳細活動圖涵蓋邏輯設計週期（第 6、7 章）的流程、角色與活動；再用 WBS 描述各活動的任務，並說明每個任務的前提條件、主要工作與品質驗證方式。 <span class="p">35%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>Please provide a detailed activity diagram to cover the flow, roles and activities for the whole cycle of logical design (i.e., coverage of chapter 6 and 7).</p><p>Then, use the work break down structure to describe what tasks should be included in each test-related activity (i.e., your flow may have activities not directly related to testing, and you express them here to show the pre-condition, if needed.).</p><p>Finally, for each of such task, describe its pre-condition, the main works, and now to verify its quality.</p><p>The answer in this question should allow you to strictly follow and be a good project manager for the testing.</p></div></details><div class="ans">
-<p class="rule">邏輯設計就是把需求變成子系統：定目標 → 切子系統 → 處理跨子系統的共通議題 → 審查 → 管理。前提條件大多是上一個任務的產出，但持久化與存取控制要回頭用分析模型。前三項的品質驗證問「能不能追溯回需求」，後三項問「有沒有漏處理、有沒有受控」。</p>
+<p class="rule">邏輯設計就是把需求變成子系統：簽核需求 → 定目標 → 切子系統 → 定義介面與服務 → 審查 → 管理。前提條件大多是上一個任務的產出，但持久化與存取控制要回頭用分析模型。前三項的品質驗證問「能不能追溯回需求」，後三項問「有沒有漏處理、有沒有受控」。</p>
 <div class="tw"><table>
 <tr><th>角色</th><th>負責</th></tr>
 <tr><td>架構師</td><td>主導子系統切分與架構風格</td></tr>
@@ -960,19 +960,19 @@ details.full td:first-child{font-weight:600}
 <tr><td>審查者</td><td>沒參與設計的人，獨立審查</td></tr>
 <tr><td>客戶</td><td>只在設計目標衝突時做決策</td></tr>
 </table></div>
-<p><b>必畫</b>：三條泳道、六格、一個迴圈。<b>專案經理管頭尾</b>（1 簽、6 管），因為開工和結案都要有人負責；<b>架構師做中間</b>（2 目、3 切、4 共），因為這三步都是設計決策；<b>審查者獨立審</b>（5 審），因為設計者看不見自己的盲點。「審查通過？」否就回 3 重切，因為介面和共通議題都跟著切法走；是就往 6。子系統聯絡人、開發人員、文件編輯不另開泳道，在圖旁註明他們分別協助 3、4、6。</p>
+<p><b>必畫</b>：三條泳道、六格、一個迴圈。<b>專案經理管頭尾</b>（1 簽、6 管），因為開工和結案都要有人負責；<b>架構師做中間</b>（2 目、3 切、4 定），因為這三步都是設計決策；<b>審查者獨立審</b>（5 審），因為設計者看不見自己的盲點。「審查通過？」否就回 3 重切，因為介面與服務都跟著切法走；是就往 6。其他角色不另開泳道，在圖旁註明：子系統聯絡人、開發人員協助 4，文件編輯協助 6。</p>
 <figure><a href="img/logical_design_core.png" target="_blank"><img class="drawn" src="img/logical_design_core.png" alt="邏輯設計週期的泳道活動圖" loading="lazy" decoding="async" width="510" height="865"></a></figure>
-<figure><a href="img/wbs_design.png" target="_blank"><img class="drawn" src="img/wbs_design.png" alt="邏輯設計的 WBS" loading="lazy" decoding="async" width="623" height="533"></a></figure>
+<figure><a href="img/wbs_design_core.png" target="_blank"><img class="drawn" src="img/wbs_design_core.png" alt="邏輯設計的 WBS" loading="lazy" decoding="async" width="613" height="498"></a></figure>
 <div class="tw"><table>
 <tr><th>WBS</th><th>前提</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
 <tr><td>1 分析模型簽核</td><td>需求萃取與分析完成</td><td>客戶確認 use case、物件模型、非功能需求</td><td>完整、一致、明確、正確；客戶簽核</td><td class="why">設計的輸入要先穩定</td></tr>
 <tr><td>2 設計目標</td><td>非功能需求已定義</td><td>把非功能需求轉成可檢驗的目標；衝突的目標排優先序</td><td>每個目標都追溯到需求；衝突都排好序</td><td class="why">效能和成本常常互相衝突，要先決定誰優先</td></tr>
-<tr><td>3 架構與分解</td><td>設計目標排好序、系統類型已判斷</td><td>選架構風格；依高內聚、低耦合切子系統；定介面</td><td>每個 use case 都對應到子系統；介面一致</td><td class="why">切得好，各團隊才能分開做</td></tr>
-<tr><td>4 共通議題</td><td>子系統清單；持久化看物件模型、存取控制看參與者清單</td><td>硬軟體對應、持久化資料、存取控制、全域控制流程、邊界條件</td><td>新技術評估過；物件知道何時建立、刪除；每個角色有存取政策；死結處理過；啟動、關機、失效都有 use case</td><td class="why">這些議題橫跨所有子系統，各做各的就會不一致</td></tr>
+<tr><td>3 架構與分解</td><td>設計目標排好序、系統類型已判斷</td><td>選架構風格；依高內聚、低耦合切子系統</td><td>每個 use case 都對應到子系統</td><td class="why">切得好，各團隊才能分開做</td></tr>
+<tr><td>4 定義介面與服務</td><td>子系統清單；持久化看物件模型、存取控制看參與者清單</td><td>硬軟體對應、持久化資料、存取控制、全域控制流程、邊界條件</td><td>介面一致；新技術評估過；物件知道何時建立、刪除；每個角色有存取政策；死結處理過；啟動、關機、失效都有 use case</td><td class="why">這五項橫跨所有子系統，各做各的，介面就會對不上</td></tr>
 <tr><td>5 設計審查</td><td>4 的五項都完成</td><td>獨立審查者照檢查表審</td><td>正確、完整、一致、可實現、可讀</td><td class="why">設計者看不見自己的盲點</td></tr>
 <tr><td>6 管理系統設計</td><td>審查通過</td><td>整合 SDD、追蹤 open issue、納入組態管理</td><td>open issue 都有負責人和期限；文件版本受控</td><td class="why">設計會一直改，要能追蹤版本</td></tr>
 </table></div>
-<div class="exam"><p><b>簽、目、切、共、審、管</b>。第 4 項的五個共通議題：<b>硬、存、權、控、邊</b>。</p></div>
+<div class="exam"><p><b>簽、目、切、定、審、管</b>。第 4 項要定的五件事：<b>硬、存、權、控、邊</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <p>當年教科書（Bruegge）的第 6、7 章是「System Design：分解系統」與「System Design：處理設計目標」；本課程 Ch6「Architectural Design」的流程（決定設計目標 → 判斷系統類型 → 套用架構風格或自行設計 → 定義子系統功能、介面與互動 → 審查）涵蓋同樣的內容，以下合併作答。</p>
 <h4>一、角色</h4>
