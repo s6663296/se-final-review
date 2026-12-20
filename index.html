@@ -762,11 +762,11 @@ details.full td:first-child{font-weight:600}
 <tr><td>Observer（觀察者）</td><td>狀態變動要通知很多物件</td><td>讓關心變動的物件先訂閱，狀態改變時再通知</td></tr>
 </table></div>
 <h4>考古：測試用固定金鑰、正式版用亂數金鑰</h4>
-<figure><img src="img/bridge-keygen.png" alt="金鑰產生器的 Bridge 類別圖" width="1084" height="567" loading="lazy"></figure>
+<figure><img class="drawn" src="img/keygen_core.png" alt="金鑰產生器的 Bridge 類別圖" width="545" height="197" loading="lazy"></figure>
 <ol class="steps">
 <li>先圈出兩個版本相同的操作 → EncryptionSystem 只向 KeyGenerator 要金鑰，呼叫 generateKey()。</li>
 <li>把產生金鑰的細節分出去 → KeyGenerator 持有共同介面 KeyGeneratorImpl，委派給它的 generate()。</li>
-<li>畫兩個實作連到同一介面 → StubGenerator 是 Stub（測試替身），回傳固定值，RandomGenerator 則產生安全亂數。</li>
+<li>畫兩個實作連到同一介面 → StubKeyGenerator 是 Stub（測試替身），回傳固定值，RandomKeyGenerator 則產生安全亂數。</li>
 <li>由設定或 Factory（工廠）選擇實作 → 切換版本時，使用端的呼叫完全相同。</li>
 </ol>
 <h4>考古：產品銷售系統</h4>
@@ -987,27 +987,19 @@ details.full td:first-child{font-weight:600}
 </section>
 <section class="chap" id="a-detail"><h2>細部設計</h2>
 <article class="card" id="bridge"><header class="ch"><h3>金鑰產生器的設計模式（Bridge）</h3><div class="yrs"><i>110</i><i>100</i><a class="u" href="#u-pattern">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">110</span><span>同上。回憶：測試的時候用固定的回傳值，真正上線用隨機值加密。 <span class="p">30%</span></span></li><li><span class="y">100</span><span>整合測試時，金鑰產生器用會產生可預測結果的 stub；發行版要換成亂數實作。應使用哪一種設計模式？以範例類別圖說明，並涵蓋題目的所有情況。 <span class="p">30%</span></span></li></ul><details class="more"><summary>英文原題</summary><div><p>You are responsible for the integration testing of a system that encrypts network traffic. This system includes a key generator subsystem that uses random numbers. During integrating testing, you use a stub implementation of the key generator that produces a predictable result.</p><p>However, for the release version of the system, you want to substitute the stub implementation with the random implementation, so that the generated keys are not predictable to an outsider.</p><p>What kind of design pattern should you use for this design goal? Please use sample class diagram to illustrate your design to cover all cases in the statements.</p></div></details><div class="ans">
-<p class="rule">題目的關鍵是「同一個介面有兩個實作，測試版和發行版互換，使用端不用改」。介面和實作分開、各自變化，就是 Bridge。實作要接哪一個，交給 Factory 依設定決定。</p>
+<p class="rule">產生金鑰有兩種做法：測試要固定值，上線要亂數。會變的是做法，所以中間放一個介面，把做法隔在後面，前面的程式就不用改。這就是 Bridge。</p>
+<p>像牆上的插座：電器只管插，後面接的是測試電源還是正式電源，電器不用知道。</p>
+<figure><a href="img/keygen_core.png" target="_blank"><img class="drawn" src="img/keygen_core.png" alt="金鑰產生器的 Bridge 類別圖" loading="lazy" decoding="async" width="545" height="197"></a></figure>
 <div class="tw"><table>
-<tr><th>類別</th><th>Bridge 角色</th><th>做什麼</th><th>為什麼</th></tr>
-<tr><td>EncryptionSystem</td><td>Client</td><td>呼叫 KeyGenerator 取金鑰來加密</td><td class="why">完全不知道底下是 stub 還是亂數，所以不用改</td></tr>
-<tr><td>KeyGenerator</td><td>Abstraction</td><td>持有 impl，generateKey() 轉給 impl</td><td class="why">這個「持有」就是那座橋</td></tr>
-<tr><td>KeyGeneratorImpl</td><td>Implementor（介面）</td><td>generate(len)</td><td class="why">stub 必須和真實元件有相同 API，所以介面要先固定</td></tr>
-<tr><td>StubKeyGenerator</td><td>ConcreteImplementor</td><td>回傳固定、可預測的位元組</td><td class="why">結果可預測，輸出才能和預期值比對</td></tr>
-<tr><td>RandomKeyGenerator</td><td>ConcreteImplementor</td><td>用 SecureRandom 產生</td><td class="why">正式版的金鑰不能被猜到</td></tr>
-<tr><td>KeyGeneratorFactory</td><td>輔助</td><td>依設定建立實作，預設 RELEASE</td><td class="why">換實作只改設定，不改程式</td></tr>
+<tr><th>依序畫</th><th>做什麼</th><th>為什麼</th></tr>
+<tr><td>1 用的人<br>EncryptionSystem</td><td>向 KeyGenerator 要金鑰來加密</td><td class="why">不知道後面接哪一種，所以換了也不用改</td></tr>
+<tr><td>2 橋<br>KeyGenerator</td><td>手上拿著介面，把工作轉交出去</td><td class="why">空心菱形那條線就是橋，前後從這裡分開</td></tr>
+<tr><td>3 介面<br>KeyGeneratorImpl</td><td>只規定要有 generate()</td><td class="why">兩種做法長得一樣，才能互換</td></tr>
+<tr><td>4 兩個實作<br>Stub、Random</td><td>Stub 回傳固定值；Random 用安全亂數</td><td class="why">測試要能比對輸出；上線的金鑰不能被猜到</td></tr>
 </table></div>
-<p><b>類別圖必畫</b>：EncryptionSystem 使用 KeyGenerator；KeyGenerator 聚合 KeyGeneratorImpl（這條線就是橋）；StubKeyGenerator、RandomKeyGenerator 用虛線空心三角實作 KeyGeneratorImpl；KeyGeneratorFactory 建立 KeyGeneratorImpl；兩個實作旁註明「整合測試」「發行版」。</p>
-<figure><a href="img/keygen.png" target="_blank"><img class="drawn" src="img/keygen.png" alt="金鑰產生器的 Bridge 類別圖" loading="lazy" decoding="async" width="736" height="622"></a></figure>
-<div class="tw"><table>
-<tr><th>情況</th><th>接上</th><th>結果</th></tr>
-<tr><td>整合測試</td><td>Stub</td><td>金鑰可預測，自動比對輸出</td></tr>
-<tr><td>發行版</td><td>Random</td><td>外人無法預測</td></tr>
-<tr><td>單測加密模組</td><td>Stub＋test driver</td><td>出錯就確定是加密模組的問題</td></tr>
-<tr><td>日後換硬體 HSM</td><td>新增 HsmKeyGenerator</td><td>實作同一介面，其他都不用改</td></tr>
-</table></div>
-<p>為什麼不答 Strategy：結構很像，但 Strategy 是執行時依情境切換演算法；這題是依版本切換。答 Strategy 並說清楚也可以。Factory Method 只負責建立，不處理介面和實作分離，所以當輔助。</p>
-<div class="exam"><p><b>一個介面、兩個實作、設定決定接哪個</b>。這和 Persistence Framework 的 DBMgr 接 Oracle 或 SQL 是同一個結構。</p></div>
+<p><b>題目的所有情況</b>：整合測試接 Stub，發行版接 Random。接哪一個由 Factory 依設定決定，預設接 Random，才不會把測試用的固定金鑰帶上線。</p>
+<p><b>為什麼不是 Strategy</b>：圖很像，差在目的。Strategy 是執行時依情境換演算法，這題是依版本換實作。</p>
+<div class="exam"><p><b>用的人 → 橋 → 介面 ← 兩個實作</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <p><b>結論：使用 Bridge Pattern（橋接模式），並由 Factory（依設定檔）決定接上哪一個實作。</b> 學長姐整理的答案多寫 Strategy 或 Factory Method；兩者結構相近，可作為替代答案，但以題意與課本（Ch17）來看，Bridge 最貼切。</p>
 <h4>一、為什麼是 Bridge</h4>
@@ -1067,20 +1059,21 @@ class EncryptionSystem {                                // Client
 <p>補充：發行版的建置設定應鎖定 RELEASE，並在系統測試加一個檢查「連續產生的金鑰不相同」，避免 stub 被誤包進正式版本。</p>
 </div></details></article>
 <article class="card" id="persist"><header class="ch"><h3>Persistence Framework</h3><div class="yrs"><i>112</i><a class="u" href="#u-persist">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">112</span><span>什麼是 persistence framework？可以套用哪些設計模式？套用這些模式有什麼好處？回憶關鍵字：bridge、test。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>What is persistent framework, what patterns can be applied to this framework and what is the benefits of applying these patterns?</p></div></details><div class="ans">
-<p class="rule">先說問題：Controller 直接碰資料庫會很糟。再把資料庫的工作交給 DBMgr。接著每遇到一個新問題，就加一個模式。每個模式都照「問題 → 作法 → 好處」三步說。</p>
-<p>Persistence framework 是商業物件和資料庫之間的一層，把資料庫存取藏起來，換資料庫時商業物件幾乎不受影響。Controller 直接碰資料庫的問題：要懂資料庫、每個 Controller 重複寫存取程式、換資料庫就要改、遠端資料庫還要自己處理網路。</p>
+<p class="rule">Persistence framework 是商業物件和資料庫之間的一層，把資料庫存取藏起來。Controller 只找 DBMgr，不碰資料庫，所以換資料庫不用改 Controller，存取程式也不會每個 Controller 重複寫一份。</p>
+<figure><a href="img/persistence_core.png" target="_blank"><img class="drawn" src="img/persistence_core.png" alt="Persistence Framework 類別圖" loading="lazy" decoding="async" width="455" height="386"></a></figure>
+<p><b>上半是 Bridge</b>，和金鑰題同一張圖，只是把「產生金鑰」換成「存取資料庫」。<b>下半是 Command</b>，每個資料庫操作各做成一個小類別；Template Method 和 Factory Method 都在 SQLCmd 裡面。</p>
 <div class="tw"><table>
-<tr><th>模式</th><th>遇到的問題</th><th>作法</th><th>好處</th></tr>
-<tr><td>Bridge</td><td>資料庫可能換，或同時用好幾個</td><td>DBMgr 持有 DBAccessImpl；Oracle、SQL、LDAP 各自實作；由 Config 決定接哪個</td><td>換資料庫不改 Client；測試可接 stub</td></tr>
-<tr><td>Command</td><td>存取類別功能太多，長到上千行</td><td>每個操作一個命令（GetUser、SaveLoan），都有 execute()</td><td>好新增；可排隊、可 undo／redo</td></tr>
-<tr><td>Template Method</td><td>每個命令的步驟都差不多</td><td>execute() 固定走 連線 → 組查詢 → 執行 → 斷線 → 處理結果；子類別只寫組查詢和處理結果</td><td>共用程式只寫一次</td></tr>
-<tr><td>Factory Method</td><td>查詢結果要建成不同的商業物件</td><td>processResult() 由子類別決定建 User 還是 Book</td><td>框架不必知道具體類別</td></tr>
-<tr><td>Proxy</td><td>資料庫在遠端</td><td>SQLAccessProxy 和 SQLAccess 介面相同，內部處理 socket</td><td>Client 不用管網路</td></tr>
-<tr><td>Prototype</td><td>命令或物件種類太多</td><td>複製現有的原型物件</td><td>減少類別數量</td></tr>
+<tr><th>遇到的問題</th><th>模式</th><th>作法</th><th>好處</th></tr>
+<tr><td>資料庫會換</td><td>Bridge</td><td>DBMgr 只認介面，後面接 Oracle 或 SQL，由設定決定</td><td class="why">換資料庫不改前面；測試可接 stub</td></tr>
+<tr><td>存取類別太大</td><td>Command</td><td>一個操作一個類別，都有 execute()</td><td class="why">新增操作只要加一個類別</td></tr>
+<tr><td>每個命令步驟都差不多</td><td>Template Method</td><td>execute() 把步驟順序寫死，子類別只填 makeQuery() 和 processResult()</td><td class="why">連線、執行、斷線只寫一次</td></tr>
+<tr><td>查出來要變成不同物件</td><td>Factory Method</td><td>processResult() 由子類別決定建 User 還是 Book</td><td class="why">框架不必認識每一種物件</td></tr>
+<tr><td>資料庫在遠端</td><td>Proxy</td><td>本地放一個介面相同的代理，由它處理網路</td><td class="why">呼叫的人不用管網路</td></tr>
+<tr><td>命令種類太多</td><td>Prototype</td><td>複製現有的物件來用</td><td class="why">減少類別數量</td></tr>
 </table></div>
-<figure><a href="img/persistence.png" target="_blank"><img class="drawn" src="img/persistence.png" alt="Persistence Framework 類別圖" loading="lazy" decoding="async" width="1005" height="825"></a></figure>
-<p>和測試的關係：因為有 Bridge，測商業邏輯時可以接一個回傳固定資料的 stub 資料庫，上線再改設定換回真的。這和金鑰產生器那題是同一個概念。</p>
-<div class="exam"><p>六個模式依問題出現的順序：<b>換庫 Bridge、太大 Command、重複 Template、建物件 Factory、遠端 Proxy、太多 Prototype</b>。</p></div>
+<p>圖畫前四個就夠，Proxy 和 Prototype 用文字補。</p>
+<p><b>和測試的關係</b>：測商業邏輯時接 StubAccess，回傳固定資料，不用連真的資料庫；上線再改設定換回來。</p>
+<div class="exam"><p><b>換庫 Bridge、太大 Command、重複 Template、建物件 Factory、遠端 Proxy、太多 Prototype</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <h4>一、什麼是 Persistence Framework</h4>
 <ul>
@@ -1099,21 +1092,18 @@ class EncryptionSystem {                                // Client
 </ul>
 </div></details></article>
 <article class="card" id="catalog"><header class="ch"><h3>產品銷售系統的設計模式與類別圖</h3><div class="yrs"><i>104</i><a class="u" href="#u-pattern">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">104</span><span>產品銷售系統（catalog、product、unit……）會用到哪些 design pattern？簡單說明理由，並畫出 class diagram。 <span class="p">30%</span></span></li></ul><div class="ans">
-<p class="rule">看資料結構選模式：目錄有層級就用 Composite，要逐一走訪就用 Iterator，規則常常換就用 Strategy，變動要通知別人就用 Observer。責任交給誰，則用 GRASP 決定。</p>
-<p>先寫假設：Catalog 可以有子目錄；Product 是某款商品；Unit 是實際販售的單位（單瓶、一盒六瓶），有自己的價格和庫存。</p>
+<p class="rule">先畫題目給的三個類別：目錄 Catalog → 產品 Product → 販售單位 Unit（單瓶、一盒六瓶）。再看哪裡會變，就在那裡加一個模式。</p>
+<figure><a href="img/catalog_core.png" target="_blank"><img class="drawn" src="img/catalog_core.png" alt="產品銷售系統類別圖" loading="lazy" decoding="async" width="427" height="503"></a></figure>
 <div class="tw"><table>
-<tr><th>模式</th><th>用在哪</th><th>為什麼</th></tr>
-<tr><td>Composite</td><td>Catalog 裡面放子 Catalog 和 Product</td><td class="why">目錄是遞迴的部分－整體結構；目錄和產品都用同一個介面處理</td></tr>
-<tr><td>Iterator</td><td>走訪整棵目錄樹（列出商品、搜尋）</td><td class="why">不暴露內部結構，還能換走訪方式</td></tr>
-<tr><td>Strategy</td><td>定價：一般價、會員價、數量折扣、促銷</td><td class="why">定價規則常變，抽換時不用改 Unit</td></tr>
-<tr><td>Observer</td><td>價格或庫存一變，就通知購物車與到貨訂閱者</td><td class="why">新增通知對象不影響 Unit</td></tr>
-<tr><td>Controller</td><td>SalesController 接收加入購物車、結帳</td><td class="why">UI 不直接處理商業邏輯</td></tr>
-<tr><td>Expert</td><td>Unit 算單價、OrderLine 算小計、Order 算總額</td><td class="why">誰有資料，就由誰計算</td></tr>
-<tr><td>Creator</td><td>Product 建 Unit、Order 建 OrderLine</td><td class="why">A 包含 B，就由 A 建立 B</td></tr>
+<tr><th>圖的位置</th><th>模式</th><th>用在哪</th><th>為什麼</th></tr>
+<tr><td>上面的樹</td><td>Composite</td><td>Catalog 裡可以放子 Catalog，也可以放 Product</td><td class="why">目錄一層包一層；共用同一個父類別，就不用分開處理</td></tr>
+<tr><td>樹的 createIterator()</td><td>Iterator</td><td>逐一列出、搜尋所有商品</td><td class="why">走訪的人不用知道樹長怎樣</td></tr>
+<tr><td>左下</td><td>Strategy</td><td>一般價、會員價、數量折扣</td><td class="why">定價規則常變，換規則不用改 Unit</td></tr>
+<tr><td>右下</td><td>Observer</td><td>價格或庫存一變就通知購物車</td><td class="why">多一個要通知的對象，也不用改 Unit</td></tr>
 </table></div>
-<p><b>類別圖必畫</b>：抽象的 CatalogComponent，底下是 Catalog（聚合 0..* 個 CatalogComponent）和 Product（葉節點，組合 1..* 個 Unit）；Unit 使用 PricingStrategy、通知 StockObserver；Order 組合 1..* 個 OrderLine，OrderLine 參照 Unit；SalesController 使用 Catalog 和 Order。</p>
-<figure><a href="img/catalog.png" target="_blank"><img class="drawn" src="img/catalog.png" alt="產品銷售系統類別圖" loading="lazy" decoding="async" width="871" height="1075"></a></figure>
-<div class="exam"><p><b>樹 Composite、走 Iterator、價 Strategy、通知 Observer</b>；再補 GRASP 的 Controller、Expert、Creator，並用低耦合、高內聚檢查。</p></div>
+<p><b>最容易畫錯的地方</b>：Catalog 和 CatalogComponent 之間有兩條線。空心三角表示「Catalog 也是一種元件」，空心菱形表示「Catalog 裡面裝很多元件」。兩條都要畫，才有一層包一層的效果。</p>
+<p><b>補 GRASP</b>：SalesController 接收結帳等操作（Controller，畫面不處理商業邏輯）；Unit 算自己的價格（Expert，誰有資料誰計算）；Product 建立 Unit（Creator，誰包含誰建立）。</p>
+<div class="exam"><p><b>樹 Composite、走 Iterator、價 Strategy、通知 Observer</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <p>題目回憶不完整，以下先說明假設：<b>Catalog</b> 是商品目錄，可以再分子目錄；<b>Product</b> 是產品（例如某款洗髮精）；<b>Unit</b> 是實際販售的單位（例如單瓶、一盒六瓶），各自有價格與庫存。</p>
 <h4>一、會用到的設計模式與理由</h4>
