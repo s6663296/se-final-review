@@ -960,8 +960,8 @@ details.full td:first-child{font-weight:600}
 <tr><td>審查者</td><td>沒參與設計的人，獨立審查</td></tr>
 <tr><td>客戶</td><td>只在設計目標衝突時做決策</td></tr>
 </table></div>
-<p><b>必畫</b>：五條泳道（專案經理、架構師、子系統聯絡人／開發、審查者、文件編輯）。PM 確認分析模型已簽核 → 架構師排設計目標、判斷系統類型、選架構風格 → 子系統分解（高內聚、低耦合）→ 聯絡人定義子系統服務與介面 → 架構師做硬軟體對應 → 聯絡人評估新技術、做原型 → 架構師處理持久化、存取控制、全域控制流程、邊界條件 → 審查者依五準則審查 → PM 記錄 open issues，「審查通過？」否就回子系統分解，是 → 文件編輯定稿 SDD、納入組態管理 → PM 設計基準化。</p>
-<figure><a href="img/logical_design.png" target="_blank"><img class="drawn" src="img/logical_design.png" alt="邏輯設計週期的泳道活動圖" loading="lazy" decoding="async" width="675" height="1236"></a></figure>
+<p><b>必畫</b>：三條泳道、六格、一個迴圈。<b>專案經理管頭尾</b>（1 簽、6 管），因為開工和結案都要有人負責；<b>架構師做中間</b>（2 目、3 切、4 共），因為這三步都是設計決策；<b>審查者獨立審</b>（5 審），因為設計者看不見自己的盲點。「審查通過？」否就回 3 重切，因為介面和共通議題都跟著切法走；是就往 6。子系統聯絡人、開發人員、文件編輯不另開泳道，在圖旁註明他們分別協助 3、4、6。</p>
+<figure><a href="img/logical_design_core.png" target="_blank"><img class="drawn" src="img/logical_design_core.png" alt="邏輯設計週期的泳道活動圖" loading="lazy" decoding="async" width="510" height="865"></a></figure>
 <figure><a href="img/wbs_design.png" target="_blank"><img class="drawn" src="img/wbs_design.png" alt="邏輯設計的 WBS" loading="lazy" decoding="async" width="623" height="533"></a></figure>
 <div class="tw"><table>
 <tr><th>WBS</th><th>前提</th><th>主要工作</th><th>品質驗證</th><th>為什麼</th></tr>
