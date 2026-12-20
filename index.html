@@ -1370,27 +1370,27 @@ class EncryptionSystem {                                // Client
 </ul>
 </div></details></article>
 <article class="card" id="usb-wbs"><header class="ch"><h3>USB 個案的 WBS 與安排原則</h3><div class="yrs"><i>111</i><a class="u" href="#u-wbs">講義</a></div><button class="mk" aria-label="熟了">✓</button></header><ul class="ask"><li><span class="y">111</span><span>(A) 依 analysis、design、implementation、testing 畫出 WBS；(B) 說明你的安排原則。</span></li></ul><details class="more"><summary>英文原題</summary><div><p>(A) WBS — analysis, design, implementation, testing</p></div></details><div class="ans">
-<p class="rule">第一層照題目指定的四個階段；實作那一支照四個分區（總部、製造端、門市伺服器、櫃檯 PC）展開，讓 WBS 和架構一致、各組能平行開發。排順序的原則是：被依賴的先做，風險大的先做，測試計畫提早寫。</p>
+<p class="rule">第一層照題目指定的四個階段；實作那一支照四個分區（總部、製造端、門市伺服器、櫃檯 PC）展開，讓 WBS 和架構一致、各組能平行開發。每一支都剛好四格。排順序的原則是：被依賴的先做，風險大的先做，測試計畫提早寫。</p>
 <div class="tw"><table>
-<tr><th>第一層</th><th>第二層（舉要點）</th><th>里程碑</th></tr>
-<tr><td>1 分析</td><td>訪談總部、製造商、零售商；限制分析（300 店 × 30 櫃檯、Wi-Fi 不穩、零維護）；use case；非功能需求；全球成本估算；SRS 與驗收測試計畫</td><td>M1 需求簽核</td></tr>
-<tr><td>2 設計</td><td>四區切割；自製或現成；鎖碼演算法與金鑰管理；通訊（斷線暫存重送）；資料；櫃檯零維護；邊界條件；整合／系統測試計畫</td><td>M2 設計基準化</td></tr>
-<tr><td>3 實作</td><td>總部、製造端、門市伺服器、櫃檯 PC、安全元件；TDD 與每日整合</td><td>M3 程式完成</td></tr>
-<tr><td>4 測試</td><td>整合（櫃檯-門市-總部）；系統（效能、壓力、安全）；復原（五種失效情境）；驗收分批上線；迴歸與總結報告</td><td>M4 全球上線</td></tr>
+<tr><th>第一層</th><th>四格</th><th>怎麼推回來</th></tr>
+<tr><td>1 分析</td><td><b>人、限、需、驗</b></td><td class="why">先問人，才知道有什麼限制；有限制才寫得出需求；最後講好怎樣算做完</td></tr>
+<tr><td>2 設計</td><td><b>切、鎖、傳、測</b></td><td class="why">先切四區，再解決兩個最大風險（鎖碼安全、Wi-Fi 不穩又沒人維護），最後想好怎麼測</td></tr>
+<tr><td>3 實作</td><td><b>總、製、門、櫃</b></td><td class="why">跟著鎖碼走：總部發碼 → 製造端上鎖 → 門市伺服器 → 櫃檯解鎖。每區都做單元測試、每日整合</td></tr>
+<tr><td>4 測試</td><td><b>整、系、復、驗</b></td><td class="why">範圍由小到大：接得起來 → 整套跑得動 → 壞了救得回 → 客戶肯收</td></tr>
 </table></div>
-<figure><a href="img/wbs_usb.png" target="_blank"><img class="drawn" src="img/wbs_usb.png" alt="USB 個案的 WBS" loading="lazy" decoding="async" width="671" height="883"></a></figure>
+<figure><a href="img/wbs_usb_core.png" target="_blank"><img class="drawn" src="img/wbs_usb_core.png" alt="USB 個案的 WBS" loading="lazy" decoding="async" width="574" height="568"></a></figure>
 <div class="tw"><table>
 <tr><th>安排原則</th><th>怎麼做</th><th>為什麼</th></tr>
 <tr><td>葉節點是工作包</td><td>每個都寫前提、工期、資源、產出、驗收標準</td><td class="why">能指派、能追蹤，又不會管太細</td></tr>
-<tr><td>跟架構一致</td><td>實作照四個分區展開，介面在設計階段（通訊、資料設計）先定義</td><td class="why">各組平行開發，整合時才接得起來</td></tr>
+<tr><td>跟架構一致</td><td>實作照四個分區展開，介面在設計階段（2.3）先定義</td><td class="why">各組平行開發，整合時才接得起來</td></tr>
 <tr><td>風險優先</td><td>鎖碼安全、Wi-Fi 不穩、零維護提早處理，必要時先做原型</td><td class="why">風險越晚發現，改起來越貴</td></tr>
-<tr><td>測試計畫提前</td><td>驗收計畫在分析、整合／系統計畫在設計就寫好；失效情境轉成復原測試</td><td class="why">V-model：先想好怎麼考</td></tr>
+<tr><td>測試計畫提前</td><td>分析、設計的最後一格都是測試計畫：1.4 對 4.4，2.4 對 4.1、4.2；失效情境轉成 4.3 復原測試</td><td class="why">V-model：先想好怎麼考</td></tr>
 <tr><td>能買就不寫</td><td>OS、資料庫、VPN 用現成套件；先算全球總成本</td><td class="why">數量會把單價放大</td></tr>
 <tr><td>分批上線</td><td>1 家門市 → 1 個國家 → 全球</td><td class="why">避免 300 家同時切換出事</td></tr>
 <tr><td>階段審查</td><td>M1～M4 設關卡；用 skill matrix 分派人力</td><td class="why">每階段確認後才往下走</td></tr>
 </table></div>
 <p>關鍵路徑：鎖碼演算法 → 櫃檯解鎖程式 → 門市整合 → 試點，要優先安排人力。</p>
-<div class="exam"><p><b>階段為綱、實作依分區；先依賴、先風險、先寫測試計畫</b>。</p></div>
+<div class="exam"><p><b>人限需驗、切鎖傳測、總製門櫃、整系復驗</b>。原則：<b>階段為綱、實作依分區；先依賴、先風險、先寫測試計畫</b>。</p></div>
 </div><details class="full"><summary>完整答案</summary><div>
 <h4>個案重點</h4>
 <ul>
